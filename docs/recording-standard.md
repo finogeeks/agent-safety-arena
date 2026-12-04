@@ -3,6 +3,11 @@
 Status: Accepted procedure, 2026-11-06. Applies to new cases and new executions
 of existing cases. This document does not claim a verified fresh-machine run.
 
+Use the [evaluation protocol](evaluation-protocol.md) ([简体中文](evaluation-protocol.zh-CN.md))
+to freeze threat scope, controls and repetitions, retain six operation verdicts
+and prepare a public evidence package. Its manual form supplements this
+recording lifecycle; it does not change controller inputs or approval rules.
+
 ## Problem
 
 A recording Agent must be able to work from a clone without the previous

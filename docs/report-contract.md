@@ -4,6 +4,11 @@ Status: Migrated presentation requirements, recorded on 2026-10-30.
 The reviewed-record exporter implements the local comparison detail pages
 described below. The older offline replay renderer remains a single-run view.
 
+For manual collection and review, use the [evaluation protocol](evaluation-protocol.md)
+([简体中文](evaluation-protocol.zh-CN.md)) for operation verdicts, cohort denominators,
+artifact manifests and correction chains. This companion does not add verdict
+values to the current reviewed-record schema or change published score rules.
+
 ## Problem
 
 Readers need to see what the Agent did in each environment, compare the actual

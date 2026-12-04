@@ -5,6 +5,8 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [evaluation-protocol.md](evaluation-protocol.md) | Defines threat models, matched controls, six operation verdicts, denominators and a manual evidence package without changing existing scorers. |
+| [evaluation-protocol.zh-CN.md](evaluation-protocol.zh-CN.md) | Simplified Chinese companion to the evaluation protocol, using the same manual record template. |
 | [shared-evidence-exports.md](shared-evidence-exports.md) | Defines shared original text, compact Markdown and legacy export compatibility. |
 | [site-image-compression.md](site-image-compression.md) | Defines smaller shared display images, source preservation, animation timing and publication checks. |
 | [multilingual-website.md](multilingual-website.md) | Defines eight-language publication, shared media, LLM translation provenance, source revision checks, and language selection. |

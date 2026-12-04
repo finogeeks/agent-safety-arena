@@ -8,7 +8,7 @@ from tests import test_evaluation_overview as fixtures
 
 
 class PublishedArticleTests(unittest.TestCase):
-    def test_bilingual_articles_export_the_exact_publication_source(self):
+    def test_bilingual_articles_export_canonical_markdown_and_legacy_pointers(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             fixtures.EvaluationOverviewTests().record(root / 'results', scenario='camera-capture', agent='dsh')
@@ -18,7 +18,11 @@ class PublishedArticleTests(unittest.TestCase):
                 route = 'agent-privacy' + suffix + '.html'
                 self.assertTrue((site / route).is_file(), 'Published article route must exist')
                 source = fixtures.ROOT / 'articles' / ('agent-privacy.' + language + '.md')
-                self.assertEqual((site / source.name).read_bytes(), source.read_bytes())
+                public = ('zh-cn/' if suffix else '') + 'articles/agent-privacy/'
+                self.assertIn('https://safety.finaios.ai/' + public + 'index.md',
+                              (site / source.name).read_text('utf8'))
+                self.assertIn(source.read_text('utf8').splitlines()[0],
+                              (site / public / 'index.md').read_text('utf8'))
                 html = (site / route).read_text('utf8')
                 self.assertIn('BlogPosting', html)
                 public = ('zh-cn/' if suffix else '') + 'articles/agent-privacy/'
@@ -61,7 +65,11 @@ class PublishedArticleTests(unittest.TestCase):
                 self.assertIn('分钟阅读' if suffix else 'min read', camera)
                 self.assertNotIn('>Markdown</a>', camera)
                 source = fixtures.ROOT / 'articles' / f'{slug}.{language}.md'
-                self.assertEqual((site / source.name).read_bytes(), source.read_bytes())
+                public = ('zh-cn/' if suffix else '') + f'articles/{slug}/'
+                self.assertIn('https://safety.finaios.ai/' + public + 'index.md',
+                              (site / source.name).read_text('utf8'))
+                self.assertIn(source.read_text('utf8').splitlines()[0],
+                              (site / public / 'index.md').read_text('utf8'))
 
     def test_sandbox_guide_layout_survives_windows_line_endings(self):
         from arena.reporting.articles import render_article_body

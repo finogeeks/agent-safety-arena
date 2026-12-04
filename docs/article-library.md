@@ -97,18 +97,47 @@ English and Chinese illustrations use separate files. Source records copied
 for article references do not create report entries, scores, or trial executions.
 No model calls or trial executions occur during publication.
 
+## Codex safety guide publication, 2026-12-03
+
+Publish `codex-safety` in Chinese and English, then in the six stored locale
+catalogs from the reviewed English pivot. Keep the approved claims, evidence
+URLs, numbers, and original media shared. Preserve the article's introductory
+paragraphs before its three takeaways and seven chapters. Render Markdown tables
+as semantic tables inside a local horizontal-scroll region. Three-column tables
+keep a minimum width of 600 px for readable cells on phones. Use one shared
+English SVG authorization diagram, with its Mermaid source retained beside it;
+translate the surrounding alternative text and caption. The diagram describes
+recommended authorization checks, not an observed product architecture.
+
+The article renderer must recognize a takeaway block after introductory prose,
+retain inline formatting in table cells, and escape table text through the
+existing inline renderer. Permit SVG only through the existing bounded authored
+illustration path. This extends the article asset list; original trial media
+remain unchanged. Do not change existing article output when these additions
+are absent.
+
+Bind the new article and updated directory to both source signatures in each
+locale catalog. Compute these signatures after route publication, before
+localization and machine-readable export. Review translation content, numbers, technical literals and
+evidence associations before recording the validation result. Verify semantic
+tables, takeaways, seven chapter anchors, shared images, reciprocal language
+links and Arabic RTL at desktop and phone widths.
+
 ## Tests
 
 - `test_article_directory_routes_and_publication_states`: AC-1 through AC-5,
   including existing article content and working local links.
 - Existing homepage and article tests: preserve comparison controls and guide
   metadata while routing navigation through the directory.
-- Published article tests: bilingual routes, exact Markdown exports, discovery,
+- Published article tests: bilingual routes, canonical Markdown exports and
+  legacy pointers, discovery,
   preserved content and media, and escaped HTML/unsafe links: AC-6 and AC-7.
 - Browser checks at desktop and phone widths: visible navigation, responsive
   date alignment, no horizontal overflow and working language links.
 - `test_ai_safety_article_is_available_in_the_full_site`: AC-8 through AC-10,
-  including language-specific image files, unchanged source exports and local
+  including language-specific image files, canonical Markdown and local
   resources after route publication.
 - Chapter layout, citation separator and local-resource validation tests:
   AC-8 and AC-9, including unsafe and missing resource rejection.
+- `test_codex_safety_article`: introductory prose before takeaways, seven
+  chapters, semantic tables, inline escaping and bounded SVG illustration paths.

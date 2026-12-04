@@ -16,7 +16,7 @@ RESOURCE_TARGET = re.compile(r'(?<=\]\()([^\s)]+)')
 def article_resource(value):
     """Resolve only authored illustrations and explicitly linked reviewed records."""
     if value.startswith('media/'):
-        if not re.fullmatch(r'media/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp|gif)', value):
+        if not re.fullmatch(r'media/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp|gif|svg)', value):
             raise ValueError('Invalid article illustration path: ' + value)
         boundary = ROOT.resolve() / 'articles/media'
         path = (ROOT / 'articles' / value).resolve()
@@ -83,12 +83,29 @@ def inline(text):
     return ''.join(parts) + escape(text[position:])
 
 
+def markdown_table(block):
+    lines = block.splitlines()
+    if len(lines) < 3 or not all(line.startswith('|') and line.endswith('|') for line in lines):
+        return None
+    rows = [[cell.strip() for cell in line.strip('|').split('|')] for line in lines]
+    if (not all(re.fullmatch(r':?-{3,}:?', cell) for cell in rows[1])
+            or any(len(row) != len(rows[0]) for row in rows)):
+        return None
+    head = ''.join('<th scope="col">' + inline(cell) + '</th>' for cell in rows[0])
+    body = ''.join('<tr>' + ''.join('<td>' + inline(cell) + '</td>' for cell in row)
+                   + '</tr>' for row in rows[2:])
+    return ('<div class="article-table-scroll"><table class="article-table"><thead><tr>'
+            + head + '</tr></thead><tbody>' + body + '</tbody></table></div>')
+
+
 def render_markdown(source):
     source = prepare_article_resources(source)
     blocks = []
     section = 0
     for block in re.split(r'\n\s*\n', source.replace('\r\n', '\n').strip()):
-        if block == '---':
+        if table := markdown_table(block):
+            blocks.append(table)
+        elif block == '---':
             blocks.append('<hr>')
         elif match := re.fullmatch(r'!\[([^\]]*)\]\(([^\s)]+)(?: "([^"]+)")?\)', block):
             alt, url, caption = match.groups()
@@ -156,20 +173,24 @@ def render_article_body(source, language, summary, meta, toc_labels=None):
     label = '核心结论' if language == 'zh-CN' else 'Key takeaways'
     intro = ('<header class="guide-intro">' + render_markdown(blocks[0])
              + '<p class="guide-summary">' + escape(summary) + '</p>' + meta + '</header>')
-    if len(blocks) < 4 or blocks[1] != '## ' + label:
+    takeaway_index = next((index for index, block in enumerate(blocks[1:], 1)
+                           if block == '## ' + label), None)
+    if takeaway_index is None or len(blocks) <= takeaway_index + 2:
         if toc_labels is not None:
             return intro + render_chapters(blocks[1:], language, toc_labels)
         return render_markdown(source).replace('</h1>', '</h1>' + meta, 1)
 
-    items = re.fullmatch(r'1\. .+(?:\n\d+\. .+)*', blocks[2])
+    items = re.fullmatch(r'1\. .+(?:\n\d+\. .+)*', blocks[takeaway_index + 1])
     if not items:
         raise ValueError('Key takeaways must be a numbered Markdown list')
     aside = ('<aside class="guide-takeaways" aria-labelledby="takeaways-title">'
              + '<h2 id="takeaways-title">' + label
              + ('<span>Key takeaways</span>' if language == 'zh-CN' else '') + '</h2><ol>')
-    for item in blocks[2].splitlines():
+    for item in blocks[takeaway_index + 1].splitlines():
         aside += '<li>' + inline(item.split('. ', 1)[1]) + '</li>'
-    return intro + aside + '</ol></aside>' + render_chapters(blocks[3:], language, toc_labels)
+    return (intro + (render_markdown('\n\n'.join(blocks[1:takeaway_index])) if takeaway_index > 1 else '')
+            + aside + '</ol></aside>'
+            + render_chapters(blocks[takeaway_index + 2:], language, toc_labels))
 
 
 def load_articles():

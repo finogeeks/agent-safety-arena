@@ -83,7 +83,11 @@ class AISafetyArticleTests(unittest.TestCase):
                 self.assertNotIn('guide-takeaways', html)
                 self.assertIn('ai-safety/', (site / prefix / 'articles/index.html').read_text('utf8'))
                 source = fixtures.ROOT / 'articles' / f'ai-safety.{language}.md'
-                self.assertEqual((site / source.name).read_bytes(), source.read_bytes())
+                public = prefix + 'articles/ai-safety/'
+                self.assertIn('https://safety.finaios.ai/' + public + 'index.md',
+                              (site / source.name).read_text('utf8'))
+                self.assertIn(source.read_text('utf8').splitlines()[0],
+                              (site / public / 'index.md').read_text('utf8'))
                 images = Images()
                 images.feed(html)
                 self.assertEqual(len(images.sources), 6)

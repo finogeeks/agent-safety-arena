@@ -8,6 +8,15 @@ from tests import test_evaluation_overview as fixtures
 
 
 class PublishedArticleTests(unittest.TestCase):
+    def test_equal_article_editions_reach_the_localization_stage(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fixtures.EvaluationOverviewTests().record(root / 'results', scenario='camera-capture', agent='dsh')
+            build_site(root / 'results', root / 'site', fixtures.ROOT / 'profiles/coverage.json')
+            for prefix in ('', 'zh-cn/'):
+                html = (root / 'site' / prefix / 'articles/agent-goal-permissions/index.html').read_text('utf8')
+                self.assertIn('data-equal-editions', html)
+
     def test_bilingual_articles_export_canonical_markdown_and_legacy_pointers(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

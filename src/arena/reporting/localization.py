@@ -259,7 +259,8 @@ def localize_site(directory, routes, catalog_root=None):
                     + f' <a href="{escape(zh_url, quote=True)}" lang="zh-CN">简体中文</a> · '
                     + f'<a href="{escape(en_url, quote=True)}" lang="en">English</a></aside>')
             boundary = '</main>' if '</main>' in translated else '</body>'
-            translated = translated.replace(boundary, note + boundary, 1)
+            if 'data-equal-editions' not in english:
+                translated = translated.replace(boundary, note + boundary, 1)
             path = directory / destination
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(translated, encoding='utf8', newline='\n')

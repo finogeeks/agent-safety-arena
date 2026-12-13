@@ -85,6 +85,25 @@ class LocalizationTests(unittest.TestCase):
         self.assertFalse((self.root / 'es/cases/camera/index.html').exists())
         self.assertTrue(any(item['reason'] == 'stale-source' for item in result['unavailable']['es']))
 
+    def test_equal_editions_do_not_append_a_language_precedence_notice(self):
+        source = self.source.replace('<body data-language-home>', '<body data-language-home data-equal-editions>')
+        (self.root / 'cases/camera/index.html').write_text(source, encoding='utf8')
+        for language in LOCALES:
+            path = self.catalogs / (language + '.json')
+            catalog = json.loads(path.read_text('utf8'))
+            catalog['pages']['cases/camera/']['englishSha256'] = source_signature(source)
+            path.write_text(json.dumps(catalog), encoding='utf8')
+        result = self.publish()
+        for language in LOCALES:
+            self.assertEqual(result['published'][language], ['cases/camera/'])
+            html = (self.root / language.lower() / 'cases/camera/index.html').read_text('utf8')
+            self.assertNotIn('class="translation-notice"', html)
+
+    def test_ordinary_editions_keep_their_translation_notice(self):
+        self.publish()
+        html = (self.root / 'fr/cases/camera/index.html').read_text('utf8')
+        self.assertIn('class="translation-notice"', html)
+
     def test_missing_message_does_not_publish_an_english_fallback_at_a_locale_url(self):
         path = self.catalogs / 'es.json'
         data = json.loads(path.read_text('utf8'))

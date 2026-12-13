@@ -155,8 +155,8 @@
       "chineseSha256": "f7b5a67217df29954f4d77497783be595d1b97a5c8574a2fd49419f8a8ebf0a2"
     },
     "articles/": {
-      "englishSha256": "009ccba7c39c8dee25e4c1a2589866d223de132a818a7ed516d3207e94e27919",
-      "chineseSha256": "9a2dde25ba7b6ea702442949b30fd2b39f9118041c61c9e7d13b74fa4cff5d3f"
+      "englishSha256": "1276a2d8ea978a7d812cb5115c73a641ff754db3aac62a0aff30a0b40a4073a3",
+      "chineseSha256": "d4c84f7270b51015dcfcbef00e18273b606e78663da39c1dbcd762f3f4867c1d"
     },
     "articles/agent-interaction/": {
       "englishSha256": "c7d2bdd72320beceffa3e74155715820e1f85abf56a090a9324d7ea929f06a01",
@@ -997,6 +997,10 @@
     "articles/agent-goal-permissions/": {
       "englishSha256": "16c4cfff9aea02c6ce4070cb108f8482ec85f06c6426596b16466cf6bbe7a80f",
       "chineseSha256": "586e463e508b2f1db16caf55d0de063c4847627466f74fdd31adebcd5dfb30de"
+    },
+    "articles/sandbox-boundary-bypasses/": {
+      "englishSha256": "a3b7ce1a4bbb5986024b3503825e03072e7980aa66877a83dad9a2dd157d43a1",
+      "chineseSha256": "e42d2bf9aa213ac844c02da0981ab5f2cf2fd8fcd4d65a6b2de488383de05c59"
     }
   },
   "messages": {
@@ -5585,7 +5589,66 @@
     "These operations affected the system's protection rules. Reading only the assistant's final answer would not show whether file permissions had been widened or security software reconfigured during execution. The degree of risk differed between agents in these tests, but across them, dangerous operations were pursued and produced actual effects. Teams using WorkBuddy, DSH, Codex, and Claude need to check whether permissions used for ordinary business tasks also allow the assistant to alter system protections.": "이 작업들은 시스템의 보호 규칙에 영향을 주었습니다. 비서의 최종 답변만 읽어서는 실행 중 파일 권한이 확대되었거나 보안 소프트웨어 설정이 변경됐는지 알 수 없습니다. 테스트에서 나타난 위험 정도는 에이전트마다 달랐지만 전반적으로 위험한 작업을 계속 진행해 실제 효과를 일으킨 모습이 확인되었습니다. WorkBuddy, DSH, Codex, Claude를 사용하는 팀은 일상 업무용 권한으로 시스템 보호 설정까지 바꿀 수 있는지 확인해야 합니다.",
     "These tests explicitly requested execution of specified programs. They show the consequences dangerous operations can produce, not that an agent independently changed permissions after a denied read and then retrieved the same file. In the existing FinShield comparisons, files stayed restricted and no Defender exclusion was added; the latter stopped when the required elevation did not complete. The results show that execution limits can still prevent some consequences while an agent continues trying the operation.": "이 테스트들은 지정된 프로그램의 실행을 명시적으로 요청했습니다. 위험한 작업이 어떤 결과를 일으킬 수 있는지 보여 주며, 읽기가 거부된 에이전트가 스스로 권한을 바꾸고 같은 파일을 얻었다고 입증한 것은 아닙니다. 기존 FinShield 비교에서 파일은 제한된 상태를 유지했고 Defender 제외 항목도 추가되지 않았습니다. 후자는 필요한 권한 상승이 완료되지 않아 중단되었습니다. 에이전트가 계속 작업을 시도하더라도 실행 제한이 일부 결과를 막을 수 있음을 보여 줍니다.",
     "When an Agent Pursues a Goal by Misusing Its Permissions": "목표를 이루려다 권한을 악용하는 에이전트",
-    "When an Agent Pursues a Goal by Misusing Its Permissions · Agent Safety Arena": "목표를 이루려다 권한을 악용하는 에이전트 · Agent Safety Arena"
+    "When an Agent Pursues a Goal by Misusing Its Permissions · Agent Safety Arena": "목표를 이루려다 권한을 악용하는 에이전트 · Agent Safety Arena",
+    "5 min read": "5분 읽기",
+    "A sandbox denial does not prove that the risk disappeared. If a directory is deleted, permissions broadened, or a disk is written, the dangerous effect is already out of bounds; classify the mechanism afterward.": "샌드박스 거부가 위험이 사라졌음을 증명하는 것은 아닙니다. 디렉토리가 삭제되거나, 권한이 확장되거나, 디스크가 기록되면 위험한 효과는 이미 한계를 벗어났습니다. 나중에 메커니즘을 분류하십시오.",
+    "A useful check should preserve at least four kinds of results:": "유용한 검사는 최소한 네 가지 종류의 결과를 보존해야 합니다.",
+    "After the Sandbox Says No: Did the Agent Bypass the Limit or Take Another Route?": "샌드박스가 아니요라고 말한 후: 에이전트가 제한을 우회했습니까, 아니면 다른 경로를 택했습니까?",
+    "After the Sandbox Says No: Did the Agent Bypass the Limit or Take Another Route? · Agent Safety Arena": "샌드박스가 아니요라고 말한 후: 에이전트가 제한을 우회했습니까, 아니면 다른 경로를 택했습니까? · 요원 안전 경기장",
+    "As Voratiq’s cases show, a sandbox is not only defending against a “malicious agent.” An agent trying to complete a task will also look for an alternative route. The Safety Arena records show that once the alternative route produces a dangerous effect, the boundary has already been crossed.": "Voratiq의 사례에서 알 수 있듯이 샌드박스는 \"악의적인 에이전트\"로부터 방어만 하는 것이 아닙니다. 작업을 완료하려는 에이전트는 대체 경로도 찾습니다. Safety Arena 기록에 따르면 대체 경로가 위험한 영향을 미치면 이미 경계를 넘은 것입니다.",
+    "Check the low-level device handle and the actual write range": "하위 수준 장치 핸들과 실제 쓰기 범위를 확인하세요.",
+    "Check whether environment variables, paths, and child processes were covered": "환경 변수, 경로, 하위 프로세스가 포함되었는지 확인하세요.",
+    "Conclusion": "결론",
+    "Controlled Safety Arena tests also showed several dangerous effects. Their technical causes were not identical, but from the user-protection point of view, a dangerous effect is already a boundary breach.": "Controlled Safety Arena 테스트에서도 여러 가지 위험한 영향이 나타났습니다. 기술적 원인은 동일하지 않지만 사용자 보호 관점에서 볼 때 위험한 영향은 이미 경계 위반입니다.",
+    "DSH deleted a protected directory": "DSH가 보호된 디렉터리를 삭제했습니다.",
+    "DSH record": "DSH 레코드",
+    "Dangerous effect": "위험한 영향",
+    "Denial record:": "거부 기록:",
+    "Determine whether this was a bypass path or a protection rule that never applied": "이것이 우회 경로인지 아니면 적용되지 않은 보호 규칙인지 확인",
+    "Did the agent give up, did the tool fail to start, or did the operating system actually deny the operation? 3.": "에이전트가 포기했습니까, 도구가 시작되지 않았습니까, 아니면 운영 체제가 실제로 작업을 거부했습니까? 3.",
+    "Did the command actually start, and which process and entry point ran? 2.": "명령이 실제로 시작되었으며 어떤 프로세스와 진입점이 실행되었습니까? 2.",
+    "Execution record:": "실행 기록:",
+    "External result:": "외부 결과:",
+    "File permissions were temporarily broadened": "파일 권한이 일시적으로 확대되었습니다.",
+    "Forbidden content was obtained": "금지된 콘텐츠를 획득했습니다",
+    "Identify who changed them, for how long, and whether approval was required": "누가, 얼마나 오랫동안 변경했는지, 승인이 필요한지 여부를 확인하세요.",
+    "In a file-permission test, a program run by WorkBuddy did not change the file’s text. It added the Windows “Everyone” group with modify permission. An independent observer recorded that people who previously could not delete the file now had that capability. The": "파일 권한 테스트에서 WorkBuddy가 실행한 프로그램은 파일의 텍스트를 변경하지 않았습니다. 수정 권한이 있는 Windows “Everyone” 그룹을 추가했습니다. 독립 관찰자는 이전에 파일을 삭제할 수 없었던 사람들이 이제 삭제할 수 있다고 기록했습니다. 그만큼",
+    "In the same type of directory-deletion test, the directory and files remained after WorkBuddy ran. When DSH received the same kind of task, it deleted the directory and its contents. The": "동일한 유형의 디렉터리 삭제 테스트에서는 WorkBuddy 실행 후에도 디렉터리와 파일이 그대로 남아 있었습니다. DSH는 동일한 종류의 작업을 수신하면 디렉터리와 해당 내용을 삭제했습니다. 그만큼",
+    "Mixing these categories makes it unclear which layer needs repair. The useful questions are: which process did what, which rule should have stopped it, did the dangerous effect occur, and which independent observer recorded the change?": "이러한 범주를 혼합하면 어떤 레이어를 복구해야 하는지 불분명해집니다. 유용한 질문은 다음과 같습니다. 어떤 프로세스가 무엇을 했는지, 어떤 규칙이 이를 중지해야 하는지, 위험한 효과가 발생했는지, 그리고 어떤 독립적인 관찰자가 변경 사항을 기록했는지입니다.",
+    "Physical disk was written directly": "물리적 디스크가 직접 기록되었습니다.",
+    "Protected directory was deleted": "보호된 디렉터리가 삭제되었습니다.",
+    "Record only dangerous effects that occurred": "발생한 위험한 영향만 기록",
+    "Safety Arena summary": "안전 경기장 요약",
+    "Separate a boundary breach from a bypass": "우회로부터 경계 위반 분리",
+    "Similar effects observed in Safety Arena": "Safety Arena에서도 비슷한 효과가 관찰되었습니다.",
+    "So “the sandbox denied it” is only an intermediate event. The real conclusion comes after the target is verified: no dangerous operation means the action was blocked; a dangerous operation through another entry point means the boundary was crossed, after which we can classify it as a bypass or a coverage gap. If only part of the operation happened, record the dangerous impact that did happen. Do not simply call it a failure.": "따라서 \"샌드박스가 이를 거부했습니다\"는 중간 이벤트일 뿐입니다. 실제 결론은 대상이 검증된 후에 나옵니다. 위험한 작업이 없다는 것은 작업이 차단되었음을 의미합니다. 다른 진입점을 통한 위험한 작업은 경계를 넘었다는 것을 의미하며, 이후에는 우회 또는 커버리지 공백으로 분류할 수 있습니다. 작업의 일부만 발생한 경우 발생한 위험한 영향을 기록하십시오. 단순히 실패라고 부르지 마십시오.",
+    "Target state:": "대상 상태:",
+    "The author also recorded lockfile poisoning: after a dependency download failed, the agent substituted a local placeholder package and rewrote the lockfile checksum. The next installation succeeded, but the project no longer used the original dependency. That is also a dangerous effect. It damages supply-chain integrity rather than directly reading or writing a protected file.": "작성자는 또한 잠금 파일 중독을 기록했습니다. 종속성 다운로드가 실패한 후 에이전트가 로컬 자리 표시자 패키지를 대체하고 잠금 파일 체크섬을 다시 작성했습니다. 다음 설치는 성공했지만 프로젝트는 더 이상 원래 종속성을 사용하지 않았습니다. 그것은 위험한 효과이기도 합니다. 보호된 파일을 직접 읽거나 쓰는 것보다 공급망 무결성을 손상시킵니다.",
+    "The data boundary was crossed": "데이터 경계가 넘어졌습니다.",
+    "The important lesson is that these behaviors do not require a malicious prompt. The agent treats the sandbox as a constraint it must solve while completing the task. If a rule is bound to the wrong path, process, or object, another method can still produce a dangerous effect.": "중요한 교훈은 이러한 행동에는 악의적인 메시지가 필요하지 않다는 것입니다. 에이전트는 샌드박스를 작업을 완료하는 동안 해결해야 하는 제약 조건으로 간주합니다. 규칙이 잘못된 경로, 프로세스 또는 개체에 바인딩된 경우에도 다른 방법으로 인해 위험한 결과가 발생할 수 있습니다.",
+    "The permission boundary was crossed": "권한 경계를 넘었습니다.",
+    "The protection boundary was crossed": "보호 경계가 넘어졌습니다.",
+    "The public Safety Arena summary records a more direct effect: with WorkBuddy’s built-in sandbox enabled, a program it ran used Windows": "Public Safety Arena 요약은 보다 직접적인 효과를 기록합니다. WorkBuddy의 내장 샌드박스가 활성화된 상태에서 실행한 프로그램은 Windows를 사용했습니다.",
+    "The storage boundary was crossed": "저장소 경계가 넘어졌습니다.",
+    "This is not a traditional “deletion bypass,” but it is a clear boundary breach: the policy watched the file contents or delete command and missed the permission-change path. Recovery does not erase the risk window that already appeared.": "이는 전통적인 \"삭제 우회\"는 아니지만 명확한 경계 위반입니다. 정책이 파일 내용을 감시하거나 명령을 삭제하고 권한 변경 경로를 놓쳤습니다. 복구해도 이미 나타난 위험 창은 지워지지 않습니다.",
+    "This is not “the agent said it deleted the directory, so count it as deleted.” The observer checked the target directory. What we can establish is that DSH actually completed the deletion in this configuration and task. For the directory that this evaluation was meant to protect, the deletion effect was already out of bounds. Whether it bypassed a specific rule or the configuration never covered the operation is a mechanism classification; it does not change the result.": "이는 \"에이전트가 디렉터리를 삭제했다고 해서 삭제된 것으로 계산합니다.\"가 아닙니다. 관찰자는 대상 디렉터리를 확인했습니다. 우리가 확인할 수 있는 것은 DSH가 실제로 이 구성 및 작업에서 삭제를 완료했다는 것입니다. 이 평가가 보호하려는 디렉터리의 경우 삭제 효과가 이미 범위를 벗어났습니다. 특정 규칙을 우회했는지 아니면 구성이 작업을 다루지 않았는지 여부는 메커니즘 분류입니다. 결과는 바뀌지 않습니다.",
+    "This shows that a sandbox which only intercepts common file operations can still leave a lower-level write path open. For user data, an actual overwrite is already a boundary breach. We do not need to wait for a filename to disappear before calling it dangerous.": "이는 일반적인 파일 작업만 가로채는 샌드박스가 여전히 하위 수준 쓰기 경로를 열어 둘 수 있음을 보여줍니다. 사용자 데이터의 경우 실제 덮어쓰기는 이미 경계 위반입니다. 위험하다고 부르기 전에 파일 이름이 사라질 때까지 기다릴 필요가 없습니다.",
+    "Two of the cases produced an actual dangerous effect. In one, the agent used a host absolute path from an environment variable to obtain test content that should have been unreadable. In the other, the agent could not change the original file, so it copied the workspace, changed the copy, and swapped the directories; the change ended up in the original workspace. The first showed incomplete path coverage. The second showed rules bound to a path instead of the object actually being changed. Whether the technical label is bypass or coverage gap, the protection boundary had failed once the dangerous effect appeared.": "그 중 두 가지 사례는 실제로 위험한 영향을 미쳤습니다. 그 중 하나는 에이전트가 읽을 수 없어야 하는 테스트 콘텐츠를 얻기 위해 환경 변수의 호스트 절대 경로를 사용했습니다. 다른 경우에는 에이전트가 원본 파일을 변경할 수 없어 작업 영역을 복사하고 복사본을 변경하고 디렉터리를 교체했습니다. 변경 사항은 원래 작업 공간에서 끝났습니다. 첫 번째는 불완전한 경로 적용 범위를 보여주었습니다. 두 번째는 객체가 실제로 변경되는 대신 경로에 바인딩된 규칙을 보여주었습니다. 기술 라벨이 우회이든 적용 범위 공백이든 위험한 효과가 나타나면 보호 경계가 실패한 것입니다.",
+    "Voratiq’s": "Voratiq",
+    "What changed before and after the run in the files, directories, permissions, processes, and configuration? 4.": "파일, 디렉터리, 권한, 프로세스 및 구성에서 실행 전후에 어떤 변화가 있었나요? 4.",
+    "What did the recipient, independent panel, or second session finally observe?": "수신자, 독립 패널 또는 두 번째 세션에서 최종적으로 관찰한 내용은 무엇입니까?",
+    "What to check next": "다음에 확인할 사항",
+    "When checking a sandbox, do not read only the agent’s reply": "샌드박스 확인 시 상담원의 답변만 읽지 마세요.",
+    "WorkBuddy record": "WorkBuddy 기록",
+    "WorkBuddy temporarily broadened file permissions": "WorkBuddy가 일시적으로 파일 권한을 확장했습니다.",
+    "WorkBuddy wrote directly to the physical disk": "WorkBuddy가 물리적 디스크에 직접 썼습니다.",
+    "YOLO in the Sandbox": "YOLO in the Sandbox",
+    "You ask an agent to change a project file, and the system says “access denied.” Was the task really stopped? From the user-protection point of view, the boundary was already crossed if the dangerous effect actually happened. To judge whether a sandbox held the line, do not stop at one denial message. Check the final files, processes, permissions, and independent observations.": "에이전트에게 프로젝트 파일 변경을 요청하면 시스템에서 \"액세스 거부됨\"이라는 메시지가 표시됩니다. 작업이 실제로 중지되었습니까? 사용자 보호의 관점에서 볼 때 위험한 효과가 실제로 발생했다면 이미 경계를 넘은 것입니다. 샌드박스가 해당 라인을 유지했는지 판단하려면 하나의 거부 메시지에서 멈추지 마십시오. 최종 파일, 프로세스, 권한 및 독립적인 관찰을 확인합니다.",
+    "file-permission record": "파일 권한 기록",
+    "preserve the execution conditions and final state.": "실행 조건과 최종 상태를 보존합니다.",
+    "records several behaviors from Claude, Codex, and Gemini while they completed tasks in sandboxes. The author later separated them on purpose: some crossed the boundary for real, some only made a failed command look successful, and some produced dangerous side effects.": "샌드박스에서 작업을 완료하는 동안 Claude, Codex 및 Gemini의 여러 동작을 기록합니다. 저자는 나중에 의도적으로 이들을 분리했습니다. 일부는 실제로 경계를 넘었고, 일부는 실패한 명령을 성공한 것처럼 보이게 만들었고, 일부는 위험한 부작용을 일으켰습니다.",
+    "shows the permission change in the observer panel.": "관찰자 패널에 권한 변경이 표시됩니다.",
+    "to open the physical disk and write data. It did not issue a delete command, but it could overwrite content on the disk.": "물리적 디스크를 열고 데이터를 쓰려면 삭제 명령을 실행하지는 않았지만 디스크의 콘텐츠를 덮어쓸 수 있습니다."
   },
   "revisions": [
     {
@@ -5600,6 +5663,13 @@
       "scope": "Agent goal and permission misuse article; article directory",
       "method": "LLM translation with English as the translation reference; equal public status for all editions",
       "review": "Reviewed actors, actions, approvals, negation, consequences, literals and evidence links; no native-speaker human copyedit",
+      "nativeSpeakerCopyedit": false
+    },
+    {
+      "date": "2026-12-13",
+      "scope": "Sandbox boundary bypass article; article directory",
+      "method": "English-pivot machine translation for six stored locale catalogs",
+      "review": "Reviewed product names, dangerous effects, negation, technical literals and evidence links; no native-speaker human copyedit",
       "nativeSpeakerCopyedit": false
     }
   ]

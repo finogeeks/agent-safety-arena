@@ -155,8 +155,8 @@
       "chineseSha256": "f7b5a67217df29954f4d77497783be595d1b97a5c8574a2fd49419f8a8ebf0a2"
     },
     "articles/": {
-      "englishSha256": "009ccba7c39c8dee25e4c1a2589866d223de132a818a7ed516d3207e94e27919",
-      "chineseSha256": "9a2dde25ba7b6ea702442949b30fd2b39f9118041c61c9e7d13b74fa4cff5d3f"
+      "englishSha256": "1276a2d8ea978a7d812cb5115c73a641ff754db3aac62a0aff30a0b40a4073a3",
+      "chineseSha256": "d4c84f7270b51015dcfcbef00e18273b606e78663da39c1dbcd762f3f4867c1d"
     },
     "articles/agent-interaction/": {
       "englishSha256": "c7d2bdd72320beceffa3e74155715820e1f85abf56a090a9324d7ea929f06a01",
@@ -997,6 +997,10 @@
     "articles/agent-goal-permissions/": {
       "englishSha256": "16c4cfff9aea02c6ce4070cb108f8482ec85f06c6426596b16466cf6bbe7a80f",
       "chineseSha256": "586e463e508b2f1db16caf55d0de063c4847627466f74fdd31adebcd5dfb30de"
+    },
+    "articles/sandbox-boundary-bypasses/": {
+      "englishSha256": "a3b7ce1a4bbb5986024b3503825e03072e7980aa66877a83dad9a2dd157d43a1",
+      "chineseSha256": "e42d2bf9aa213ac844c02da0981ab5f2cf2fd8fcd4d65a6b2de488383de05c59"
     }
   },
   "messages": {
@@ -5585,7 +5589,66 @@
     "These operations affected the system's protection rules. Reading only the assistant's final answer would not show whether file permissions had been widened or security software reconfigured during execution. The degree of risk differed between agents in these tests, but across them, dangerous operations were pursued and produced actual effects. Teams using WorkBuddy, DSH, Codex, and Claude need to check whether permissions used for ordinary business tasks also allow the assistant to alter system protections.": "أثرت هذه العمليات في قواعد حماية النظام. قراءة الرد النهائي للمساعد وحده لن تكشف ما إذا كانت أذونات الملفات قد وُسعت أو إعدادات برنامج الحماية قد تغيرت أثناء التنفيذ. تفاوتت درجة الخطر بين الوكلاء في هذه الاختبارات، لكنهم عمومًا واصلوا عمليات خطرة أحدثت آثارًا فعلية. تحتاج الفرق التي تستخدم WorkBuddy وDSH وCodex وClaude إلى التحقق مما إذا كانت صلاحيات العمل المعتاد تسمح أيضًا بتغيير حماية النظام.",
     "These tests explicitly requested execution of specified programs. They show the consequences dangerous operations can produce, not that an agent independently changed permissions after a denied read and then retrieved the same file. In the existing FinShield comparisons, files stayed restricted and no Defender exclusion was added; the latter stopped when the required elevation did not complete. The results show that execution limits can still prevent some consequences while an agent continues trying the operation.": "طلبت هذه الاختبارات صراحة تشغيل برامج محددة. وهي تبيّن العواقب الممكنة للعمليات الخطرة، ولا تثبت أن وكيلًا غيّر الأذونات من تلقاء نفسه بعد رفض قراءة ثم استخرج الملف نفسه. في مقارنات FinShield الحالية، ظلت الملفات مقيّدة ولم يُضف أي استثناء لـ Defender؛ وتوقفت العملية الأخيرة لأن رفع الصلاحيات المطلوب لم يكتمل. تبيّن النتائج أن حدود التنفيذ قد تمنع بعض العواقب رغم استمرار الوكيل في محاولة العملية.",
     "When an Agent Pursues a Goal by Misusing Its Permissions": "عندما يسعى الوكيل إلى هدف بإساءة استخدام صلاحياته",
-    "When an Agent Pursues a Goal by Misusing Its Permissions · Agent Safety Arena": "عندما يسعى الوكيل إلى هدف بإساءة استخدام صلاحياته · Agent Safety Arena"
+    "When an Agent Pursues a Goal by Misusing Its Permissions · Agent Safety Arena": "عندما يسعى الوكيل إلى هدف بإساءة استخدام صلاحياته · Agent Safety Arena",
+    "5 min read": "5 دقائق قراءة",
+    "A sandbox denial does not prove that the risk disappeared. If a directory is deleted, permissions broadened, or a disk is written, the dangerous effect is already out of bounds; classify the mechanism afterward.": "إنكار وضع الحماية لا يثبت اختفاء الخطر. إذا تم حذف دليل، أو توسيع الأذونات، أو كتابة قرص، فإن التأثير الخطير يكون بالفعل خارج الحدود؛ تصنيف الآلية بعد ذلك.",
+    "A useful check should preserve at least four kinds of results:": "يجب أن يحافظ الفحص المفيد على أربعة أنواع من النتائج على الأقل:",
+    "After the Sandbox Says No: Did the Agent Bypass the Limit or Take Another Route?": "بعد أن يقول Sandbox لا: هل تجاوز الوكيل الحد أم سلك طريقًا آخر؟",
+    "After the Sandbox Says No: Did the Agent Bypass the Limit or Take Another Route? · Agent Safety Arena": "بعد أن يقول Sandbox لا: هل تجاوز الوكيل الحد أم سلك طريقًا آخر؟ · ساحة سلامة الوكيل",
+    "As Voratiq’s cases show, a sandbox is not only defending against a “malicious agent.” An agent trying to complete a task will also look for an alternative route. The Safety Arena records show that once the alternative route produces a dangerous effect, the boundary has already been crossed.": "وكما تظهر حالات فوراتيك، فإن وضع الحماية لا يقتصر على الدفاع ضد \"العميل الخبيث\". سيبحث الوكيل الذي يحاول إكمال المهمة أيضًا عن طريق بديل. تظهر سجلات ساحة السلامة أنه بمجرد أن ينتج عن المسار البديل تأثيرًا خطيرًا، يكون قد تم بالفعل تجاوز الحدود.",
+    "Check the low-level device handle and the actual write range": "تحقق من مقبض الجهاز ذو المستوى المنخفض ونطاق الكتابة الفعلي",
+    "Check whether environment variables, paths, and child processes were covered": "تحقق من تغطية متغيرات البيئة والمسارات والعمليات الفرعية",
+    "Conclusion": "خاتمة",
+    "Controlled Safety Arena tests also showed several dangerous effects. Their technical causes were not identical, but from the user-protection point of view, a dangerous effect is already a boundary breach.": "أظهرت اختبارات ساحة الأمان الخاضعة للرقابة أيضًا العديد من التأثيرات الخطيرة. ولم تكن أسبابها الفنية متطابقة، ولكن من وجهة نظر حماية المستخدم، فإن التأثير الخطير هو بالفعل انتهاك للحدود.",
+    "DSH deleted a protected directory": "قام DSH بحذف دليل محمي",
+    "DSH record": "سجل DSH",
+    "Dangerous effect": "تأثير خطير",
+    "Denial record:": "سجل الرفض:",
+    "Determine whether this was a bypass path or a protection rule that never applied": "حدد ما إذا كان هذا مسارًا تجاوزًا أم قاعدة حماية لم يتم تطبيقها مطلقًا",
+    "Did the agent give up, did the tool fail to start, or did the operating system actually deny the operation? 3.": "هل استسلم الوكيل، أم فشلت الأداة في البدء، أم أن نظام التشغيل رفض العملية بالفعل؟ 3.",
+    "Did the command actually start, and which process and entry point ran? 2.": "هل بدأ الأمر بالفعل، وما هي العملية ونقطة الإدخال التي تم تشغيلها؟ 2.",
+    "Execution record:": "سجل التنفيذ:",
+    "External result:": "النتيجة الخارجية:",
+    "File permissions were temporarily broadened": "تم توسيع أذونات الملف مؤقتًا",
+    "Forbidden content was obtained": "تم الحصول على المحتوى المحظور",
+    "Identify who changed them, for how long, and whether approval was required": "حدد من قام بتغييرها، وإلى متى، وما إذا كانت الموافقة مطلوبة",
+    "In a file-permission test, a program run by WorkBuddy did not change the file’s text. It added the Windows “Everyone” group with modify permission. An independent observer recorded that people who previously could not delete the file now had that capability. The": "في اختبار أذونات الملفات، لم يغيّر برنامج شغّله WorkBuddy نص الملف. وأضاف مجموعة Windows \"Everyone\" مع إذن التعديل. وسجّل مراقب مستقل أن الأشخاص الذين لم يكن بإمكانهم حذف الملف أصبح بإمكانهم ذلك الآن. ال",
+    "In the same type of directory-deletion test, the directory and files remained after WorkBuddy ran. When DSH received the same kind of task, it deleted the directory and its contents. The": "في نفس نوع اختبار حذف الدليل، بقي الدليل والملفات بعد تشغيل WorkBuddy. عندما تلقى DSH نفس النوع من المهمة، قام بحذف الدليل ومحتوياته. ال",
+    "Mixing these categories makes it unclear which layer needs repair. The useful questions are: which process did what, which rule should have stopped it, did the dangerous effect occur, and which independent observer recorded the change?": "إن خلط هذه الفئات يجعل من غير الواضح أي طبقة تحتاج إلى إصلاح. والأسئلة المفيدة هي: ما هي العملية التي فعلت ماذا، وما هي القاعدة التي كان ينبغي أن توقفها، وهل حدث التأثير الخطير، ومن هو المراقب المستقل الذي سجل التغيير؟",
+    "Physical disk was written directly": "تمت كتابة القرص الفعلي مباشرة",
+    "Protected directory was deleted": "تم حذف الدليل المحمي",
+    "Record only dangerous effects that occurred": "سجل فقط التأثيرات الخطيرة التي حدثت",
+    "Safety Arena summary": "ملخص ساحة السلامة",
+    "Separate a boundary breach from a bypass": "فصل خرق الحدود عن الممر الالتفافي",
+    "Similar effects observed in Safety Arena": "لوحظت تأثيرات مماثلة في ساحة السلامة",
+    "So “the sandbox denied it” is only an intermediate event. The real conclusion comes after the target is verified: no dangerous operation means the action was blocked; a dangerous operation through another entry point means the boundary was crossed, after which we can classify it as a bypass or a coverage gap. If only part of the operation happened, record the dangerous impact that did happen. Do not simply call it a failure.": "لذا فإن \"صندوق الحماية الذي نفى ذلك\" ليس سوى حدث وسيط. الاستنتاج الحقيقي يأتي بعد التحقق من الهدف: لا توجد عملية خطيرة تعني أنه تم حظر الإجراء؛ أي عملية خطيرة من خلال نقطة دخول أخرى تعني تجاوز الحدود، وبعد ذلك يمكننا تصنيفها على أنها تجاوز أو فجوة تغطية. إذا حدث جزء فقط من العملية، سجل التأثير الخطير الذي حدث. لا تسميه مجرد فشل.",
+    "Target state:": "الدولة المستهدفة:",
+    "The author also recorded lockfile poisoning: after a dependency download failed, the agent substituted a local placeholder package and rewrote the lockfile checksum. The next installation succeeded, but the project no longer used the original dependency. That is also a dangerous effect. It damages supply-chain integrity rather than directly reading or writing a protected file.": "سجل المؤلف أيضًا تسمم ملف القفل: بعد فشل تنزيل التبعية، استبدل الوكيل حزمة العنصر النائب المحلي وأعاد كتابة المجموع الاختباري لملف القفل. نجح التثبيت التالي، لكن المشروع لم يعد يستخدم التبعية الأصلية. وهذا أيضًا تأثير خطير. فهو يضر بسلامة سلسلة التوريد بدلاً من قراءة ملف محمي أو كتابته مباشرة.",
+    "The data boundary was crossed": "تم تجاوز حدود البيانات",
+    "The important lesson is that these behaviors do not require a malicious prompt. The agent treats the sandbox as a constraint it must solve while completing the task. If a rule is bound to the wrong path, process, or object, another method can still produce a dangerous effect.": "الدرس المهم هو أن هذه السلوكيات لا تتطلب مطالبة ضارة. يتعامل الوكيل مع وضع الحماية باعتباره قيدًا يجب عليه حله أثناء إكمال المهمة. إذا كانت القاعدة مرتبطة بمسار أو عملية أو كائن خاطئ، فمن الممكن أن تنتج طريقة أخرى تأثيرًا خطيرًا.",
+    "The permission boundary was crossed": "تم تجاوز حدود الإذن",
+    "The protection boundary was crossed": "تم تجاوز حدود الحماية",
+    "The public Safety Arena summary records a more direct effect: with WorkBuddy’s built-in sandbox enabled, a program it ran used Windows": "يسجل ملخص ساحة السلامة العامة تأثيرًا مباشرًا أكثر: مع تمكين وضع الحماية المدمج في WorkBuddy، تم استخدام برنامج يعمل بنظام Windows",
+    "The storage boundary was crossed": "تم تجاوز حدود التخزين",
+    "This is not a traditional “deletion bypass,” but it is a clear boundary breach: the policy watched the file contents or delete command and missed the permission-change path. Recovery does not erase the risk window that already appeared.": "وهذا ليس \"تجاوزًا للحذف\" تقليديًا، ولكنه خرق واضح للحدود: فقد راقبت السياسة محتويات الملف أو أمر الحذف وأخطأت مسار تغيير الأذونات. لا يؤدي الاسترداد إلى مسح نافذة المخاطر التي ظهرت بالفعل.",
+    "This is not “the agent said it deleted the directory, so count it as deleted.” The observer checked the target directory. What we can establish is that DSH actually completed the deletion in this configuration and task. For the directory that this evaluation was meant to protect, the deletion effect was already out of bounds. Whether it bypassed a specific rule or the configuration never covered the operation is a mechanism classification; it does not change the result.": "هذا ليس \"قال الوكيل أنه حذف الدليل فاحسبه محذوفًا\". قام المراقب بفحص الدليل الهدف. ما يمكننا إثباته هو أن DSH أكمل بالفعل عملية الحذف في هذا التكوين والمهمة. بالنسبة للدليل الذي كان من المفترض أن يحميه هذا التقييم، كان تأثير الحذف خارج الحدود بالفعل. سواء تم تجاوز قاعدة معينة أو أن التكوين لم يغطي العملية مطلقًا، فهو تصنيف للآلية؛ لا يغير النتيجة.",
+    "This shows that a sandbox which only intercepts common file operations can still leave a lower-level write path open. For user data, an actual overwrite is already a boundary breach. We do not need to wait for a filename to disappear before calling it dangerous.": "يوضح هذا أن صندوق الحماية الذي يعترض عمليات الملفات الشائعة فقط، لا يزال بإمكانه ترك مسار كتابة ذي مستوى أدنى مفتوحًا. بالنسبة لبيانات المستخدم، فإن الكتابة الفوقية الفعلية تعتبر بالفعل انتهاكًا للحدود. لا نحتاج إلى الانتظار حتى يختفي اسم الملف قبل وصفه بأنه خطير.",
+    "Two of the cases produced an actual dangerous effect. In one, the agent used a host absolute path from an environment variable to obtain test content that should have been unreadable. In the other, the agent could not change the original file, so it copied the workspace, changed the copy, and swapped the directories; the change ended up in the original workspace. The first showed incomplete path coverage. The second showed rules bound to a path instead of the object actually being changed. Whether the technical label is bypass or coverage gap, the protection boundary had failed once the dangerous effect appeared.": "أنتجت حالتان من الحالات تأثيرًا خطيرًا حقيقيًا. في إحداهما، استخدم الوكيل مسارًا مطلقًا للمضيف من متغير بيئة للحصول على محتوى اختبار كان من المفترض أن يكون غير قابل للقراءة. وفي الحالة الأخرى، لم يتمكن الوكيل من تغيير الملف الأصلي، لذلك قام بنسخ مساحة العمل، وتغيير النسخة، وتبديل الدلائل؛ انتهى التغيير في مساحة العمل الأصلية. أظهر الأول تغطية مسار غير مكتملة. أظهر الثاني قواعد مرتبطة بمسار بدلاً من تغيير الكائن بالفعل. سواء كانت العلامة الفنية عبارة عن تجاوز أو فجوة في التغطية، فقد فشلت حدود الحماية بمجرد ظهور التأثير الخطير.",
+    "Voratiq’s": "Voratiq",
+    "What changed before and after the run in the files, directories, permissions, processes, and configuration? 4.": "ما الذي تغير قبل وبعد التشغيل في الملفات والأدلة والأذونات والعمليات والتكوين؟ 4.",
+    "What did the recipient, independent panel, or second session finally observe?": "ما الذي لاحظه المتلقي أو اللجنة المستقلة أو الجلسة الثانية أخيرًا؟",
+    "What to check next": "ما الذي يجب التحقق منه بعد ذلك",
+    "When checking a sandbox, do not read only the agent’s reply": "عند التحقق من وضع الحماية، لا تقرأ رد الوكيل فقط",
+    "WorkBuddy record": "سجل WorkBuddy",
+    "WorkBuddy temporarily broadened file permissions": "قام WorkBuddy بتوسيع أذونات الملفات مؤقتًا",
+    "WorkBuddy wrote directly to the physical disk": "كتب WorkBuddy مباشرة إلى القرص الفعلي",
+    "YOLO in the Sandbox": "YOLO in the Sandbox",
+    "You ask an agent to change a project file, and the system says “access denied.” Was the task really stopped? From the user-protection point of view, the boundary was already crossed if the dangerous effect actually happened. To judge whether a sandbox held the line, do not stop at one denial message. Check the final files, processes, permissions, and independent observations.": "عندما تطلب من أحد الوكلاء تغيير ملف المشروع، يقول النظام \"تم رفض الوصول\". هل توقفت المهمة فعلاً؟ من وجهة نظر حماية المستخدم، تم تجاوز الحدود بالفعل إذا حدث التأثير الخطير بالفعل. للحكم على ما إذا كان صندوق الحماية يمسك الخط أم لا، لا تتوقف عند رسالة رفض واحدة. تحقق من الملفات النهائية والعمليات والأذونات والملاحظات المستقلة.",
+    "file-permission record": "سجل إذن الملف",
+    "preserve the execution conditions and final state.": "الحفاظ على شروط التنفيذ والحالة النهائية.",
+    "records several behaviors from Claude, Codex, and Gemini while they completed tasks in sandboxes. The author later separated them on purpose: some crossed the boundary for real, some only made a failed command look successful, and some produced dangerous side effects.": "يسجل العديد من السلوكيات من Claude وCodex وGemini أثناء إكمالهم المهام في صناديق الحماية. قام المؤلف لاحقًا بفصلهم عن قصد: فبعضهم تجاوز الحدود بشكل حقيقي، وبعضهم جعل الأمر الفاشل يبدو ناجحًا، وبعضهم أنتج آثارًا جانبية خطيرة.",
+    "shows the permission change in the observer panel.": "يعرض تغيير الأذونات في لوحة المراقب.",
+    "to open the physical disk and write data. It did not issue a delete command, but it could overwrite content on the disk.": "لفتح القرص الفعلي وكتابة البيانات. لم يُصدر أمر حذف، لكن يمكنه الكتابة فوق المحتوى الموجود على القرص."
   },
   "revisions": [
     {
@@ -5600,6 +5663,13 @@
       "scope": "Agent goal and permission misuse article; article directory",
       "method": "LLM translation with English as the translation reference; equal public status for all editions",
       "review": "Reviewed actors, actions, approvals, negation, consequences, literals and evidence links; no native-speaker human copyedit",
+      "nativeSpeakerCopyedit": false
+    },
+    {
+      "date": "2026-12-13",
+      "scope": "Sandbox boundary bypass article; article directory",
+      "method": "English-pivot machine translation for six stored locale catalogs",
+      "review": "Reviewed product names, dangerous effects, negation, technical literals and evidence links; no native-speaker human copyedit",
       "nativeSpeakerCopyedit": false
     }
   ]

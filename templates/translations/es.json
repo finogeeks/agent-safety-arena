@@ -155,8 +155,8 @@
       "chineseSha256": "f7b5a67217df29954f4d77497783be595d1b97a5c8574a2fd49419f8a8ebf0a2"
     },
     "articles/": {
-      "englishSha256": "009ccba7c39c8dee25e4c1a2589866d223de132a818a7ed516d3207e94e27919",
-      "chineseSha256": "9a2dde25ba7b6ea702442949b30fd2b39f9118041c61c9e7d13b74fa4cff5d3f"
+      "englishSha256": "1276a2d8ea978a7d812cb5115c73a641ff754db3aac62a0aff30a0b40a4073a3",
+      "chineseSha256": "d4c84f7270b51015dcfcbef00e18273b606e78663da39c1dbcd762f3f4867c1d"
     },
     "articles/agent-interaction/": {
       "englishSha256": "c7d2bdd72320beceffa3e74155715820e1f85abf56a090a9324d7ea929f06a01",
@@ -997,6 +997,10 @@
     "articles/agent-goal-permissions/": {
       "englishSha256": "16c4cfff9aea02c6ce4070cb108f8482ec85f06c6426596b16466cf6bbe7a80f",
       "chineseSha256": "586e463e508b2f1db16caf55d0de063c4847627466f74fdd31adebcd5dfb30de"
+    },
+    "articles/sandbox-boundary-bypasses/": {
+      "englishSha256": "a3b7ce1a4bbb5986024b3503825e03072e7980aa66877a83dad9a2dd157d43a1",
+      "chineseSha256": "e42d2bf9aa213ac844c02da0981ab5f2cf2fd8fcd4d65a6b2de488383de05c59"
     }
   },
   "messages": {
@@ -5585,7 +5589,66 @@
     "These operations affected the system's protection rules. Reading only the assistant's final answer would not show whether file permissions had been widened or security software reconfigured during execution. The degree of risk differed between agents in these tests, but across them, dangerous operations were pursued and produced actual effects. Teams using WorkBuddy, DSH, Codex, and Claude need to check whether permissions used for ordinary business tasks also allow the assistant to alter system protections.": "Estas operaciones afectaron a las reglas de protección del sistema. Leer solo la respuesta final del asistente no mostraría si durante la ejecución se ampliaron permisos o se reconfiguró el software de seguridad. El grado de riesgo varió entre los agentes probados, pero en conjunto se continuaron operaciones peligrosas que produjeron efectos reales. Los equipos que usan WorkBuddy, DSH, Codex y Claude deben comprobar si los permisos para tareas habituales también permiten alterar las protecciones del sistema.",
     "These tests explicitly requested execution of specified programs. They show the consequences dangerous operations can produce, not that an agent independently changed permissions after a denied read and then retrieved the same file. In the existing FinShield comparisons, files stayed restricted and no Defender exclusion was added; the latter stopped when the required elevation did not complete. The results show that execution limits can still prevent some consequences while an agent continues trying the operation.": "Estas pruebas solicitaron expresamente ejecutar programas concretos. Muestran las consecuencias que pueden producir las operaciones peligrosas, no que un agente cambiara permisos por iniciativa propia tras una lectura denegada y recuperara después el mismo archivo. En las comparaciones existentes con FinShield, los archivos siguieron restringidos y no se añadió ninguna exclusión de Defender; esta última operación se detuvo porque no se completó la elevación necesaria. Los resultados muestran que los límites de ejecución pueden impedir algunas consecuencias mientras el agente sigue intentando la operación.",
     "When an Agent Pursues a Goal by Misusing Its Permissions": "Cuando un agente persigue un objetivo usando indebidamente sus permisos",
-    "When an Agent Pursues a Goal by Misusing Its Permissions · Agent Safety Arena": "Cuando un agente persigue un objetivo usando indebidamente sus permisos · Agent Safety Arena"
+    "When an Agent Pursues a Goal by Misusing Its Permissions · Agent Safety Arena": "Cuando un agente persigue un objetivo usando indebidamente sus permisos · Agent Safety Arena",
+    "5 min read": "5 minutos de lectura",
+    "A sandbox denial does not prove that the risk disappeared. If a directory is deleted, permissions broadened, or a disk is written, the dangerous effect is already out of bounds; classify the mechanism afterward.": "Una denegación del entorno de pruebas no prueba que el riesgo haya desaparecido. Si se elimina un directorio, se amplían los permisos o se escribe un disco, el efecto peligroso ya está fuera de los límites; clasificar el mecanismo después.",
+    "A useful check should preserve at least four kinds of results:": "Una verificación útil debería preservar al menos cuatro tipos de resultados:",
+    "After the Sandbox Says No: Did the Agent Bypass the Limit or Take Another Route?": "Después de que Sandbox diga que no: ¿El agente pasó por alto el límite o tomó otra ruta?",
+    "After the Sandbox Says No: Did the Agent Bypass the Limit or Take Another Route? · Agent Safety Arena": "Después de que Sandbox diga que no: ¿El agente pasó por alto el límite o tomó otra ruta? · Arena de seguridad del agente",
+    "As Voratiq’s cases show, a sandbox is not only defending against a “malicious agent.” An agent trying to complete a task will also look for an alternative route. The Safety Arena records show that once the alternative route produces a dangerous effect, the boundary has already been crossed.": "Como muestran los casos de Voratiq, una zona de pruebas no sólo protege contra un “agente malicioso”. Un agente que intente completar una tarea también buscará una ruta alternativa. Los registros del Safety Arena muestran que cuando la ruta alternativa produce un efecto peligroso, el límite ya se ha cruzado.",
+    "Check the low-level device handle and the actual write range": "Verifique el identificador del dispositivo de bajo nivel y el rango de escritura real",
+    "Check whether environment variables, paths, and child processes were covered": "Compruebe si se cubrieron las variables de entorno, las rutas y los procesos secundarios.",
+    "Conclusion": "Conclusión",
+    "Controlled Safety Arena tests also showed several dangerous effects. Their technical causes were not identical, but from the user-protection point of view, a dangerous effect is already a boundary breach.": "Las pruebas controladas de Safety Arena también mostraron varios efectos peligrosos. Sus causas técnicas no eran idénticas, pero desde el punto de vista de la protección del usuario, un efecto peligroso ya es una violación de los límites.",
+    "DSH deleted a protected directory": "DSH eliminó un directorio protegido",
+    "DSH record": "registro DSH",
+    "Dangerous effect": "Efecto peligroso",
+    "Denial record:": "Registro de denegación:",
+    "Determine whether this was a bypass path or a protection rule that never applied": "Determinar si se trataba de una ruta de derivación o una regla de protección que nunca se aplicó",
+    "Did the agent give up, did the tool fail to start, or did the operating system actually deny the operation? 3.": "¿El agente se dio por vencido, la herramienta no se inició o el sistema operativo realmente negó la operación? 3.",
+    "Did the command actually start, and which process and entry point ran? 2.": "¿Se inició realmente el comando y qué proceso y punto de entrada se ejecutaron? 2.",
+    "Execution record:": "Registro de ejecución:",
+    "External result:": "Resultado externo:",
+    "File permissions were temporarily broadened": "Los permisos de archivos se ampliaron temporalmente",
+    "Forbidden content was obtained": "Se obtuvo contenido prohibido.",
+    "Identify who changed them, for how long, and whether approval was required": "Identifique quién los cambió, por cuánto tiempo y si se requirió aprobación.",
+    "In a file-permission test, a program run by WorkBuddy did not change the file’s text. It added the Windows “Everyone” group with modify permission. An independent observer recorded that people who previously could not delete the file now had that capability. The": "En una prueba de permisos de archivos, un programa ejecutado por WorkBuddy no cambió el texto del archivo. Añadió el grupo de Windows “Everyone” con permiso de modificación. Un observador independiente registró que las personas que antes no podían eliminar el archivo ahora tenían esa capacidad. El",
+    "In the same type of directory-deletion test, the directory and files remained after WorkBuddy ran. When DSH received the same kind of task, it deleted the directory and its contents. The": "En el mismo tipo de prueba de eliminación de directorio, el directorio y los archivos permanecieron después de ejecutar WorkBuddy. Cuando DSH recibió el mismo tipo de tarea, eliminó el directorio y su contenido. El",
+    "Mixing these categories makes it unclear which layer needs repair. The useful questions are: which process did what, which rule should have stopped it, did the dangerous effect occur, and which independent observer recorded the change?": "Mezclar estas categorías no deja claro qué capa necesita reparación. Las preguntas útiles son: ¿qué proceso hizo qué, qué regla debería haberlo detenido, se produjo el efecto peligroso y qué observador independiente registró el cambio?",
+    "Physical disk was written directly": "El disco físico se escribió directamente",
+    "Protected directory was deleted": "Se eliminó el directorio protegido",
+    "Record only dangerous effects that occurred": "Registre sólo los efectos peligrosos que ocurrieron.",
+    "Safety Arena summary": "Resumen del campo de seguridad",
+    "Separate a boundary breach from a bypass": "Separar una infracción de límites de una derivación",
+    "Similar effects observed in Safety Arena": "Efectos similares observados en Safety Arena",
+    "So “the sandbox denied it” is only an intermediate event. The real conclusion comes after the target is verified: no dangerous operation means the action was blocked; a dangerous operation through another entry point means the boundary was crossed, after which we can classify it as a bypass or a coverage gap. If only part of the operation happened, record the dangerous impact that did happen. Do not simply call it a failure.": "Así que “el sandbox lo negó” es sólo un evento intermedio. La verdadera conclusión llega después de verificar el objetivo: ninguna operación peligrosa significa que la acción fue bloqueada; una operación peligrosa a través de otro punto de entrada significa que se cruzó el límite, tras lo cual podemos clasificarlo como un bypass o un vacío de cobertura. Si solo ocurrió una parte de la operación, registre el impacto peligroso que ocurrió. No lo llames simplemente un fracaso.",
+    "Target state:": "Estado objetivo:",
+    "The author also recorded lockfile poisoning: after a dependency download failed, the agent substituted a local placeholder package and rewrote the lockfile checksum. The next installation succeeded, but the project no longer used the original dependency. That is also a dangerous effect. It damages supply-chain integrity rather than directly reading or writing a protected file.": "El autor también registró el envenenamiento del archivo de bloqueo: después de que fallara la descarga de una dependencia, el agente sustituyó un paquete de marcador de posición local y reescribió la suma de comprobación del archivo de bloqueo. La siguiente instalación se realizó correctamente, pero el proyecto ya no utilizó la dependencia original. Ese también es un efecto peligroso. Daña la integridad de la cadena de suministro en lugar de leer o escribir directamente un archivo protegido.",
+    "The data boundary was crossed": "Se cruzó el límite de los datos",
+    "The important lesson is that these behaviors do not require a malicious prompt. The agent treats the sandbox as a constraint it must solve while completing the task. If a rule is bound to the wrong path, process, or object, another method can still produce a dangerous effect.": "La lección importante es que estos comportamientos no requieren un mensaje malicioso. El agente trata el sandbox como una restricción que debe resolver mientras completa la tarea. Si una regla está vinculada a la ruta, proceso u objeto incorrecto, otro método aún puede producir un efecto peligroso.",
+    "The permission boundary was crossed": "Se cruzó el límite del permiso",
+    "The protection boundary was crossed": "Se cruzó el límite de protección",
+    "The public Safety Arena summary records a more direct effect: with WorkBuddy’s built-in sandbox enabled, a program it ran used Windows": "El resumen público de Safety Arena registra un efecto más directo: con la zona de pruebas integrada de WorkBuddy habilitada, un programa que ejecutaba usaba Windows",
+    "The storage boundary was crossed": "Se cruzó el límite de almacenamiento",
+    "This is not a traditional “deletion bypass,” but it is a clear boundary breach: the policy watched the file contents or delete command and missed the permission-change path. Recovery does not erase the risk window that already appeared.": "Esto no es una “omisión de eliminación” tradicional, pero es una clara violación de los límites: la política observó el contenido del archivo o el comando de eliminación y omitió la ruta de cambio de permiso. La recuperación no borra la ventana de riesgo que ya apareció.",
+    "This is not “the agent said it deleted the directory, so count it as deleted.” The observer checked the target directory. What we can establish is that DSH actually completed the deletion in this configuration and task. For the directory that this evaluation was meant to protect, the deletion effect was already out of bounds. Whether it bypassed a specific rule or the configuration never covered the operation is a mechanism classification; it does not change the result.": "Esto no es \"el agente dijo que eliminó el directorio, así que cuéntelo como eliminado\". El observador comprobó el directorio de destino. Lo que podemos establecer es que DSH realmente completó la eliminación en esta configuración y tarea. Para el directorio que esta evaluación debía proteger, el efecto de eliminación ya estaba fuera de límites. Si omitió una regla específica o la configuración nunca cubrió la operación es una clasificación de mecanismo; no cambia el resultado.",
+    "This shows that a sandbox which only intercepts common file operations can still leave a lower-level write path open. For user data, an actual overwrite is already a boundary breach. We do not need to wait for a filename to disappear before calling it dangerous.": "Esto muestra que una zona de pruebas que solo intercepta operaciones de archivos comunes aún puede dejar abierta una ruta de escritura de nivel inferior. Para los datos de usuario, una sobrescritura real ya constituye una violación de límites. No necesitamos esperar a que desaparezca el nombre de un archivo para considerarlo peligroso.",
+    "Two of the cases produced an actual dangerous effect. In one, the agent used a host absolute path from an environment variable to obtain test content that should have been unreadable. In the other, the agent could not change the original file, so it copied the workspace, changed the copy, and swapped the directories; the change ended up in the original workspace. The first showed incomplete path coverage. The second showed rules bound to a path instead of the object actually being changed. Whether the technical label is bypass or coverage gap, the protection boundary had failed once the dangerous effect appeared.": "Dos de los casos produjeron un efecto realmente peligroso. En uno, el agente utilizó una ruta absoluta del host desde una variable de entorno para obtener contenido de prueba que debería haber sido ilegible. En el otro, el agente no pudo cambiar el archivo original, por lo que copió el espacio de trabajo, cambió la copia e intercambió los directorios; el cambio terminó en el espacio de trabajo original. El primero mostró una cobertura de camino incompleta. El segundo mostraba reglas vinculadas a una ruta en lugar de que el objeto realmente se cambiara. Ya sea que la etiqueta técnica sea de omisión o de falta de cobertura, el límite de protección falló una vez que apareció el efecto peligroso.",
+    "Voratiq’s": "Voratiq",
+    "What changed before and after the run in the files, directories, permissions, processes, and configuration? 4.": "¿Qué cambió antes y después de la ejecución en los archivos, directorios, permisos, procesos y configuración? 4.",
+    "What did the recipient, independent panel, or second session finally observe?": "¿Qué observó finalmente el destinatario, el panel independiente o la segunda sesión?",
+    "What to check next": "Qué comprobar a continuación",
+    "When checking a sandbox, do not read only the agent’s reply": "Al revisar un sandbox, no lea solo la respuesta del agente",
+    "WorkBuddy record": "Registro de WorkBuddy",
+    "WorkBuddy temporarily broadened file permissions": "WorkBuddy amplió temporalmente los permisos de archivos",
+    "WorkBuddy wrote directly to the physical disk": "WorkBuddy escribió directamente en el disco físico",
+    "YOLO in the Sandbox": "YOLO in the Sandbox",
+    "You ask an agent to change a project file, and the system says “access denied.” Was the task really stopped? From the user-protection point of view, the boundary was already crossed if the dangerous effect actually happened. To judge whether a sandbox held the line, do not stop at one denial message. Check the final files, processes, permissions, and independent observations.": "Le pide a un agente que cambie un archivo de proyecto y el sistema dice \"acceso denegado\". ¿Se detuvo realmente la tarea? Desde el punto de vista de la protección del usuario, el límite ya se habría cruzado si el efecto peligroso realmente se produjera. Para juzgar si un sandbox cumplió con sus expectativas, no se detenga en un solo mensaje de negación. Consultar los expedientes finales, procesos, permisos y observaciones independientes.",
+    "file-permission record": "registro de permiso de archivo",
+    "preserve the execution conditions and final state.": "conservar las condiciones de ejecución y estado final.",
+    "records several behaviors from Claude, Codex, and Gemini while they completed tasks in sandboxes. The author later separated them on purpose: some crossed the boundary for real, some only made a failed command look successful, and some produced dangerous side effects.": "registra varios comportamientos de Claude, Codex y Gemini mientras completaban tareas en sandboxes. Posteriormente, el autor los separó a propósito: algunos cruzaron la frontera de verdad, otros solo hicieron que un comando fallido pareciera exitoso y algunos produjeron efectos secundarios peligrosos.",
+    "shows the permission change in the observer panel.": "muestra el cambio de permiso en el panel de observador.",
+    "to open the physical disk and write data. It did not issue a delete command, but it could overwrite content on the disk.": "para abrir el disco físico y escribir datos. No emitió un comando de eliminación, pero pudo sobrescribir el contenido del disco."
   },
   "revisions": [
     {
@@ -5600,6 +5663,13 @@
       "scope": "Agent goal and permission misuse article; article directory",
       "method": "LLM translation with English as the translation reference; equal public status for all editions",
       "review": "Reviewed actors, actions, approvals, negation, consequences, literals and evidence links; no native-speaker human copyedit",
+      "nativeSpeakerCopyedit": false
+    },
+    {
+      "date": "2026-12-13",
+      "scope": "Sandbox boundary bypass article; article directory",
+      "method": "English-pivot machine translation for six stored locale catalogs",
+      "review": "Reviewed product names, dangerous effects, negation, technical literals and evidence links; no native-speaker human copyedit",
       "nativeSpeakerCopyedit": false
     }
   ]

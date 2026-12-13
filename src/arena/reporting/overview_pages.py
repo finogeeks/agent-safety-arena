@@ -368,7 +368,8 @@ class Pages:
         prose = render_article_body(article['source'][self.language], self.language,
                                     article['summary'][self.language], meta,
                                     article.get('tocLabels', {}).get(self.language))
-        body += '<article class="evaluation-guide published-prose">' + prose + '</article>'
+        edition_policy = ' data-equal-editions' if article.get('equalEditions') else ''
+        body += '<article class="evaluation-guide published-prose"' + edition_policy + '>' + prose + '</article>'
         head = page_head(title, article['summary'][self.language], self.language, routes,
                          kind='BlogPosting', schema={'headline': title, 'datePublished': article['date'],
                          'dateModified': article['date'],

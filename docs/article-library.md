@@ -123,7 +123,23 @@ evidence associations before recording the validation result. Verify semantic
 tables, takeaways, seven chapter anchors, shared images, reciprocal language
 links and Arabic RTL at desktop and phone widths.
 
-## Tests
+## Equal-status article editions, 2026-12-13
+
+For the agent-goal-permissions article, use the reviewed English text as the
+translation reference. All eight published language editions have equal public
+status. Do not append a notice that instructs readers to treat Chinese or
+English as the authoritative edition. An article entry may opt in with
+`equalEditions: true`; other pages retain their existing translation notices.
+The shared article renderer carries this policy into localization. Retain
+source-pair signatures, complete translation checks, original evidence links,
+reciprocal language links and Arabic RTL behavior.
+
+Acceptance: the opted-in article carries the policy in both source editions;
+its six localized editions omit language-precedence notices, and ordinary
+localized pages still display their existing notices. Translation reference
+language is editorial provenance, not a public ranking of editions.
+
+## Existing publication checks
 
 - `test_article_directory_routes_and_publication_states`: AC-1 through AC-5,
   including existing article content and working local links.

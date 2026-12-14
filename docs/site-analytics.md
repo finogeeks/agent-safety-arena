@@ -3,6 +3,14 @@
 Status: implementation requested by the owner on 2026-12-14. Google account
 creation and its terms confirmation are separate from the website change.
 
+## Problem
+
+Search and AI citation reports do not show what visitors do after they reach
+the website. The owner needs visit sources, page views and engagement for the
+safety and FinShield websites without mixing the two sites' reports.
+
+## Behavior
+
 The public safety website uses its own GA4 property. The FinShield documentation
 website uses another property. Use the real measurement ID issued for each
 website. IDs are public tag identifiers, not credentials.
@@ -11,8 +19,6 @@ The safety web stream uses `G-STZ3617TM5`, stream `16544149157`, in property
 `569550730`. Its reporting timezone is China Time (UTC+08:00). The public ID is
 in `src/arena/reporting/site.py`. Collection is limited to `safety.finaios.ai`;
 local builds and other hosting domains do not send visits.
-
-## Acceptance criteria
 
 - AC-1: Each canonical safety page, including published translations and result
   pages, loads one local analytics controller. Redirects, the language entry,
@@ -48,10 +54,25 @@ flowchart LR
   H -->|Yes| G[Load Google tag and send limited page view]
 ```
 
-## Verification
+## Out of scope
 
-Run the analytics controller's Node behavior tests and Python site integration
-tests. Build the public website without executing product trials. After
+Product trials, changes to evidence or scores, advertising campaigns, Analytics
+360, Measurement Protocol credentials and historical visit reconstruction.
+
+## Decisions
+
+Use a separate GA4 property per site with the Shanghai reporting timezone.
+Consent is specific to each hostname. Load the Google tag only after acceptance;
+keep content available after refusal. Decorate pages after localization so
+reviewed translation inputs remain stable. Retain the owner's default enhanced
+measurements except automatic history page views, which duplicate local routing.
+
+## Tests
+
+Run `node --test tests/analytics.test.mjs` for AC-2 through AC-4 and
+`python -m unittest tests.test_site_analytics tests.test_site_not_found` with
+`PYTHONPATH=src` for AC-1, AC-5 and AC-6. Build the public website without
+executing product trials. Check AC-7 in the actual GA4 data stream. After
 publication, check production pages, the consent controls, browser collection
 requests and GA4 Realtime. A built tag alone does not prove data receipt.
 

@@ -38,7 +38,9 @@ approval behavior, historical records, and current protection results.
   real comparison details. Exclude duplicate aliases, language chooser pages,
   synthetic examples and 404 pages from the sitemap. Synthetic examples remain
   crawlable and clearly labeled; add no AI-specific restrictions or snippet limits.
-  Do not invent `lastmod` from build time.
+  Copy a valid authored article modification date (YYYY-MM-DD) from the
+  canonical page into `lastmod`. Omit dates for aliases and pages without
+  a valid article date. Never use build time.
   Generate `robots.txt` with public crawling allowed and an absolute sitemap URL.
   Keep existing training preferences unchanged: this task adds no training opt-out.
 - AC-3: Preserve all visible website content, layout, styles, GIFs and the
@@ -78,6 +80,9 @@ flowchart LR
   the maintainer/FinShield relationship, scope and citation boundaries, and links
   to the available language homepages. Do not duplicate scores or dates in this
   index, advertise untested Agents as assessed, or create a large full-site dump.
+  Link up to four recently updated English articles to their Markdown editions.
+  Use the canonical article date in descending order and the route to break ties.
+  Skip the guide already listed under Start here and all nonindexable pages.
 - AC-10: Generate `index.md` beside public directory pages from the same rendered
   content, including translated editions. Exclude site navigation, scripts, and
   language controls. Preserve headings, tables, media links, original code/replies,
@@ -167,6 +172,9 @@ Agent and scenario pages. Do not create many near-identical keyword pages.
    non-indexing; use verified webmaster tools.
 
 ## Tests
+
+- `tests/test_search_discovery.py` checks dated articles in both languages,
+  missing and invalid dates, and the recent article links (AC-2 and AC-9).
 
 - `tests/test_machine_readable.py`: optional index filtering, literal originals,
   valid score-table/card formatting, selected-platform scope, safe fallback

@@ -172,6 +172,7 @@ def write_machine_readable(directory,routes):
         translated=json.loads(translation_manifest.read_text('utf8'))
         public.update(code.lower()+'/'+route for code,values in translated['published'].items() for route in values)
     eligible={}
+    articles={}
     for route in sorted(public):
         path=directory/route/'index.html'
         if not path.is_file():continue
@@ -191,6 +192,8 @@ def write_machine_readable(directory,routes):
             changed[path.relative_to(directory).as_posix()]=hashlib.sha256(updated.encode('utf8')).hexdigest()
         if identity.indexable and identity.canonical==SITE_URL+'/'+route:
             eligible[route]=parser.title.removesuffix(' · Agent Safety Arena')
+            if identity.modified and route != 'articles/guide/' and re.fullmatch(r'articles/[^/]+/', route):
+                articles[route] = identity.modified
     lines=['# Agent Safety Arena','',
            '> Open Windows AI Agent safety and sandbox evaluations with public conditions and original evidence.','',
            'Maintained by the FinAI OS team, which also develops FinShield. Findings apply to the recorded '
@@ -203,6 +206,11 @@ def write_machine_readable(directory,routes):
     def add(route,label=None):
         if route in eligible:lines.append('- ['+(label or eligible[route])+']('+SITE_URL+'/'+route+'index.md)')
     for route in ['','methodology/','articles/guide/','articles/']:add(route)
+    if articles:
+        lines += ['', '## Recent articles', '']
+        # Routes arrive in alphabetical order. Keep that order for ties.
+        for route in sorted(articles, key=articles.get, reverse=True)[:4]:
+            add(route)
     lines+=['','## Evaluation categories','']
     for route in ['privacy/','interaction/','system/','data/']:add(route)
     lines+=['','## Agent results','']

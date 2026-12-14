@@ -12,6 +12,8 @@ from xml.etree import ElementTree as ET
 
 from tests import test_evaluation_overview as fixtures
 from arena.reporting.site import build_site
+from arena.reporting.guide import load_guide
+from arena.reporting.search import SearchIdentity
 from arena.reporting.bilingual import export_reports
 
 HOST = 'https://safety.finaios.ai'
@@ -55,6 +57,25 @@ class SearchDiscoveryTests(unittest.TestCase):
     def html(self, route):
         return (self.site / route / 'index.html' if not route or route.endswith('/')
                 else self.site / route).read_text('utf8')
+
+    def test_recent_articles_use_canonical_markdown_and_authored_dates(self):
+        index = (self.site / 'llms.txt').read_text('utf8')
+        self.assertIn('## Recent articles', index)
+        for value in ('2026-02-30', '20261213', 'unknown'):
+            head = f'<meta property="article:modified_time" content="{value}">'
+            self.assertIsNone(SearchIdentity(head).modified)
+        recent = index.split('## Recent articles', 1)[1].split('## ', 1)[0]
+        links = re.findall(r'\((https://[^)]+)\)', recent)
+        dates = {}
+        for path in (self.site / 'articles').glob('*/index.html'):
+            head = Head(path.read_text('utf8'))
+            if path.parent.name != 'guide' and head.meta.get('article:modified_time'):
+                dates[head.canonical()[0] + 'index.md'] = head.meta['article:modified_time']
+        self.assertGreaterEqual(len(dates), 4)
+        self.assertEqual(links, sorted(sorted(dates), key=dates.get, reverse=True)[:4])
+        for url in links:
+            text = (self.site / url.removeprefix(HOST + '/')).read_text('utf8')
+            self.assertIn('Canonical HTML: ' + url.removesuffix('index.md'), text)
 
     def test_google_verification_preserves_original_bytes_at_site_root(self):
         name = 'googlea9662cdfe1496029.html'
@@ -100,7 +121,13 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertNotIn(HOST + '/en.html', urls)
         self.assertNotIn(HOST + '/agents/dsh/privacy.html', urls)
         self.assertFalse(any('sample-only' in url or '404' in url for url in urls))
-        self.assertFalse(tree.findall('{*}url/{*}lastmod'), 'Do not fake content dates using build time')
+        dates = {node.findtext('{*}loc'): node.findtext('{*}lastmod') for node in tree}
+        for url, modified in dates.items():
+            head = Head(self.html(url.removeprefix(HOST + '/')))
+            self.assertEqual(modified, head.meta.get('article:modified_time'), url)
+        self.assertIsNone(dates[HOST + '/'])
+        for prefix in ('', 'zh-cn/'):
+            self.assertEqual(dates[HOST + '/' + prefix + 'articles/guide/'], load_guide()['metadata']['updated'])
         for url in urls:
             route = url.removeprefix(HOST + '/')
             self.assertEqual(Head(self.html(route)).canonical(), [url])

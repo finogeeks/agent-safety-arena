@@ -16,6 +16,10 @@ from arena.reporting.languages import automatic_entry
 from arena.reporting.localization import localize_site, PREFIXES
 from arena.reporting.machine_readable import write_machine_readable
 from arena.reporting.image_compression import optimize_images, check_site_size
+from arena.reporting.analytics import install_analytics
+
+# Public tag identifier for the Agent Safety Arena web stream.
+ANALYTICS_MEASUREMENT_ID = 'G-STZ3617TM5'
 
 
 def file_hash(path):
@@ -118,6 +122,7 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
         write_discovery(staging, excluded_public)
         if compress_images:
             optimize_images(staging)
+        install_analytics(staging, ANALYTICS_MEASUREMENT_ID)
         manifest = dict(schemaVersion=1, trialExecutions=0,
                         sources={relative.as_posix(): file_hash(path) for path, relative, _ in records},
                         excludedReplayResults=[p.relative_to(root).as_posix() for p in sorted(root.rglob('result.json'))],

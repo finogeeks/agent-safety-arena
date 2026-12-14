@@ -94,7 +94,7 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
             target.write_text(content, encoding='utf8', newline='\n')
         (staging / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
         static_assets = ('catalog.css', 'language.css', 'language.js', '404.html', '_redirects',
-                         'googlea9662cdfe1496029.html')
+                         'googlea9662cdfe1496029.html', 'c4e8b19a7f2056d3.txt')
         for filename in static_assets:
             (staging / filename).write_bytes(Path(__file__).with_name(filename).read_bytes())
         (staging / 'visit').mkdir()

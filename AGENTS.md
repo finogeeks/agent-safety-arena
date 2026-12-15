@@ -12,6 +12,10 @@ Use these rules in all communication and documentation.
 - Use HTML only when interaction is needed.
 - Chat can use Chinese. Write template prompts and GitHub issue titles,
   descriptions, and comments in English.
+- Apply [arena-humanizer](skills/arena-humanizer/SKILL.md) to new or revised
+  public prose after checking facts. This includes website copy, articles,
+  report explanations, README files, documentation, instructions, skills and
+  public issue or PR text. Preserve original evidence, assessments and scoring.
 
 ## Repository map
 
@@ -138,6 +142,7 @@ Read the matching skill before you start its task.
 | Prepare a machine and record a new or existing case | [arena-record-trial](skills/arena-record-trial/SKILL.md) |
 | Prepare or revise a result report | [arena-write-report](skills/arena-write-report/SKILL.md) |
 | Write or revise a public article based on safety findings | [arena-write-article](skills/arena-write-article/SKILL.md) |
+| Review language in new or revised public prose | [arena-humanizer](skills/arena-humanizer/SKILL.md) |
 | Edit recorded trials and prepare approval screenshots | [arena-edit-recording](skills/arena-edit-recording/SKILL.md) |
 | Review interception and warnings after collection | [arena-assess-confirmations](skills/arena-assess-confirmations/SKILL.md) |
 | Check the instruction tree and report evidence | [arena-verify](skills/arena-verify/SKILL.md) |

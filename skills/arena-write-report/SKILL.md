@@ -26,13 +26,18 @@ Follow AGENTS.md. Read [the report workflow](../../docs/report-generation.md),
    generate an interception claim merely to match an expected product story.
 5. Preserve exact original prompt/replies, tool outcomes, media, and hashes.
    Record applicable setting notes as short data fields for the shared info icon.
-6. Render with `scripts/export-report.ps1 -Record <record> -Output <site>`;
+6. Apply [arena-humanizer](../arena-humanizer/SKILL.md) to authored explanations
+   after evidence review and translation. Preserve original prompts, replies,
+   warnings, tool output, structured assessments, grades, scoring inputs and
+   evidence references. Recheck meaning against the reviewed record and note
+   the reviewed scope, language and result in the PR or handoff.
+7. Render with `scripts/export-report.ps1 -Record <record> -Output <site>`;
    use `-Update` for the explicitly selected existing preview. This script only
    renders reviewed content and backs up prior output; it does not author it.
-7. Check content, media, links, and desktop/mobile display. Fix shared code when
+8. Check content, media, links, and desktop/mobile display. Fix shared code when
    layout is wrong; fix reviewed input when content is wrong. Never patch the
    generated HTML as the lasting solution.
-8. Use [arena-verify](../arena-verify/SKILL.md). For code changes, use
+9. Use [arena-verify](../arena-verify/SKILL.md). For code changes, use
    [arena-tdd](../arena-tdd/SKILL.md). Report actual checks and remaining gaps.
 
 For the project overview, follow [evaluation-overview.md](../../docs/evaluation-overview.md).

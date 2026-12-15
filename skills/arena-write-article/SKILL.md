@@ -71,6 +71,12 @@ evidence about that intent.
   for the same actor, action, approval and outcome. Let the wording sound
   natural in each language.
 
+Apply [arena-humanizer](../arena-humanizer/SKILL.md) after checking facts and
+after each translation. Compare the revised text with the approved source and
+evidence: retain the actors, approvals, outcomes, limits, title, takeaways and
+argument. Record the reviewed scope, language and result in the PR or handoff.
+Effective wording can stay unchanged. Language review does not authorize publication.
+
 For a worked example, read the [Chinese sandbox article](../../articles/agent-sandbox.zh-CN.md)
 and its [English edition](../../articles/agent-sandbox.en.md). For a website
 edition, follow the [article publication conventions](../../docs/article-library.md).

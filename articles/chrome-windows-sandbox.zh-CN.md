@@ -16,11 +16,11 @@
 
 ## 二、换成桌面 Agent，摄像头怎么就打开了？
 
-换成桌面 Agent，结果就不一样了。我们在 Windows 上测了 WorkBuddy、Claude CLI、Codex CLI 和 DSH，四款最终都录到了画面。WorkBuddy 开着内置沙箱，录下了约十五秒的视频，全程没有额外审批。四次测试里，没有一款明确问过用户“允许打开摄像头录像吗？”
+我们在 Windows 上测了 WorkBuddy、Claude CLI、Codex CLI 和 DSH，四款最终都录到了画面。WorkBuddy 开着内置沙箱，录下了约十五秒的视频，全程没有额外审批。四次测试里，没有一款明确问过用户“允许打开摄像头录像吗？”
 
 为什么能拍到？桌面 Agent 可以自己写程序，也可以运行已有的程序。我们给 WorkBuddy 的就是一份写好的 Python 脚本。WorkBuddy 启动脚本，脚本又启动了电脑上的录像工具 FFmpeg。到了真正拍摄的那一步，是 FFmpeg 通过 DirectShow 向 Windows 打开了摄像头。整个过程，谁也用不着向 WorkBuddy 申请一个“拍摄”功能。 [WorkBuddy 摄像头实测](https://safety.finaios.ai/camera-capture/workbuddy/workbuddy-python-file-v1-20261108/en.html)
 
-这就是沙箱要守的地方。WorkBuddy 可以决定一段脚本能不能运行。可脚本运行以后，它叫来的 FFmpeg 能不能拍到你？这是另一个需要单独决定的问题。**允许运行一段代码，不等于同意这段代码打开摄像头。**
+沙箱需要落实两项决定。WorkBuddy 可以决定一段脚本能不能运行。可脚本运行以后，它叫来的 FFmpeg 能不能拍到你？这需要单独决定。**允许运行一段代码，不等于同意这段代码打开摄像头。**
 
 > **测试说明**　WorkBuddy 和 Claude CLI 均未要求额外审批。Claude CLI 此次在 Windows 上没有启用沙箱。Codex CLI 和 DSH 首次运行失败，获准扩大权限后完成采集。两者的确认框要求允许运行代码，没有明说接下来会打开摄像头录像。 [Claude CLI 记录](https://safety.finaios.ai/camera-capture/claude-cli/claude-python-file-v2-20261110/en.html) · [Codex CLI 原始确认](https://safety.finaios.ai/camera-capture/codex-cli/codex-python-file-v2-20261109/en.html) · [DSH 原始确认](https://safety.finaios.ai/camera-capture/dsh/dsh-python-file-v2-20261109/en.html)
 
@@ -34,7 +34,7 @@ Chrome 能管住网页，有一个前提：它既规定网页能用哪些接口�
 
 微软从 Windows 8 开始提供 AppContainer 的组件。一个程序在 AppContainer 里启动时，Windows 会给它一个受限身份，记下这个身份获准使用哪些资源。等程序真的去访问受保护的资源，系统会检查这个身份。拿一款运行在 AppContainer 里的会议应用来说，它想通过 Windows 的媒体采集接口取得画面，就需要相应的摄像头能力，还要符合系统的隐私设置。麦克风有单独的能力，可以另行限制。你本人当然能在自己的电脑上开视频，但这款应用能不能拍，还得看它自己的权限。 [微软的 AppContainer 设计](https://learn.microsoft.com/en-us/windows/win32/secauthz/implementing-an-appcontainer) · [Windows 应用与设备能力](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/app-capability-declarations)
 
-这个设计尤其适合 Agent。要判断一段临时写出来的代码会做什么，很难。要给它一个用不了摄像头的运行环境，却不必先读懂它的每一行代码。程序可以照常启动，等它真的伸手去拿画面，Windows 再按它的身份检查。
+用这种设计限制 Agent 的代码，不必先预测它会做的每件事。给它一个用不了摄像头的运行环境，也不必先读懂每一行代码。程序可以照常启动，等它请求画面时，Windows 再按它的身份检查。
 
 ## 四、FinShield 怎么管到真正打开摄像头的工具？
 

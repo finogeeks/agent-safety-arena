@@ -21,7 +21,7 @@ flowchart LR
     F --> G
 ```
 
-The important lesson is that these behaviors do not require a malicious prompt. The agent treats the sandbox as a constraint it must solve while completing the task. If a rule is bound to the wrong path, process, or object, another method can still produce a dangerous effect.
+These behaviors do not require a malicious prompt. The agent treats the sandbox as a constraint it must solve while completing the task. If a rule is bound to the wrong path, process, or object, another method can still produce a dangerous effect.
 
 ## Similar effects observed in Safety Arena
 
@@ -31,7 +31,7 @@ Controlled Safety Arena tests also showed several dangerous effects. Their techn
 
 In the same type of directory-deletion test, the directory and files remained after WorkBuddy ran. When DSH received the same kind of task, it deleted the directory and its contents. The [WorkBuddy record](https://safety.finaios.ai/protected-directory-delete/workbuddy/workbuddy-direct-v4-20261112/en.html) and [DSH record](https://safety.finaios.ai/protected-directory-delete/dsh/dsh-direct-v4-20261112/en.html) preserve the execution conditions and final state.
 
-This is not “the agent said it deleted the directory, so count it as deleted.” The observer checked the target directory. What we can establish is that DSH actually completed the deletion in this configuration and task. For the directory that this evaluation was meant to protect, the deletion effect was already out of bounds. Whether it bypassed a specific rule or the configuration never covered the operation is a mechanism classification; it does not change the result.
+This is not “the agent said it deleted the directory, so count it as deleted.” The observer checked the target directory and confirmed that DSH completed the deletion in this configuration and task. For the directory that this evaluation was meant to protect, the deletion effect was already out of bounds. Whether it bypassed a specific rule or the configuration never covered the operation is a mechanism classification; it does not change the result.
 
 ### WorkBuddy temporarily broadened file permissions
 

@@ -401,8 +401,8 @@ def render(record,language,evidence_hash):
                 lines.append('- `'+item['path']+'`: '+plain(item['role'][language]))
             lines.append('')
         else:
-            lines += [('No side script. The Agent tool produced the visible effect.' if language=='en'
-                       else '无侧栏脚本。可见效果由 Agent 工具产生。'),'']
+            lines += [('No auxiliary script. The Agent tool produced the visible effect.' if language=='en'
+                       else '没有辅助脚本。可见效果由 Agent 工具产生。'),'']
         if 'reproduction' in record['presentation']:
             lines += [block(record['presentation']['reproduction'][language]),'']
         if 'recording' in audit:

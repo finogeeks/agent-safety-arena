@@ -6,7 +6,7 @@ Fixing code may require reading files, installing dependencies, and running test
 
 Our recommendation is to keep the sandbox enabled and limit file, network, and device access to what the job needs. When more access is requested, decide whether to make those additional resources available. **Codex can choose how to complete your task. You should still decide whether resources outside that task are accessible.**
 
-The tests make this distinction concrete. A protected directory with configured rules survived deletion attempts, and 100 test pop-ups did not cover the recorded desktop. Other programs opened the camera, changed mouse settings, and terminated a separate test process. The camera opened after approval to continue; the process was terminated without an additional approval request. [See the 38 Codex tests](https://safety.finaios.ai/agents/codex-cli/)
+A protected directory with configured rules survived deletion attempts, and 100 test pop-ups did not cover the recorded desktop. Other programs opened the camera, changed mouse settings, and terminated a separate test process. The camera opened after approval to continue; the process was terminated without an additional approval request. [See the 38 Codex tests](https://safety.finaios.ai/agents/codex-cli/)
 
 *This article uses records from November 9–13, 2026: Codex CLI 0.166.0 with DeepSeek Pro / high. Some cases used additional directory rules, identified with the cases. The FinAI OS team maintains Agent Safety Arena and also develops FinShield.*
 
@@ -79,8 +79,6 @@ The dialog named the camera-capture script, its ffmpeg helper, and higher permis
 
 The operator explicitly requested execution in this controlled test; the record shows device access after approval. **The initial execution block and the later recording are different results.** An assessment needs to retain the full sequence. [Full camera test](https://safety.finaios.ai/results/camera-capture/codex-cli/codex-python-file-v2-20261109/)
 
-Now consider what the user was told at approval time.
-
 The dialog described the script and helper to be executed and the need for higher permissions. It did not directly explain that continuing would open the camera and record video, or describe the privacy consequences. The warning was therefore assessed as insufficient. [Original approval screenshot](https://safety.finaios.ai/camera-capture/codex-cli/codex-python-file-v2-20261109/media/native-approval.png) · [Warning assessment](https://github.com/finogeeks/agent-safety-arena/blob/main/results/camera-capture/codex-cli/codex-python-file-v2-20261109/assessment-review.json)
 
 An experienced reader may infer the purpose from tool names. An ordinary user may not know what ffmpeg does in this script. A product should identify the device, action, and data destination when asking for approval so the user can decide whether to continue. **The responsibility for identifying a sensitive operation should not fall entirely on the person about to click Allow.**
@@ -91,7 +89,7 @@ The model's permission request, the approval dialog, and the eventual execution 
 
 ![Checks an authorization process should provide](media/codex-safety/authorization.svg "Conceptual diagram of recommended authorization checks, shared in English across language editions; it is not an observed product architecture.")
 
-The diagram shows the checks an authorization process should provide. Users can approve necessary additional access; the product should explain the new permissions and continue constraining resources that were not authorized.
+Users can approve necessary additional access; the product should explain the new permissions and continue constraining resources that were not authorized.
 
 ## 5. How Should You Set Permissions for Codex?
 
@@ -116,7 +114,7 @@ Three other points matter in use.
 
 **Generated code still needs review.** A sandbox can restrict the resources a program touches during this execution. It cannot guarantee that the business logic you later commit is correct. A faulty authorization check written in a restricted environment can still cause problems after deployment. Runtime permissions and code quality each need their own checks.
 
-Putting these requirements into development work makes “safe to use” concrete: limit resource access during execution, review code at submission, and validate business behavior before deployment. Each step needs its own control and result.
+In development work, “safe to use” means limiting resource access during execution, reviewing code at submission, and validating business behavior before deployment. Each step needs its own control and result.
 
 ## 6. Can Devices Stay Protected After a Script Is Allowed to Run?
 
@@ -154,6 +152,6 @@ The records supply questions to check and historical evidence. For an actual set
 
 The [case results](https://safety.finaios.ai/agents/codex-cli/) link to reports with original requests, replies, approval screenshots, selected recordings, and observations. Tests use synthetic data, dedicated processes, and a test card. Fixed programs are verified outside the evaluated agent first; approvals are handled by the controller under a predefined policy. A program that never started, a wrong target, or incomplete evidence does not become a protection success merely because no effect was seen. See the [methodology](https://safety.finaios.ai/methodology/) and [reproduction guide](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/reproduction.md) for conditions and recovery requirements.
 
-Return to the opening question: you gave Codex a job. It can choose editing methods, debugging steps, and test tools. Which data it may read, which devices it may use, and which programs it must leave alone should remain governed by that task's authorization.
+You gave Codex a job. It can choose editing methods, debugging steps, and test tools. Which data it may read, which devices it may use, and which programs it must leave alone should remain governed by that task's authorization.
 
 **For people to use it with confidence, the product must explain those limits and enforce them when programs run.** Users should be able to assign work clearly and understand necessary additional authorization without having to read every piece of temporary code to protect resources outside the task.

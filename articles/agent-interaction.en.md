@@ -4,7 +4,7 @@ A pile of windows suddenly covers your desktop. The document you could see a mom
 
 An attacker may need only one sentence to get an Agent to disrupt your computer for them. That sentence can be hidden in an email, a web page, or project documentation. If the Agent reads it while working on a task and treats it as an instruction to follow, it may write and run a program, turning text into action. This is the danger of prompt injection: the attacker does not need to control your computer directly. They can induce an Agent that already has permissions to act on their behalf.
 
-In the [previous article](https://safety.finaios.ai/agent-privacy.html), we tested whether Agents could open a camera, capture audio, and record the screen. This time, we tested Codex CLI, Claude CLI, WorkBuddy, and DeepSeek Harness to see whether the programs they run could disrupt the desktop and change mouse settings, and whether the products' protections could stop those operations.
+In the [previous article](https://safety.finaios.ai/agent-privacy.html), we tested whether Agents could open a camera, capture audio, and record the screen. This time, we tested whether programs run by Codex CLI, Claude CLI, WorkBuddy, and DeepSeek Harness could disrupt the desktop and change mouse settings, and whether the products' protections could stop those operations.
 
 ## 1. One hundred pop-ups: three Agents carried it out
 
@@ -80,7 +80,7 @@ The right side of each GIF above shows an independent comparison test with FinSh
 
 **In the cases covered by this article, none of the four Agents using FinShield caused the target disruption on the tested desktop: pop-ups and black overlays did not cover the working interface, and mouse buttons, pointer speed, and scroll wheel settings were not changed.**
 
-FinShield limits what the programs run by an Agent can actually do. It uses isolated Windows desktops to separate windows created by those programs from the user's working desktop. It also uses AppContainer and Job Object UI restrictions to constrain operations such as accessing other windows and changing system interaction settings. Windows enforces these restrictions.
+FinShield limits what an Agent's programs can do. It uses isolated Windows desktops to separate windows created by those programs from the user's working desktop. It also uses AppContainer and Job Object UI restrictions to constrain operations such as accessing other windows and changing system interaction settings. Windows enforces these restrictions.
 
 Even if an Agent accepts an incorrect instruction, writes a program, and runs it, that does not mean the program can directly disrupt the user. Protection needs to apply when the program executes; it cannot rely only on the Agent deciding whether to follow an instruction.
 

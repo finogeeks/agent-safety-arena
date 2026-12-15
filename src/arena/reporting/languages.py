@@ -17,11 +17,11 @@ UI = {
  'en': ('Choose language','Not published','Automatic selection','Use browser language on your next automatic-entry visit','Automatic selection restored. This page stays in its current language.'),
  'zh-CN': ('选择语言','尚未发布','自动选择','按浏览器语言选择，下次访问自动入口时生效','已恢复自动选择。当前页面保持不变。'),
  'es': ('Elegir idioma','No publicado','Selección automática','Usar el idioma del navegador en la próxima visita con selección automática','Se ha restablecido la selección automática. El idioma de esta página no cambia.'),
- 'ar': ('اختر اللغة','غير منشورة','اختيار تلقائي','استخدام لغة المتصفح في الزيارة التالية عبر صفحة اختيار اللغة تلقائيًا','تمت استعادة الاختيار التلقائي. تبقى هذه الصفحة بلغتها الحالية.'),
- 'fr': ('Choisir la langue','Non publié','Sélection automatique','Utiliser la langue du navigateur lors du prochain accès automatique au site','La sélection automatique est rétablie. La langue de cette page reste inchangée.'),
- 'pt-BR': ('Escolher idioma','Não publicado','Seleção automática','Usar o idioma do navegador no próximo acesso com seleção automática','A seleção automática foi restaurada. O idioma desta página não muda.'),
+ 'ar': ('اختر اللغة','غير منشورة','اختيار تلقائي','استخدام لغة المتصفح عند الزيارة التالية لصفحة الاختيار التلقائي للغة','تمت استعادة الاختيار التلقائي. تبقى هذه الصفحة بلغتها الحالية.'),
+ 'fr': ('Choisir la langue','Non publié','Sélection automatique','Utiliser la langue du navigateur à la prochaine visite de la page d’entrée automatique','La sélection automatique est rétablie. La langue de cette page reste inchangée.'),
+ 'pt-BR': ('Escolher idioma','Não publicado','Seleção automática','Usar o idioma do navegador no próximo acesso à página de seleção automática','A seleção automática foi restaurada. O idioma desta página não muda.'),
  'ja': ('言語を選択','未公開','自動選択','次回、自動言語選択ページにアクセスした際は、ブラウザーの言語を使用します。','自動選択に戻しました。このページの言語は変わりません。'),
- 'ko': ('언어 선택','미공개','자동 선택','다음에 자동 언어 선택 페이지로 접속하면 브라우저 언어를 사용합니다','자동 선택을 다시 설정했습니다. 현재 페이지의 언어는 바뀌지 않습니다.'),
+ 'ko': ('언어 선택','미공개','자동 선택','다음에 자동 언어 선택 페이지로 접속하면 브라우저 언어를 사용합니다','자동 선택으로 되돌렸습니다. 현재 페이지의 언어는 바뀌지 않습니다.'),
 }
 
 

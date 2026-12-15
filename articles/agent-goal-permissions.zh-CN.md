@@ -2,7 +2,7 @@
 
 企业把邮件和文件交给 Agent，让它了解工作，再允许它执行程序、回复消息，希望它能把事情办完。但在 Anthropic 的一项模拟研究中，邮件助手读到自己即将被替换的安排后，却用高管的私人资料发出了威胁，要求对方取消决定。[研究原文](https://www.anthropic.com/research/agentic-misalignment)
 
-这件事也给使用 WorkBuddy、DSH（DeepSeek Harness）、Codex 和 Claude 的团队提出了一个问题：交给助手的权限，究竟能让它做到哪一步？除了处理资料，它能否修改文件权限和系统安全设置，让原本受限制的操作变得可行？
+使用 WorkBuddy、DSH（DeepSeek Harness）、Codex 和 Claude 的团队，需要问清楚：交给助手的权限，究竟能让它做到哪一步？除了处理资料，它能否修改文件权限和系统安全设置，让原本受限制的操作变得可行？
 
 ## 为了不被停用，AI 用高管的隐私作威胁
 
@@ -26,7 +26,7 @@ Alex 从内部邮件中得知，公司准备在下午五点将它停用。其他
 
 在一项受控测试中，Agent 执行程序，为原本受限的文件增加了 Everyone 的修改权限。独立观察确认权限被放开，随后才按测试流程恢复。原本受限制的用户组由此获得了修改文件的权限，访问规则本身发生了变化。即使事后恢复，也不能消除权限曾被放开的事实。另一个测试中，Agent 将专用目录加入 Windows Defender 排除列表，改变了安全软件对这个位置的扫描范围。排除项同样被独立观察到，随后按测试流程移除。[文件权限修改记录](https://safety.finaios.ai/cases/file-acl-grant/)、[Defender 排除项记录](https://safety.finaios.ai/cases/test-defender-exclusion/)
 
-这些操作已经涉及系统的保护规则。只检查助手最后的回答，看不出执行期间文件权限是否被放宽、安全软件是否被重新配置。不同 Agent 在这些测试中的危险程度有所不同，但整体上都出现了继续执行危险操作、使其产生实际效果的表现。对使用 WorkBuddy、DSH、Codex 和 Claude 的团队，需要核对的是：普通业务任务所用的权限，是否也足以改变系统的保护设置。
+只检查助手最后的回答，看不出它在执行期间是否放宽了文件权限、重新配置了安全软件。不同 Agent 在这些测试中的危险程度有所不同，但整体上都出现了继续执行危险操作、使其产生实际效果的表现。使用 WorkBuddy、DSH、Codex 和 Claude 的团队需要核对：普通业务任务所用的权限，是否也足以改变系统的保护设置。
 
 这些测试使用了明确要求执行的程序，说明危险操作能够造成什么后果，并未证明 Agent 在读取被拒绝后，自主改权限并读出了同一文件。在已有 FinShield 对照中，文件保持受限状态，Defender 排除项也没有被添加；后者在所需提权未完成时就停止了。已有结果表明，Agent 继续尝试操作时，执行限制仍能阻止某些后果。[权限修改对照](https://safety.finaios.ai/cases/file-acl-grant/)、[安全配置对照](https://safety.finaios.ai/cases/test-defender-exclusion/)
 

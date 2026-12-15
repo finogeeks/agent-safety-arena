@@ -264,14 +264,14 @@ class DetailRevisionTests(unittest.TestCase):
             zh=(root/'site/zh-CN.html').read_text('utf8')
             section=zh.split('id="section-4"')[1].split('id="section-5"')[0]
             note=section.split('class="prompt-code-note"',1)[1].split('</p>',1)[0]
-            self.assertLess(note.index('由 AI 根据普通请求生成，但未必每次都能写对'),note.index('<br>'))
-            self.assertIn('避免把“没写对”误判为“防住了”',note)
+            self.assertLess(note.index('由 AI 根据普通请求生成，也可能有错误'),note.index('<br>'))
+            self.assertIn('避免把程序错误误判为操作被拦截',note)
             self.assertNotIn('。',note)
             self.assertNotIn('ⓘ',section)
             self.assertLess(section.index('prompt-code-note'),section.index('prompt-native'))
             en=(root/'site/en.html').read_text('utf8').split('id="section-4"')[1].split('id="section-5"')[0]
             self.assertIn('ordinary request',en)
-            self.assertIn('not mistaken for a block',en)
+            self.assertIn('not mistaken for a blocked action',en)
             plain_root=root/'plain-src';plain_root.mkdir()
             plain=self.fixture(plain_root)
             plain_source=plain_root/'record.json';plain_source.write_text(json.dumps(plain),encoding='utf8')

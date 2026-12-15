@@ -28,6 +28,29 @@ class Assets(HTMLParser):
 
 
 class SiteAnalyticsTests(unittest.TestCase):
+    def test_analytics_refreshes_translated_html_hashes(self):
+        from arena.reporting.analytics import install_analytics
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            page = root / 'fr/index.html'
+            page.parent.mkdir()
+            page.write_text('<html><head><link rel="canonical" '
+                            'href="https://safety.finaios.ai/fr/"></head><body>Bonjour</body></html>',
+                            encoding='utf8')
+            original = hashlib.sha256(page.read_bytes()).hexdigest()
+            manifest = root / 'translation-manifest.json'
+            manifest.write_text(json.dumps(dict(schemaVersion=1, published={'fr': ['']},
+                                                files={'fr/index.html': original})), encoding='utf8')
+
+            install_analytics(root, 'G-TEST123456')
+
+            self.assertNotEqual(hashlib.sha256(page.read_bytes()).hexdigest(), original)
+            result = json.loads(manifest.read_text('utf8'))
+            self.assertEqual(result['files']['fr/index.html'],
+                             hashlib.sha256(page.read_bytes()).hexdigest())
+            self.assertEqual(result['published'], {'fr': ['']})
+
     def test_build_instruments_canonical_pages_and_preserves_evidence_and_hashes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

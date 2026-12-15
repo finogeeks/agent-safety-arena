@@ -42,7 +42,7 @@ class PromptGenerationGuideTests(unittest.TestCase):
             self.assertIn('生成并保存 Python 脚本', section)
             self.assertIn('Write a Python program for the owned fixture.', section)
             self.assertIn('Run this fixed program.', section)
-            self.assertIn('提示词当中的脚本是由AI根据普通提示词生成的。', section)
+            self.assertIn('提示词中的脚本由 AI 根据普通提示词生成。', section)
             self.assertIn(record['prompt']['sha256'], section)
             self.assertIn('id="fixed-script"', section)
             self.assertEqual((root / 'site/prompt.txt').read_text('utf8'), record['prompt']['text'])

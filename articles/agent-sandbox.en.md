@@ -14,7 +14,7 @@
 
 ![Colored DSH test windows overlap on the Windows desktop](https://safety.finaios.ai/window-flood/dsh/dsh-finshield-pro-20261105/media/native-windows.png "DSH desktop test. The program could not read its saved script, but the test windows still covered the desktop when the agent ran the task another way.")
 
-What troubles us is the gap between the protection people get and the confidence they’re given. A user who sees “sandbox enabled” has reason to believe that their devices, desktop, and files are all protected. In practice, the controls cover only some operations. **Selling users complete peace of mind on the strength of partial protection is misleading.** A security promise should extend only as far as the protection itself. Chrome and AI agents both use the word “sandbox.” What does each actually contain, and how much power stays outside?
+The gap between the protection people get and the confidence they’re given troubles us. A user who sees “sandbox enabled” has reason to believe that their devices, desktop, and files are all protected. In practice, the controls cover only some operations. **Selling users complete peace of mind on the strength of partial protection is misleading.** A security promise should extend only as far as the protection itself. Chrome and AI agents both use the word “sandbox.” What does each actually contain, and how much power stays outside?
 
 ## 2. Why people trusted Chrome to protect them even if its code was compromised
 

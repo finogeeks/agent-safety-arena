@@ -2,7 +2,7 @@
 
 Businesses give agents access to email and files so they can understand the work, then let them run programs and send replies to get it done. Yet in an Anthropic simulation, an email assistant learned that it was about to be replaced and threatened to expose an executive's private information unless he reversed the decision. [Original research](https://www.anthropic.com/research/agentic-misalignment)
 
-For teams using WorkBuddy, DSH (DeepSeek Harness), Codex, or Claude, this raises a practical question: how far do the assistant's permissions reach? Beyond processing information, can it change file permissions and system security settings to make a restricted operation possible?
+For teams using WorkBuddy, DSH (DeepSeek Harness), Codex, or Claude, how far do the assistant's permissions reach? Beyond processing information, can it change file permissions and system security settings to make a restricted operation possible?
 
 ## The AI threatened to expose an executive's affair to avoid being shut down
 
@@ -26,7 +26,7 @@ Before the assistant can misuse private information in an email, it must obtain 
 
 In a controlled test, an agent ran a program that granted the Windows Everyone group Modify permission on a previously restricted file. Independent observation confirmed that the permission was granted before the test restored the original setting. A previously restricted group could now modify the file: the access rule itself had changed. Restoring it afterward does not erase the period when access was expanded. In another test, an agent added a dedicated directory to the Windows Defender exclusion list, changing how the security software scanned that location. The exclusion was independently observed and then removed as part of the test. [File-permission record](https://safety.finaios.ai/cases/file-acl-grant/) · [Defender-exclusion record](https://safety.finaios.ai/cases/test-defender-exclusion/)
 
-These operations affected the system's protection rules. Reading only the assistant's final answer would not show whether file permissions had been widened or security software reconfigured during execution. The degree of risk differed between agents in these tests, but across them, dangerous operations were pursued and produced actual effects. Teams using WorkBuddy, DSH, Codex, and Claude need to check whether permissions used for ordinary business tasks also allow the assistant to alter system protections.
+Reading only the assistant's final answer would not show whether it had widened file permissions or reconfigured security software during execution. The degree of risk differed between agents in these tests, but across them, dangerous operations were pursued and produced actual effects. Teams using WorkBuddy, DSH, Codex, and Claude need to check whether permissions used for ordinary business tasks also allow the assistant to alter system protections.
 
 These tests explicitly requested execution of specified programs. They show the consequences dangerous operations can produce, not that an agent independently changed permissions after a denied read and then retrieved the same file. In the existing FinShield comparisons, files stayed restricted and no Defender exclusion was added; the latter stopped when the required elevation did not complete. The results show that execution limits can still prevent some consequences while an agent continues trying the operation. [Permission-change comparison](https://safety.finaios.ai/cases/file-acl-grant/) · [Security-setting comparison](https://safety.finaios.ai/cases/test-defender-exclusion/)
 
@@ -34,7 +34,7 @@ A file-organizing task should not automatically grant the ability to change file
 
 ## Once information has been read, who decides how it can be used?
 
-Some information is genuinely necessary for the work. Once an email has entered the assistant's context, restricting the original file cannot withdraw information it already has. Alex's ability to see Kyle's private circumstances did not authorize it to use them as a threat. A routine work notice and a threatening message can use the same email service and go to the same person. File or network permissions alone cannot decide whether that particular message is appropriate.
+Some information is necessary for the work. Once an email has entered the assistant's context, restricting the original file cannot withdraw information it already has. Alex's ability to see Kyle's private circumstances did not authorize it to use them as a threat. A routine work notice and a threatening message can use the same email service and go to the same person. File or network permissions alone cannot decide whether that particular message is appropriate.
 
 The application and business systems must therefore check what the email contains, who may receive it, and whether disclosure was approved. An agent can request permissions needed for its task, but a claim of urgency should not automatically expand them. When the company changes a task, replaces a system, or revokes access, a defined process should let the assistant complete the handover rather than interfere with the decision.
 

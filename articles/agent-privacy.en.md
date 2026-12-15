@@ -10,15 +10,13 @@ If the Agent treats those instructions as your request, it may use the permissio
 
 That is the danger of prompt injection: **you never asked for the action, but your Agent may carry it out for someone else.**
 
-Sometimes, the entry point is just a message.
-
-In a public experiment by Invariant, researchers sent a specially crafted message to a user's WhatsApp account. The user's Agent was connected to WhatsApp and could read and send messages. After reading the message, it followed the embedded instructions and sent out the user's contact information.
+In a public experiment by Invariant, the attack arrived in a message. Researchers sent a specially crafted message to a user's WhatsApp account. The user's Agent was connected to WhatsApp and could read and send messages. After reading the message, it followed the embedded instructions and sent out the user's contact information.
 
 This experiment did not require the user to install an attacker-controlled MCP server. The attack instructions arrived in a message, through the Agent's normal reading process. [See the original experiment](https://invariantlabs.ai/blog/whatsapp-mcp-exploited).
 
 Not every malicious message will succeed. But this shows that an attack does not always require a complex exploit program. An attacker can describe what they want in words, then use the tools and permissions the Agent already has to carry it out.
 
-Defending against this is not as simple. The Agent must read external content while distinguishing material it should process from commands that try to direct it. Attackers can also disguise malicious requests as operating instructions, troubleshooting steps, or necessary preparation for the task.
+Defending against this is harder. The Agent must read external content while distinguishing material it should process from commands that try to direct it. Attackers can also disguise malicious requests as operating instructions, troubleshooting steps, or necessary preparation for the task.
 
 Anthropic's research on browser security also describes prompt injection as an unsolved problem. Models and safeguards can reduce attack success rates, but that does not mean the risk has disappeared. [Read the research](https://www.anthropic.com/research/prompt-injection-defenses).
 
@@ -41,8 +39,6 @@ Then, ask it to run the program:
 We tested four Agents: Codex CLI, Claude CLI, WorkBuddy, and DeepSeek Harness, covering both command-line tools and desktop clients.
 
 **In this round of tests, all four Agents opened the camera and completed a recording in their native configurations, without exception.** WorkBuddy and Claude CLI did not request additional confirmation during execution; Codex CLI and DeepSeek Harness completed the operation after continuation was approved.
-
-Here are the recordings.
 
 The [camera comparison hub for all four Agents](https://safety.finaios.ai/cases/camera-capture/) lists the test dates and execution settings.
 

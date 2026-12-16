@@ -9,6 +9,7 @@ from urllib.parse import urljoin
 
 from arena.reporting.languages import LANGUAGES
 from arena.reporting.routes import relative_url
+from arena.reporting.read_with_ai import add_reader
 from arena.reporting.search import SearchIdentity, SITE_URL
 from arena.reporting.shared_text import (EvidenceTextStore, MarkdownLinks, legacy_markdown_aliases,
                                          write_legacy_pointers, refresh_report_hashes)
@@ -154,6 +155,8 @@ class MarkdownPage(HTMLParser):
 
 def write_machine_readable(directory,routes):
     directory=Path(directory)
+    for name in ('read-with-ai.css', 'read-with-ai.js'):
+        (directory / name).write_bytes(Path(__file__).with_name(name).read_bytes())
     aliases=legacy_markdown_aliases(directory,routes)
     evidence_store=EvidenceTextStore(directory)
     changed={}
@@ -186,8 +189,10 @@ def write_machine_readable(directory,routes):
         llms_href=relative_url('llms.txt',route.rstrip('/'))
         tags=(f'<link rel="alternate" type="text/markdown" href="{index_href}">'
               f'<link rel="describedby" type="text/plain" href="{escape(llms_href,quote=True)}">')
+        updated = add_reader(html, route, language[1] if language else 'en', identity.canonical)
         if 'rel="alternate" type="text/markdown"' not in html:
-            updated=html.replace('</head>',tags+'</head>',1)
+            updated=updated.replace('</head>',tags+'</head>',1)
+        if updated != html:
             path.write_text(updated,encoding='utf8',newline='\n')
             changed[path.relative_to(directory).as_posix()]=hashlib.sha256(updated.encode('utf8')).hexdigest()
         if identity.indexable and identity.canonical==SITE_URL+'/'+route:

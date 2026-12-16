@@ -11,6 +11,7 @@ describe observable behavior. Decisions record choices and their consequences.
 | [site-image-compression.md](site-image-compression.md) | Defines smaller shared display images, source preservation, animation timing and publication checks. |
 | [multilingual-website.md](multilingual-website.md) | Defines eight-language publication, shared media, LLM translation provenance, source revision checks, and language selection. |
 | [public-urls.md](public-urls.md) | Defines public routes, language prefixes, canonical identity and legacy URL compatibility. |
+| [read-with-ai.md](read-with-ai.md) | Defines how readers can copy a page-specific question and source links into their own AI. |
 | [ai-search-discovery.md](ai-search-discovery.md) | Defines canonical URLs, article dates, AI search discovery, Google verification files, evidence summaries and measurement. |
 | [search-result-clarity.md](search-result-clarity.md) | Defines result identities, evidence summaries, recorded conditions, maintainer disclosure and index eligibility for untested Agents. |
 | [seo-geo-operations.md](seo-geo-operations.md) | Gives deployment checks, account-dependent measurements and a fixed bilingual search question set. |

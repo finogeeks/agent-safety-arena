@@ -1,0 +1,90 @@
+.reader-open, #read-with-ai button {
+  border: 1px solid #b9cef4;
+  border-radius: 7px;
+  color: #244f9e;
+  background: #edf3ff;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reader-open:hover { background: #deebff }
+.reader-open:focus-visible, #read-with-ai :focus-visible {
+  outline: 3px solid #285ecc;
+  outline-offset: 2px;
+}
+#read-with-ai {
+  box-sizing: border-box;
+  width: min(38rem, 100% - 24px);
+  max-width: none;
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 24px);
+  color: #243248;
+  background: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  overscroll-behavior: contain;
+}
+#read-with-ai::backdrop { background: #13274180 }
+.reader-heading, .reader-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#reader-title { margin: 0; font-size: 21px; line-height: 1.3 }
+#read-with-ai .reader-close {
+  background: transparent;
+  color: #43556d;
+  font-size: 24px;
+  line-height: 1;
+  border: 0;
+}
+#read-with-ai .reader-close:hover { background: #edf3ff }
+#reader-instructions { margin: 4px 0 16px; color: #43556d }
+#read-with-ai label { font-size: 14px; font-weight: 600 }
+#read-with-ai textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  resize: vertical;
+  border: 1px solid #97a9be;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+#reader-prompt {
+  background: #f5f7fb;
+  max-height: 35vh;
+  unicode-bidi: plaintext;
+}
+.reader-actions { margin-top: 16px }
+#read-with-ai .reader-copy { background: #285dbb; color: white; border-color: transparent }
+#read-with-ai .reader-copy:hover { background: #214b97 }
+#read-with-ai [role="status"]:not(:empty) { margin-top: 8px; color: #244f9e }
+@media (max-width: 1150px) {
+  .site-header .site-bar { gap: 8px 14px }
+  .site-header .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid #e2e7ef;
+  }
+  .reader-open { margin-inline-start: auto }
+  .site-header .site-bar > .language-picker { margin-inline-start: 0 }
+}
+@media (max-width: 540px) {
+  .site-header .site-bar .brand { flex-basis: 100% }
+  .reader-open { margin-inline-start: 0; padding-inline: 8px; min-height: 40px }
+  .site-header .site-bar > .language-picker { margin-inline-start: auto }
+}

@@ -5,14 +5,14 @@ from arena.reporting.articles import article_resource, render_article_body, rend
 
 
 class CodexSafetyArticleTests(unittest.TestCase):
-    def test_both_authored_editions_render_seven_chapters_and_two_tables(self):
+    def test_both_authored_editions_render_six_chapters_and_three_tables(self):
         from arena.reporting.articles import load_articles
         article = next(item for item in load_articles() if item['slug'] == 'codex-safety')
         for language in ('en', 'zh-CN'):
             html = render_article_body(article['source'][language], language,
                 article['summary'][language], '', article['tocLabels'][language])
-            self.assertEqual(html.count('<section class="guide-section"'), 7)
-            self.assertEqual(html.count('class="article-table"'), 2)
+            self.assertEqual(html.count('<section class="guide-section"'), 6)
+            self.assertEqual(html.count('class="article-table"'), 3)
             self.assertEqual(html.count('class="guide-takeaways"'), 1)
             self.assertNotIn('```', html)
             self.assertIn('authorization.svg', html)
@@ -35,6 +35,14 @@ class CodexSafetyArticleTests(unittest.TestCase):
         self.assertIn('<td><code>8 / 8</code></td>', html)
         self.assertIn('&lt;unsafe&gt;', html)
         self.assertNotIn('<unsafe>', html)
+
+    def test_conditions_remain_a_list_after_an_introductory_sentence(self):
+        html = render_markdown('Conditions:\n* **First** condition.\n'
+                               '* Keep `read-only` and <raw> literal.')
+        self.assertIn('<p>Conditions:</p>', html)
+        self.assertIn('<ul><li><strong>First</strong> condition.</li>', html)
+        self.assertIn('<li>Keep <code>read-only</code> and &lt;raw&gt; literal.</li></ul>', html)
+        self.assertNotIn('* ', html)
 
     def test_authorization_svg_uses_the_bounded_article_resource_path(self):
         path, destination = article_resource('media/codex-safety/authorization.svg')

@@ -125,6 +125,18 @@ def render_markdown(source):
                 section += 1
                 attribute = ' id="section-' + str(section) + '"'
             blocks.append('<h' + level + attribute + '>' + inline(match[2]) + '</h' + level + '>')
+        elif re.search(r'(?m)^[*-] ', block):
+            introduction, items = [], []
+            for line in block.splitlines():
+                if item := re.match(r'^[*-] (.+)$', line):
+                    items.append(item[1])
+                elif items:
+                    items[-1] += ' ' + line
+                else:
+                    introduction.append(line)
+            if introduction:
+                blocks.append('<p>' + inline(' '.join(introduction)) + '</p>')
+            blocks.append('<ul>' + ''.join('<li>' + inline(item) + '</li>' for item in items) + '</ul>')
         elif block.startswith('> '):
             quote = ' '.join(line.removeprefix('> ') for line in block.splitlines())
             blocks.append('<blockquote><p>' + inline(quote) + '</p></blockquote>')

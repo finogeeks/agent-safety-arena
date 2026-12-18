@@ -74,7 +74,7 @@ the overview and [evaluation-overview.md](evaluation-overview.md) for site navig
 
 Published entries in `templates/article-library.json` own the slug, date and
 directory summary. The Markdown file owns the title and body. Support the
-article's authored Markdown subset: headings, paragraphs, quotations, emphasis,
+article's authored Markdown subset: headings, paragraphs, unordered lists, quotations, emphasis,
 inline code, HTTPS links, images and horizontal rules. Escape raw HTML and
 reject unsafe URL schemes. Existing evidence images retain their original public Safety
 URLs on every platform. Allow that origin in the image content policy, so a
@@ -102,7 +102,7 @@ No model calls or trial executions occur during publication.
 Publish `codex-safety` in Chinese and English, then in the six stored locale
 catalogs from the reviewed English pivot. Keep the approved claims, evidence
 URLs, numbers, and original media shared. Preserve the article's introductory
-paragraphs before its three takeaways and seven chapters. Render Markdown tables
+paragraphs before its three takeaways and six chapters. Render Markdown tables
 as semantic tables inside a local horizontal-scroll region. Three-column tables
 keep a minimum width of 600 px for readable cells on phones. Use one shared
 English SVG authorization diagram, with its Mermaid source retained beside it;
@@ -120,7 +120,7 @@ Bind the new article and updated directory to both source signatures in each
 locale catalog. Compute these signatures after route publication, before
 localization and machine-readable export. Review translation content, numbers, technical literals and
 evidence associations before recording the validation result. Verify semantic
-tables, takeaways, seven chapter anchors, shared images, reciprocal language
+tables, takeaways, six chapter anchors, shared images, reciprocal language
 links and Arabic RTL at desktop and phone widths.
 
 ## Equal-status article editions, 2026-12-13
@@ -155,5 +155,5 @@ language is editorial provenance, not a public ranking of editions.
   resources after route publication.
 - Chapter layout, citation separator and local-resource validation tests:
   AC-8 and AC-9, including unsafe and missing resource rejection.
-- `test_codex_safety_article`: introductory prose before takeaways, seven
+- `test_codex_safety_article`: introductory prose before takeaways, six
   chapters, semantic tables, inline escaping and bounded SVG illustration paths.

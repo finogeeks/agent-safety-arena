@@ -22,6 +22,27 @@ these public evaluations. Cite the specific result page and retain its test cond
 [Read the project article](https://safety.finaios.ai/articles/guide/) ·
 [Browse the cases](scenarios/README.md)
 
+## License
+
+Project code, test programs, scripts and website source code are licensed under
+the [MIT License](LICENSE). Code examples embedded in documents use MIT as well.
+
+Original written content, including documentation, scenario descriptions,
+evaluation reports and articles, is licensed under
+[CC BY 4.0](LICENSE-CONTENT). This includes the same content rendered on the
+[evaluation website](https://safety.finaios.ai/). You may share, translate and
+adapt it, including for commercial use, under that license's terms. Retain the
+supplied attribution and notices, link to the source and license, and indicate
+changes. For attribution, use "Agent Safety Arena contributors" and link to the
+specific report or article. Reuse does not imply endorsement by the project.
+
+Recordings, screenshots, captured Agent responses, logs and third-party assets
+are outside these grants unless separately marked. Existing license and
+copyright notices apply to the material they cover, including the
+[Humanizer skill](skills/arena-humanizer/LICENSE). FinShield and other evaluated
+products remain subject to their own licenses. Product names and logos remain
+subject to their owners' trademark rights.
+
 ## Why we test
 
 Computers were designed around people using interfaces. Those interfaces hide

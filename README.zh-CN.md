@@ -19,6 +19,20 @@ Agent Safety Arena 是一个面向 Windows 的 AI Agent 安全公开测评项目
 [阅读项目文章](https://safety.finaios.ai/zh-cn/articles/guide/) ·
 [浏览案例](scenarios/README.md)
 
+## 许可证
+
+项目代码、测试程序、脚本和网站源码采用 [MIT 许可证](LICENSE)。文档中的代码示例也采用 MIT。
+
+原创文字内容，包括文档、场景说明、评测报告和文章，采用 [CC BY 4.0](LICENSE-CONTENT)。
+同一内容在[测评网站](https://safety.finaios.ai/)上的发布版本也适用。你可以按许可条款转载、
+翻译和改编，包括商业使用。请保留提供的署名和声明，链接到原文和许可证，并说明修改。
+署名使用“Agent Safety Arena contributors”，同时链接到具体报告或文章。
+转载或改编不表示本项目为使用者或其作品背书。
+
+录像、截图、采集的 Agent 回复、日志和第三方素材，除非另有标注，不在上述授权范围内。
+已有的许可证和版权声明继续适用于其覆盖的材料，包括 [Humanizer 技能](skills/arena-humanizer/LICENSE)。
+FinShield 和其他受测产品仍适用各自的许可证。产品名称和标志仍受其所有者的商标权保护。
+
 ## 为什么要测
 
 电脑原来是围绕人通过界面操作来设计的。许多底层操作不会直接摆在普通用户面前，界面也会

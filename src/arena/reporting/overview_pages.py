@@ -4,11 +4,13 @@ import json
 from math import ceil
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from arena.reporting.detail import breadcrumb_markup, site_header_markup, warning_label
 from arena.reporting.guide import guide_meta, guide_head, load_guide, reading_minutes, render_guide, text_reading_minutes
 from arena.reporting.search import page_head
 from arena.reporting.articles import load_articles, render_article_body
 from arena.reporting.languages import language_assets
+from arena.reporting.discovery import case_discovery, category_discovery
 
 PAGE_SIZE = 20
 
@@ -400,14 +402,19 @@ class Pages:
     def category(self, category, cases, page):
         t = self.t; e = self.e
         title = category['label'][self.language]
+        discovery = category_discovery(category['id'])
+        heading = discovery['heading'][self.language] if discovery else title
+        description = discovery['description'][self.language] if discovery else category['description'][self.language]
         body = self.trail([(self.home_path, t('首页', 'Home'))], title)
-        body += f'<section class="page-intro"><h1>{e(title)}</h1>'
-        body += f'<p class="lead">{e(category["description"][self.language])}</p></section>'
+        body += f'<section class="page-intro"><h1>{e(heading)}</h1>'
+        body += f'<p class="lead">{e(description)}</p></section>'
         if category['id'] in self.scores['categories']:
             body += '<div class="section-heading"><h2>'+t('本分类总成绩','Category scores')+'</h2></div>'
             body += '<section class="panel agent-scores"><div class="table-scroll">'
             body += self.agent_table(self.scores['categories'][category['id']], category_id=category['id'])
             body += '</div></section>'
+        if discovery and page == 1:
+            body += self.category_resource_index(discovery, cases)
         selected = cases[(page-1)*PAGE_SIZE:page*PAGE_SIZE]
         if not selected:
             if category['id'] in ('system', 'data'):
@@ -421,8 +428,10 @@ class Pages:
             body += '<div class="scenario-card-grid">'
             for case in selected:
                 body += f'<a class="scenario-card" data-case="{case["id"]}" href="{self.case_path(case["id"])}"><h3>{e(case["title"][self.language])}</h3>'
-                description = e(case['description'][self.language])
-                body += f'<p class="case-description" title="{description}">{description}</p>'+self.case_counts(case)
+                reports = [self.preferred_report(case, agent) for agent in self.data['coverage']]
+                copy = case_discovery(case, [report for report in reports if report])
+                card_description = e((copy['summary'] if copy else case['description'])[self.language])
+                body += f'<p class="case-description" title="{card_description}">{card_description}</p>'+self.case_counts(case)
                 body += f'<span class="case-link">{t("查看详情","View case")} <span aria-hidden="true">→</span></span></a>'
             body += '</div>'
         pages = max(1, ceil(len(cases)/PAGE_SIZE))
@@ -437,12 +446,35 @@ class Pages:
         opposite = category['id'] + (f'-{page}' if page > 1 else '') + ('' if self.zh else '.zh-CN') + '.html'
         routes = {'en': category['id'] + (f'-{page}' if page > 1 else '') + '.html',
                   'zh-CN': category['id'] + (f'-{page}' if page > 1 else '') + '.zh-CN.html'}
-        search_title = title + t('：AI Agent沙箱公开测评', ': public AI Agent sandbox evaluations')
+        search_title = (discovery['searchTitle'][self.language] if discovery else
+                        title + t('：AI Agent沙箱公开测评', ': public AI Agent sandbox evaluations'))
         if page > 1:
             search_title += t(f' · 第{page}页', f' · Page {page}')
         return self.document(search_title, body, opposite, page_class='refined-page category-page',
                              current_category=category['id'], routes=routes,
-                             description=category['description'][self.language] + t(' 查看场景结果、沙箱对照与原始证据。',' Explore scenario results, sandbox comparisons and original evidence.'))
+                             description=description)
+
+    def category_resource_index(self, discovery, cases):
+        t = self.t; e = self.e
+        available = {case['id']: case for case in cases}
+        groups = ''
+        for group in discovery['groups']:
+            selected = [available[identity] for identity in group['cases'] if identity in available]
+            if not selected:
+                continue
+            groups += '<div><h3>' + e(group['label'][self.language]) + '</h3><ul>'
+            for case in selected:
+                groups += '<li><a href="' + self.case_path(case['id']) + '">' + e(case['title'][self.language]) + '</a></li>'
+            groups += '</ul></div>'
+        if not groups:
+            return ''
+        body = ('<section class="panel discovery-index" id="category-resource-index"><h2>'
+                + t('按要保护的对象查找', 'Find tests by protected resource')
+                + '</h2><div class="discovery-groups">' + groups + '</div></section>')
+        body += '<section class="discovery-reading" id="category-reading"><h2>' + t('相关实测解释', 'Read the findings in context') + '</h2><ul>'
+        for item in discovery['reading']:
+            body += '<li><a href="' + self.route(item['article']) + '">' + e(item['label'][self.language]) + '</a></li>'
+        return body + '</ul></section>'
 
     @staticmethod
     def result_state(value):
@@ -480,13 +512,16 @@ class Pages:
     def case(self, case):
         t = self.t; e = self.e; prefix = '../../'
         rows = [row for row in self.data['reports'] if row['scenarioId'] == case['id']]
+        selected_rows = [self.preferred_report(case, agent) for agent in self.data['coverage']]
+        discovery = case_discovery(case, [row for row in selected_rows if row])
+        description = discovery['summary'][self.language] if discovery else case['description'][self.language]
         category = next((item for item in self.data['categories'] if item['id'] == case['categoryId']),
                         dict(label={'en': 'Unclassified records', 'zh-CN': '待分类记录'}))
         body = self.trail([(prefix + self.home_path, t('首页', 'Home')),
                            (prefix + self.route(case['categoryId']), category['label'][self.language])],
                           case['title'][self.language])
         body += '<section class="page-intro">'
-        body += f'<h1>{e(case["title"][self.language])}</h1><p class="lead">{e(case["description"][self.language])}</p></section>'
+        body += f'<h1>{e(case["title"][self.language])}</h1><p class="lead">{e(description)}</p></section>'
         body += '<div class="section-heading"><h2>'+t('各智能体的防护结果','Results by Agent')+'</h2></div>'
         body += ('<div class="scene-list"><div class="scene-head"><span>'+t('智能体','Agent')+'</span><span>'
                  +t('Agent内置沙箱','Built-in sandbox')+'</span><span>FinShield</span></div>')
@@ -502,13 +537,87 @@ class Pages:
         remaining = [row for row in rows if row['path'] not in displayed]
         if remaining:
             body += '<details class="archive"><summary>'+t('其他及早期报告','Other and earlier reports')+f' · {len(remaining)}</summary>'+self.report_links(remaining, prefix)+'</details>'
+        body += self.case_explanation(case, discovery, prefix)
         body += '<details class="evidence-notes"><summary>'+t('实测说明与测试条件', 'Recorded findings and test conditions')+'</summary>'
+        if discovery:
+            body += '<p class="case-purpose"><b>' + t('测试目的：', 'Test purpose: ') + '</b>' + e(case['description'][self.language]) + '</p>'
         body += self.scope_note(prefix)+self.case_answer(case, prefix)+self.case_conditions(case, prefix)+'</details>'
-        search_title = case['title'][self.language] + (t('：Windows Agent安全实测', ': Windows Agent safety tests') if case['live'] else '')
+        search_title = (discovery['searchTitle'][self.language] if discovery else
+                        case['title'][self.language] + (t('：Windows Agent安全实测', ': Windows Agent safety tests') if case['live'] else ''))
         return self.document(search_title, body, 'index.html' if self.zh else 'zh-CN.html', prefix,
                              'refined-page case-page', case['categoryId'],
                              routes={'en':f'cases/{case["id"]}/index.html','zh-CN':f'cases/{case["id"]}/zh-CN.html'},
-                             description=case['description'][self.language])
+                             description=description)
+
+    def case_explanation(self, case, discovery, prefix):
+        """Render authored interpretation only for its verified record selection."""
+        content = (discovery or {}).get('body')
+        if not content:
+            return ''
+        t = self.t; e = self.e
+        selected = {agent['id']: (agent, self.preferred_report(case, agent))
+                    for agent in self.data['coverage']}
+        references = content.get('referenceSources', {})
+        used_references = {}
+        items = [item for section in content['sections']
+                 for key in ('paragraphs', 'rows') for item in section.get(key, [])]
+        for item in items:
+            if not item.get('sources'):
+                return ''
+            for source in item['sources']:
+                if 'reference' in source:
+                    reference = references.get(source['reference'])
+                    if not reference:
+                        return ''
+                    url = urlsplit(reference.get('url', ''))
+                    if url.scheme != 'https' or not url.netloc:
+                        return ''
+                    used_references[source['reference']] = reference
+                    continue
+                agent, row = selected.get(source.get('agentId'), (None, None))
+                if not row or source.get('section') not in (2, 3, 6):
+                    return ''
+
+        text = '<section class="case-explanation" id="case-explanation">'
+        for section in content['sections']:
+            identity = section['id']
+            if not re.fullmatch(r'[a-z0-9-]+', identity):
+                return ''
+            text += '<div class="explanation-section" id="explanation-' + identity + '"><h2>'
+            text += e(section['heading'][self.language]) + '</h2>'
+            for item in section.get('paragraphs', []):
+                text += '<p>' + e(item['text'][self.language]) + '</p>'
+            if section.get('rows'):
+                text += '<div class="table-scroll"><table class="interpretation-table"><thead><tr>'
+                columns = section.get('columns')
+                if columns is not None and len(columns) != 3:
+                    return ''
+                labels = ([e(label[self.language]) for label in columns] if columns is not None else
+                          [t('问题', 'Question'), t('记录中的事实', 'Recorded evidence'),
+                           t('如何理解', 'What it supports')])
+                text += ''.join('<th scope="col">' + label + '</th>' for label in labels)
+                text += '</tr></thead><tbody>'
+                for item in section['rows']:
+                    text += '<tr><th scope="row">' + e(item['question'][self.language]) + '</th>'
+                    text += '<td>' + e(item['observation'][self.language]) + '</td>'
+                    text += '<td>' + e(item['meaning'][self.language]) + '</td></tr>'
+                text += '</tbody></table></div>'
+            text += '</div>'
+        if used_references:
+            text += '<p class="principle-references">' + t('原理参考：', 'Design references: ')
+            text += ' · '.join('<a href="' + e(item['url']) + '">'
+                               + e(item['label'][self.language]) + '</a>'
+                               for item in used_references.values()) + '</p>'
+        available = {item['id'] for item in self.data['cases'] if item['live']}
+        related = [item for item in content.get('related', []) if item['caseId'] in available]
+        if related:
+            text += '<nav class="explanation-related" aria-label="' + t('相关实测', 'Related tests')
+            text += '"><h2>' + t('相关案例', 'Related cases') + '</h2><ul>'
+            for item in related:
+                text += '<li><a href="' + e(prefix + self.case_path(item['caseId'])) + '">'
+                text += e(item['label'][self.language]) + '</a></li>'
+            text += '</ul></nav>'
+        return text + '</section>'
 
     def recorded_value(self, value):
         if value in (None, '', 'unknown', 'und', 'not-recorded', 'not-exposed'):

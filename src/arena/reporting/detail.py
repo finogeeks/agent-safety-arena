@@ -40,6 +40,7 @@ main,.bar,.site-bar{max-width:1000px;margin:auto;padding:24px 22px}.bar,.site-ba
 .site-header{background:white;border-bottom:1px solid #dde3eb}.brand{display:inline-flex;align-items:center;gap:8px;color:#22324b;font-weight:650}.brand-mark{display:grid;place-items:center;background:#285ecc;color:white;width:26px;height:28px;border-radius:6px}.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-left:auto}.site-nav a[aria-current]{color:#172b4a;font-weight:600}.locale{color:#778397}.bar small{color:#778397;margin-left:12px}
 h1,h2,.group-title,.overview-headings strong{font-size:var(--heading-size);font-weight:600;line-height:1.4;color:#172b4a}
 h1{margin:12px 0 10px}h2{margin:0 0 16px}h3{margin:0 0 10px;font-weight:600}p{margin:8px 0;white-space:pre-line}
+.detail-explanation-block{margin-top:18px}.detail-explanation-block h3{font-size:var(--heading-size);line-height:1.4}
 .eyebrow,.muted,figcaption,.lead,.fine,.metadata-row,footer,.prompt-code-note{color:#69798d}.lead{max-width:760px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.chip{display:inline-flex;padding:3px 9px;border:1px solid #e0e5ed;border-radius:5px;color:#516479;background:#f8fafc}
 .hero{padding:4px 0 10px}.panel{background:white;border:1px solid #e0e6ee;border-radius:10px;padding:22px;margin:16px 0;scroll-margin-top:75px}
@@ -420,9 +421,14 @@ def render_index(record, navigation=None):
                  home_href=(navigation or {}).get('homeHref', 'index.html'), navigation=navigation)
 
 
-def render_detail(record, language, evidence_hash, pair, words, outcomes, navigation=None):
+def render_detail(record, language, evidence_hash, pair, words, outcomes, navigation=None, editorial=None):
+    if editorial is not None:
+        from arena.reporting.detail_editorial import valid_editorial
+        editorial = valid_editorial(record, editorial)
     record = public_record(record)
     ui=TEXT[language];text=record['narrative'][language];groups=record['groups'];native=groups['native']
+    if editorial:
+        text = dict(text, purpose=editorial['purpose'][language])
     presentation=record.get('presentation');compact=bool(presentation)
     dense=bool((presentation or {}).get('dense'));overview=(presentation or {}).get('overview')
     condition=(native or {}).get('conditions',{})
@@ -566,7 +572,11 @@ def render_detail(record, language, evidence_hash, pair, words, outcomes, naviga
     if dense:
         metadata='<p class="fine">'+e(' · '.join(f'{k}: {v}' for k,v in header_metadata(record,language)))+'</p>'
         comparison_body=disclosure('Execution, warnings and configuration' if language=='en' else '执行、提醒与配置',metadata+comparison_body)
-    body+=section(2,summary+comparison_body)
+    explanation = ''
+    if editorial:
+        from arena.reporting.detail_editorial import render_editorial
+        explanation = render_editorial(editorial, language)
+    body+=section(2,summary+explanation+comparison_body)
     body+=section(3,'<div class="pair">'+''.join(f'<div class="group"><div class="group-title">{e(names[name])}</div>{media(name)}</div>' for name in groups)+'</div>')
     prompts=[]
     for name,group in groups.items():
@@ -636,5 +646,9 @@ def render_detail(record, language, evidence_hash, pair, words, outcomes, naviga
         tested = (presentation or {}).get('testedOn')
         if tested:
             document_title += ' (' + tested['date'] + ')'
-        extra_head = page_head(document_title, text['purpose'], language, navigation['searchRoutes'])
+        if editorial:
+            document_title = editorial['searchTitle'][language]
+        extra_head = page_head(document_title, editorial['description'][language] if editorial else text['purpose'], language, navigation['searchRoutes'])
+    elif editorial:
+        document_title = editorial['searchTitle'][language]
     return shell(document_title,language,body,dense,navigation['homeHref'] if navigation else 'index.html', navigation, extra_head)

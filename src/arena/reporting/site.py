@@ -17,6 +17,8 @@ from arena.reporting.localization import localize_site, PREFIXES
 from arena.reporting.machine_readable import write_machine_readable
 from arena.reporting.image_compression import optimize_images, check_site_size
 from arena.reporting.analytics import install_analytics
+from arena.reporting.detail import render_detail
+from arena.reporting.detail_editorial import selected_editorial
 
 # Public tag identifier for the Agent Safety Arena web stream.
 ANALYTICS_MEASUREMENT_ID = 'G-STZ3617TM5'
@@ -90,8 +92,18 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
         staging = Path(temporary) / 'site'
         staging.mkdir()
         catalog = make_catalog(records, roster, taxonomy)
+        detail_baselines = {}
         for path, relative, record in records:
-            bilingual.export_reports(path, staging / relative.parent, report_navigation(catalog, relative, record))
+            navigation = report_navigation(catalog, relative, record)
+            destination = staging / relative.parent
+            bilingual.export_reports(path, destination, navigation)
+            if selected_editorial(path, record) is not None:
+                evidence_hash = json.loads((destination / 'export-manifest.json').read_text('utf8'))['evidenceSha256']
+                for language in ('en', 'zh-CN'):
+                    name = (relative.parent / (language + '.html')).as_posix()
+                    detail_baselines[name] = render_detail(record, language, evidence_hash,
+                        bilingual.comparison(record), bilingual.WORDS[language], bilingual.OUTCOMES,
+                        navigation[language])
         overview_pages = render_pages(catalog)
         for filename, content in overview_pages.items():
             target = staging / filename
@@ -116,6 +128,12 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
         # Preserve existing locale editions until their revised EN/ZH copy is translated.
         # Re-render the baseline from current evidence so stale translations still fail closed.
         deferred = {}
+        for filename, html in detail_baselines.items():
+            route = routes[filename]
+            language = 'zh-CN' if route.startswith('zh-cn/') else 'en'
+            identity = route.removeprefix('zh-cn/')
+            deferred.setdefault(identity, {})[language] = PageRewriter(
+                html, filename, route + 'index.html', routes).render()
         if any('id="hub-explanation"' in html for html in overview_pages.values()):
             baseline = render_pages(catalog, select_hubs=False)
             for filename, html in baseline.items():

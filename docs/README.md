@@ -5,6 +5,9 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [all-result-detail-upgrade.md](all-result-detail-upgrade.md) | Defines published API and defense explanations for public result details, preserved evidence and deferred locale editions. |
+| [result-detail-validation.md](result-detail-validation.md) | Records coverage, independent SEO/GEO judgments, source corrections and publication checks for 159 result details. |
+| [result-detail-editorial-pilot.md](result-detail-editorial-pilot.md) | Defines two local bilingual result-detail rewrites with unchanged evidence and optional display overlays. |
 | [all-hub-rewrites.md](all-hub-rewrites.md) | Defines the reviewed English and Chinese hub publication, preserved evidence and deferred locale editions. |
 | [hub-editorial-validation.md](hub-editorial-validation.md) | Records the eight-hub editorial review, factual corrections, mixed metadata results and assessment limits. |
 | [homepage-variants.md](homepage-variants.md) | Defines the selected research homepage proposal, preserved scores and source-bound comparison. |

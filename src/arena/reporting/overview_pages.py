@@ -16,7 +16,8 @@ PAGE_SIZE = 20
 
 
 class Pages:
-    def __init__(self, catalog, language):
+    def __init__(self, catalog, language, *, select_hubs=True):
+        self.select_hubs = select_hubs
         self.data = catalog
         self.language = language
         self.zh = language == 'zh-CN'
@@ -468,9 +469,13 @@ class Pages:
                         title + t('：AI Agent沙箱公开测评', ': public AI Agent sandbox evaluations'))
         if page > 1:
             search_title += t(f' · 第{page}页', f' · Page {page}')
-        return self.document(search_title, body, opposite, page_class='refined-page category-page',
+        html = self.document(search_title, body, opposite, page_class='refined-page category-page',
                              current_category=category['id'], routes=routes,
                              description=description)
+        if page == 1 and self.select_hubs:
+            from arena.reporting.hubs import apply_hub
+            return apply_hub(self, html, category['id'], self.route(category['id']))
+        return html
 
     def category_resource_index(self, discovery, cases):
         t = self.t; e = self.e
@@ -794,10 +799,14 @@ class Pages:
             ' public safety evaluations on Windows: built-in controls and FinShield scenario results, recorded configurations and verifiable evidence.') if has_records else
             t('尚无公开真实评测记录。未测试不代表通过或失败。',
               ' has no published live evaluation records. Not tested means neither passed nor failed.'))
-        return self.document(label + t('：AI安全与沙箱公开测评', ': public AI safety and sandbox evaluations'), body, self.agent_locale(agent['id'], open_category), prefix,
+        html = self.document(label + t('：AI安全与沙箱公开测评', ': public AI safety and sandbox evaluations'), body, self.agent_locale(agent['id'], open_category), prefix,
                              'refined-page agent-score-page', current,
                              routes={language:self.agent_page(agent['id'], language=language) for language in ('en','zh-CN')},
                              description=description, indexable=has_records)
+        if has_records and self.select_hubs:
+            from arena.reporting.hubs import apply_hub
+            return apply_hub(self, html, agent['id'], self.agent_page(agent['id'], open_category))
+        return html
 
     def score_sentence(self, value):
         t = self.t
@@ -948,12 +957,12 @@ class Pages:
                                 'Public AI Agent safety evaluation methods: fixed-program comparisons, approval policy, scoring and reproduction. Separate sandbox interception, harmful effects and warnings.'))
 
 
-def render_pages(catalog):
+def render_pages(catalog, *, select_hubs=True):
     from arena.reporting.homepage import selected_homepage
     selected,footnote=selected_homepage(catalog)
     output = {}
     for language in ('en', 'zh-CN'):
-        renderer = Pages(catalog, language)
+        renderer = Pages(catalog, language, select_hubs=select_hubs)
         output[renderer.home_path] = renderer.home(selected,footnote)
         if language == 'en': output['en.html'] = output['index.html']
         output[renderer.method_path] = renderer.methodology()

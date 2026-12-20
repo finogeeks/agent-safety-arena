@@ -5,6 +5,8 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [all-hub-rewrites.md](all-hub-rewrites.md) | Defines the reviewed English and Chinese hub publication, preserved evidence and deferred locale editions. |
+| [hub-editorial-validation.md](hub-editorial-validation.md) | Records the eight-hub editorial review, factual corrections, mixed metadata results and assessment limits. |
 | [homepage-variants.md](homepage-variants.md) | Defines the selected research homepage proposal, preserved scores and source-bound comparison. |
 | [case-before-after-comparison.md](case-before-after-comparison.md) | Records paired SEO/GEO content judgments for all 38 cases, sealed metadata/full-text phases, exact examples, ties and limits. |
 | [all-case-editorial-validation.md](all-case-editorial-validation.md) | Records all 38 case styles, final SEO/GEO content review, corrections, validation results and known limits. |

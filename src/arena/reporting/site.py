@@ -11,7 +11,7 @@ from arena.reporting.articles import copy_article_resources
 from arena.reporting.overview import load_roster, load_taxonomy, make_catalog
 from arena.reporting.overview_pages import render_pages
 from arena.reporting.search import write_discovery
-from arena.reporting.routes import publish_routes
+from arena.reporting.routes import publish_routes, PageRewriter
 from arena.reporting.languages import automatic_entry
 from arena.reporting.localization import localize_site, PREFIXES
 from arena.reporting.machine_readable import write_machine_readable
@@ -92,7 +92,8 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
         catalog = make_catalog(records, roster, taxonomy)
         for path, relative, record in records:
             bilingual.export_reports(path, staging / relative.parent, report_navigation(catalog, relative, record))
-        for filename, content in render_pages(catalog).items():
+        overview_pages = render_pages(catalog)
+        for filename, content in overview_pages.items():
             target = staging / filename
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding='utf8', newline='\n')
@@ -112,7 +113,22 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
                             for case in catalog['cases'] if not case['live']
                             for leaf in ('index.html', 'zh-CN.html')]
         routes = publish_routes(staging)
-        translations = localize_site(staging, routes)
+        # Preserve existing locale editions until their revised EN/ZH copy is translated.
+        # Re-render the baseline from current evidence so stale translations still fail closed.
+        deferred = {}
+        if any('id="hub-explanation"' in html for html in overview_pages.values()):
+            baseline = render_pages(catalog, select_hubs=False)
+            for filename, html in baseline.items():
+                if overview_pages[filename] == html or filename not in routes:
+                    continue
+                route = routes[filename]
+                language = 'zh-CN' if route.startswith('zh-cn/') else 'en'
+                identity = route.removeprefix('zh-cn/')
+                deferred.setdefault(identity, {})[language] = PageRewriter(
+                    html, filename, route + 'index.html', routes).render()
+        translation_sources = {route:(pair['en'], pair['zh-CN'])
+                               for route,pair in deferred.items() if set(pair) == {'en','zh-CN'}}
+        translations = localize_site(staging, routes, translation_sources=translation_sources)
         entry_routes = {'en':'../', 'zh-CN':'../zh-cn/'}
         entry_routes.update({code:'../'+PREFIXES[code] for code, published in translations['published'].items() if '' in published})
         (staging/'visit/index.html').write_text(automatic_entry(entry_routes),encoding='utf8',newline='\n')

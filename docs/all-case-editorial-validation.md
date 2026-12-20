@@ -5,6 +5,11 @@ Chinese case hubs: 76 editions. It accompanies the
 [accepted scope](all-case-editorial-upgrade.md). No publication or deployment
 was performed.
 
+The acceptance checks below assessed the new copy; they were not a paired
+before-and-after comparison. The separate [paired comparison](case-before-after-comparison.md)
+records original-versus-revised preferences, equal outcome retrieval and remaining
+answerability limits.
+
 ## Inputs and preservation
 
 The authored titles, summaries and explanations are in

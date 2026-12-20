@@ -5,6 +5,7 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [case-before-after-comparison.md](case-before-after-comparison.md) | Records paired SEO/GEO content judgments for all 38 cases, sealed metadata/full-text phases, exact examples, ties and limits. |
 | [all-case-editorial-validation.md](all-case-editorial-validation.md) | Records all 38 case styles, final SEO/GEO content review, corrections, validation results and known limits. |
 | [all-case-editorial-upgrade.md](all-case-editorial-upgrade.md) | Defines the local bilingual upgrade of all 38 case hubs, fixed writing styles, protected evidence and independent content review. |
 | [case-category-discovery-preview.md](case-category-discovery-preview.md) | Defines the local four-case/four-category discovery-copy pilot, source-bound summaries and unchanged evidence, scores and URLs. |

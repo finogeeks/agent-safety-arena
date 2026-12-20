@@ -195,10 +195,16 @@ def bind_editions(html, language, route, available, canonical_route, editions):
     return html
 
 
-def localize_site(directory, routes, catalog_root=None):
+def localize_site(directory, routes, catalog_root=None, *, translation_sources=None):
     directory = Path(directory)
     catalog_root = Path(catalog_root) if catalog_root is not None else TRANSLATION_ROOT
-    sources = page_sources(directory, routes)
+    published_sources = page_sources(directory, routes)
+    sources = dict(published_sources)
+    # Deferred locale editions use the current baseline, not the revised EN/ZH copy.
+    for route, pair in (translation_sources or {}).items():
+        if route not in sources or len(pair) != 2 or not all(isinstance(html, str) for html in pair):
+            raise ValueError('Invalid deferred translation source: ' + route)
+        sources[route] = pair
     required = {route:TranslationHTML(pair[0]).required for route, pair in sources.items()}
     catalogs = {}
     result = dict(schemaVersion=1, sourceLanguage='en', masterLanguage='zh-CN',
@@ -264,7 +270,8 @@ def localize_site(directory, routes, catalog_root=None):
             path = directory / destination
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(translated, encoding='utf8', newline='\n')
-        for language, html in [('en',english),('zh-CN',chinese)]:
+        current_english, current_chinese = published_sources[route]
+        for language, html in [('en',current_english),('zh-CN',current_chinese)]:
             path = directory / ('' if language == 'en' else 'zh-cn') / route / 'index.html'
             path.write_text(bind_editions(html, language, route, available, canonical_route, editions), encoding='utf8', newline='\n')
     result['files'] = {PREFIXES[code]+route+'index.html':hashlib.sha256(

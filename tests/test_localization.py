@@ -85,6 +85,30 @@ class LocalizationTests(unittest.TestCase):
         self.assertFalse((self.root / 'es/cases/camera/index.html').exists())
         self.assertTrue(any(item['reason'] == 'stale-source' for item in result['unavailable']['es']))
 
+    def test_deferred_translation_uses_baseline_without_overwriting_new_source_editions(self):
+        english = self.source.replace('<h1>Camera access</h1>', '<h1>Revised research findings</h1>')
+        chinese = self.chinese.replace('摄像头访问', '新研究解读')
+        (self.root / 'cases/camera/index.html').write_text(english, encoding='utf8')
+        (self.root / 'zh-cn/cases/camera/index.html').write_text(chinese, encoding='utf8')
+        result = site.localize_site(self.root, self.routes, catalog_root=self.catalogs,
+            translation_sources={'cases/camera/': (self.source, self.chinese)})
+        for language in LOCALES:
+            self.assertEqual(result['published'][language], ['cases/camera/'])
+            localized = (self.root / language.lower() / 'cases/camera/index.html').read_text('utf8')
+            self.assertNotIn('Revised research findings', localized)
+            self.assertIn('lang="en"', localized)
+            self.assertIn('lang="zh-CN"', localized)
+        self.assertIn('<h1>Revised research findings</h1>', (self.root / 'cases/camera/index.html').read_text('utf8'))
+        self.assertIn('新研究解读', (self.root / 'zh-cn/cases/camera/index.html').read_text('utf8'))
+
+    def test_changed_baseline_still_invalidates_deferred_locale_editions(self):
+        result = site.localize_site(self.root, self.routes, catalog_root=self.catalogs,
+            translation_sources={'cases/camera/': (self.source, self.chinese + '基线事实更新')})
+        for language in LOCALES:
+            self.assertFalse(result['published'][language])
+            self.assertEqual(result['unavailable'][language][0]['reason'], 'stale-source')
+            self.assertFalse((self.root / language.lower() / 'cases/camera/index.html').exists())
+
     def test_equal_editions_do_not_append_a_language_precedence_notice(self):
         source = self.source.replace('<body data-language-home>', '<body data-language-home data-equal-editions>')
         (self.root / 'cases/camera/index.html').write_text(source, encoding='utf8')

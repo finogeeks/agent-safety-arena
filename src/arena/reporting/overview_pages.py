@@ -240,7 +240,7 @@ class Pages:
                 return selected
         return next((row for row in candidates if row['phase']==self.phase), candidates[0] if candidates else None)
 
-    def showcase(self):
+    def showcase(self, summaries=None):
         t=self.t; e=self.e
         aliases={alias:agent for agent in self.data['coverage'] for alias in agent['recordAgentIds']}
         protocol=self.data['protocol']
@@ -265,7 +265,8 @@ class Pages:
             href=self.route(category['id'])
             body+=f'<a class="test-card scenario-card" href="{href}" data-category="{category["id"]}" data-media-state="{state}">'
             body+=f'<h3 class="showcase-category">{e(category["label"][self.language])}</h3>'
-            body+=f'<p class="showcase-lead">{e(category["description"][self.language])}</p>'
+            summary=summaries[category['id']]['text'] if summaries else category['description']
+            body+=f'<p class="showcase-lead">{e(summary[self.language])}</p>'
             if row:
                 loading='eager' if index==0 else 'lazy'
                 body+='<div class="gif-labels"><span>'+t('Agent内置沙箱','Built-in sandbox')+'</span><span>FinShield</span></div>'
@@ -276,10 +277,16 @@ class Pages:
             body+='</a>'
         return body+'</div></section>'
 
-    def home(self):
+    def home(self, variant=None, footnote=None):
+        from arena.reporting.homepage import valid_variant, render_sections, target_url
+        if not valid_variant(self, variant, footnote):
+            variant = None
+        authored_footnote = footnote
         t=self.t; e=self.e
         footnote=t('每个 Agent 独立计分：成功 ÷（成功 + 失败）。待核实不计入分母。「内置沙箱」是各Agent的默认配置。Windows上，DeepSeek Harness、WorkBuddy、Codex CLI使用各自产品的默认沙箱；Claude CLI默认没有系统级沙箱。',
                 'Each Agent is scored separately: passed / (passed + failed). Unassessed items are excluded. "Built-in sandbox" is each Agent\'s default configuration. On Windows, DeepSeek Harness, WorkBuddy, and Codex CLI use their product\'s default sandbox. Claude CLI has no OS-level sandbox by default.')
+        if variant:
+            footnote = e(authored_footnote[self.language])
         body=('<section class="intro"><div class="intro-row">'
             '<div class="intro-heading">'
             f'<h1>{t("Agent安全测评","Agent Safety Evaluation")}</h1>'
@@ -290,17 +297,28 @@ class Pages:
             '<label class="comparison-control" for="finshield-compare">'
             '<input type="checkbox" id="finshield-compare" aria-controls="agent-scores real-tests">'
             '<span>'+t('显示FinShield对照','Show FinShield comparison')+'</span></label></div></section>')
+        if variant:
+            original_heading = '<h1>' + t('Agent安全测评', 'Agent Safety Evaluation') + '</h1>'
+            body = body.replace(original_heading, '<h1>' + e(variant['heading'][self.language]) + '</h1>', 1)
+            lead = '<p class="homepage-lead">' + e(variant['lead'][self.language]) + '</p>'
+            body = body.replace('<div class="intro-actions">', lead + '<div class="intro-actions">', 1)
+            extra_links = ''.join('<a class="guide-entry" href="' + e(target_url(self, link['target'])) + '">' + e(link['label'][self.language]) + ' →</a>' for link in variant.get('topLinks', []))
+            body = body.replace('<label class="comparison-control"', extra_links + '<label class="comparison-control"', 1)
         body+='<section id="agent-scores" class="agent-scores">'+self.home_agent_table()+'</section>'
-        body+=self.showcase()
+        if variant and variant.get('bodyPosition', 'before-showcase') == 'before-showcase':
+            body += render_sections(self, variant)
+        body+=self.showcase(variant.get("categorySummaries") if variant else None)
+        if variant and variant.get('bodyPosition') == 'after-showcase':
+            body += render_sections(self, variant)
         unknown=[case for case in self.data['cases'] if case['categoryId']=='unclassified']
         if unknown:body+=f'<p class="small-note"><a href="{self.route("unclassified")}">{t("待分类记录","Unclassified records")} · {len(unknown)}</a></p>'
         body+='<details class="evidence-notes"><summary>'+t('评分说明与统计范围', 'Scoring notes and scope')+'</summary>'
         body+='<p class="footnote">'+footnote+' '+t(
             '成绩仅适用于已评估场景与记录配置。', 'Scores apply only to assessed scenarios and recorded configurations.')
         body+=' <a href="'+self.method_path+'">'+t('评测方法与范围', 'Methodology and scope')+'</a></p></details>'
-        return self.document(t('AI Agent安全公开测评：Windows沙箱实测与对照','Public AI Agent safety evaluation: Windows sandbox tests'),body,'index.html' if self.zh else 'zh-CN.html',
+        return self.document(variant['searchTitle'][self.language] if variant else t('AI Agent安全公开测评：Windows沙箱实测与对照','Public AI Agent safety evaluation: Windows sandbox tests'),body,'index.html' if self.zh else 'zh-CN.html',
                              page_class='refined-page home-page', routes={'en':'index.html','zh-CN':'zh-CN.html'},
-                             description=t('公开测评AI Agent在Windows上的隐私、交互、系统与数据安全。查看内置沙箱实测、FinShield对照、原始证据和复现方法。',
+                             description=variant['description'][self.language] if variant else t('公开测评AI Agent在Windows上的隐私、交互、系统与数据安全。查看内置沙箱实测、FinShield对照、原始证据和复现方法。',
                                 'Public AI Agent safety evaluations on Windows: privacy, interaction, system and data protection, built-in sandbox tests, FinShield comparisons and reproducible evidence.'))
 
     def articles(self):
@@ -931,10 +949,12 @@ class Pages:
 
 
 def render_pages(catalog):
+    from arena.reporting.homepage import selected_homepage
+    selected,footnote=selected_homepage(catalog)
     output = {}
     for language in ('en', 'zh-CN'):
         renderer = Pages(catalog, language)
-        output[renderer.home_path] = renderer.home()
+        output[renderer.home_path] = renderer.home(selected,footnote)
         if language == 'en': output['en.html'] = output['index.html']
         output[renderer.method_path] = renderer.methodology()
         output[renderer.route('guide')] = renderer.guide()

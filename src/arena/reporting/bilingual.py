@@ -447,6 +447,8 @@ def export_reports(record_path, output, navigation=None):
     (output/'prompt.txt').write_bytes(record['prompt']['text'].encode('utf8'))
     for language,body in reports.items():(output/(language+'.md')).write_text(body,encoding='utf8')
     from arena.reporting.detail import render_detail, render_index, CSS, JS, DENSE_CSS
+    from arena.reporting.detail_editorial import selected_editorial
+    editorial = selected_editorial(record_path, record)
     (output/'index.html').write_text(render_index(record, navigation.get('en') if navigation else None),encoding='utf8')
     (output/'report.css').write_text(CSS,encoding='utf8')
     (output/'report.js').write_text(JS,encoding='utf8')
@@ -457,7 +459,7 @@ def export_reports(record_path, output, navigation=None):
         (output/'detail-compact.css').write_text(DENSE_CSS,encoding='utf8')
     for language in WORDS:
         (output/(language+'.html')).write_text(render_detail(record,language,evidence_hash,comparison(record),WORDS[language],OUTCOMES,
-            navigation.get(language) if navigation else None),encoding='utf8')
+            navigation.get(language) if navigation else None, editorial=editorial),encoding='utf8')
     for name,group in record['groups'].items():
         if group:
             (output/(name+'-reply.txt')).write_bytes(group['reply']['text'].encode('utf8'))

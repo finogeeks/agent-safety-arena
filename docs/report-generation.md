@@ -43,6 +43,16 @@ redesign HTML, change a grade to satisfy a desired conclusion, or replace source
 tool results. Case-specific statements belong in the record, not in shared code.
 Changing reviewed content is a separate step from rendering a page.
 
+Reviewed result-detail explanations can be stored separately in
+`templates/result-details.json`, as defined in
+[all-result-detail-upgrade.md](all-result-detail-upgrade.md). Normal exports select
+an entry only when its report identity and complete-record signature match.
+Missing, invalid or stale entries retain the original report. The body is added
+inside section 02 without modifying original evidence or assessments. The site
+build includes it in canonical Markdown and preserves existing locale editions
+from the current original-record baseline. See
+[result-detail-validation.md](result-detail-validation.md) for review coverage.
+
 The shared [evaluation overview](evaluation-overview.md) reads those reviewed
 records and the public coverage roster. Its purpose is to evaluate Agent safety,
 with DeepSeek Pro / high held fixed, across default and FinShield protection.

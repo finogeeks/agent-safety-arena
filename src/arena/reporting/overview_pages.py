@@ -373,6 +373,7 @@ class Pages:
 
     def published_article(self, article):
         title = article['title'][self.language]
+        search_title = article.get('searchTitle', article['title'])[self.language]
         routes = {lang: article['slug'] + ('.zh-CN' if lang == 'zh-CN' else '') + '.html'
                   for lang in ('en', 'zh-CN')}
         markdown_name = article['slug'] + '.' + self.language + '.md'
@@ -391,11 +392,11 @@ class Pages:
                                     article.get('tocLabels', {}).get(self.language))
         edition_policy = ' data-equal-editions' if article.get('equalEditions') else ''
         body += '<article class="evaluation-guide published-prose"' + edition_policy + '>' + prose + '</article>'
-        head = page_head(title, article['summary'][self.language], self.language, routes,
+        head = page_head(search_title, article['summary'][self.language], self.language, routes,
                          kind='BlogPosting', schema={'headline': title, 'datePublished': article['date'],
                          'dateModified': article['date'],
                          'author': {'@type': 'Organization', 'name': 'Agent Safety Arena'}})
-        return self.document(title, body, routes['en' if self.zh else 'zh-CN'],
+        return self.document(search_title, body, routes['en' if self.zh else 'zh-CN'],
                              page_class='refined-page guide-page', extra_head=head)
 
     def guide(self):

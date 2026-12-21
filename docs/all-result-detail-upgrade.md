@@ -107,3 +107,11 @@ complete approved-bundle coverage. An integrated site test verifies the upgraded
 English/Chinese HTML and Markdown while all six existing locale fixtures remain
 available from their baseline. Existing source-signature tests retain stale
 translation invalidation.
+
+## Six-language synchronization, 2026-12-20
+
+The owner's subsequent request to align the six other editions with reviewed
+English supersedes this release's deferred-translation restriction. Reviewed
+catalogs select the current source pair; catalogs still bound to a declared
+baseline retain that baseline. Source signatures and complete-message checks
+remain required. See [the synchronization record](six-language-sync.md).

@@ -100,3 +100,11 @@ The existing Pages workflow also builds pull requests, using the full tracked
 media checkout. Its deploy job runs only for the main branch outside pull-request
 events. This supplies a build check before the authorized merge; local sparse
 checkouts can lack reviewed media and cannot substitute for that full build.
+
+## Six-language synchronization, 2026-12-20
+
+The owner's subsequent request to align the six other editions with reviewed
+English supersedes this release's deferred-translation restriction. Reviewed
+catalogs select the current source pair; catalogs still bound to a declared
+baseline retain that baseline. Source signatures and complete-message checks
+remain required. See [the synchronization record](six-language-sync.md).

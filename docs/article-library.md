@@ -157,3 +157,36 @@ language is editorial provenance, not a public ranking of editions.
   AC-8 and AC-9, including unsafe and missing resource rejection.
 - `test_codex_safety_article`: introductory prose before takeaways, six
   chapters, semantic tables, inline escaping and bounded SVG illustration paths.
+
+## Separate article search titles, 2026-12-21
+
+The full authored article heading can be longer than a useful search title.
+An optional `searchTitle` map in a published entry provides separate English
+and Chinese search wording. The Markdown file continues to own the article
+heading and text.
+
+- ST-1: A supplied map must contain exactly `en` and `zh-CN`, both nonempty
+  strings. Reject incomplete or invalid maps when loading the library.
+- ST-2: Use the selected language's search title for the HTML title and search
+  and social metadata name. The shared HTML title adds the existing site suffix;
+  authored search titles must not include that suffix.
+- ST-3: Preserve the original H1, article body, breadcrumb, directory listing,
+  JSON-LD `headline`, Markdown export, dates, slug and canonical URL.
+- ST-4: Without an override, use the original article heading as before.
+  Localization still requires complete messages and matching source signatures.
+
+```mermaid
+flowchart LR
+ M[Markdown heading] --> V[Visible heading and article headline]
+ M --> F[Fallback search title]
+ S[Optional bilingual searchTitle] --> H[Search and social metadata]
+ F --> H
+```
+
+The change does not add a character-based truncation rule or change article
+content. Tests cover both language overrides, escaping, invalid maps and the
+unchanged visible body and fallback behavior.
+
+Generated article `index.md` keeps its visible H1 and content. The existing
+`llms.txt` exporter derives navigation labels from HTML titles, so its labels
+can use the shorter search wording; its destination URLs stay the same.

@@ -68,6 +68,12 @@ must be compared with the unchanged homepage before selecting a public edition.
 - AC-13: Synchronize only the selected homepage strings and root-page source
   signatures in the six existing translation catalogs. Keep all other page
   revisions and existing messages unchanged; retain all six locale homepages.
+- AC-14: Each available homepage GIF has nonempty image alternative text that
+  names its selected case, using the existing localized case title. Do not use
+  the category summary or playback-timing caption as the image name. Keep GIF
+  paths, media bytes, visible summaries and comparison controls unchanged.
+  Existing screen-reader notes explain cropping and playback timing separately.
+  Unavailable previews do not gain an image. Reuse existing translation messages.
 
 ## Out of scope
 
@@ -105,3 +111,8 @@ category-summary scope/source binding and existing locale homepages. Attempt the
 local links and responsive widths. Report the existing homepage script assertion
 failure separately from this change. Content review uses arena-humanizer and
 repository checks use arena-verify.
+
+`test_homepage_gif_alt` checks AC-14 against the four selected production GIF
+references in both source languages. It also checks attribute escaping, empty
+previews and unchanged catalog inputs. Existing showcase tests verify media
+bytes, category links and visible summary preservation.

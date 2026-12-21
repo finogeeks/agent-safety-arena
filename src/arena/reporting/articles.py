@@ -211,6 +211,11 @@ def load_articles():
     for entry in library.get('published', []):
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', entry['slug']):
             raise ValueError('Invalid article slug')
+        if 'searchTitle' in entry:
+            titles = entry['searchTitle']
+            if (not isinstance(titles, dict) or set(titles) != {'en', 'zh-CN'}
+                    or any(not isinstance(value, str) or not value.strip() for value in titles.values())):
+                raise ValueError('Article search title requires nonempty English and Chinese text')
         item = dict(entry, source={}, title={})
         for language in ('en', 'zh-CN'):
             source = (ROOT / 'articles' / (entry['slug'] + '.' + language + '.md')).read_bytes().decode('utf8')

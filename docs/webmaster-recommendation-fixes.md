@@ -101,8 +101,17 @@ The Korean Codex article was still crawled but not indexed, with crawling/indexi
 
 The 1,375 video-index exclusions describe videos embedded as supporting evidence on research reports. [Google requires a watch page](https://developers.google.com/search/docs/appearance/video) whose main purpose is one video for video-search eligibility. These result pages remain research reports; adding a VideoObject alone would not change that. No watch pages, duplicate trial URLs or invented video dates were created.
 
-The remaining historical 404 names a different comparison date from the actual Codex trial. It stays a 404 until evidence establishes an equivalent source; it is not redirected to a different experiment. Correct redirects, alternate canonicals and noindex settings for untested Agents remain. Core Web Vitals has insufficient field data, which is neither a passing nor failing performance result.
+The remaining historical 404 names a different comparison date from the actual Codex trial. Git history explicitly records its replacement by the November 11 comparison in commit `b93bf89`. It stays a 404 rather than redirecting the retired trial to a different experiment. Correct redirects, alternate canonicals and noindex settings for untested Agents remain. Core Web Vitals has insufficient field data, which is neither a passing nor failing performance result.
 
 ## Verification
 
-Final translation, date-provenance and rendered-output results are recorded before this change is submitted. Original evidence, assessments, scoring inputs, URLs and media must remain unchanged.
+- All 33 EN/ZH descriptions passed independent factual and language review. The reviewers aligned every Chinese description with the English facts before translation.
+- All 198 new target-language translations (33 per language) passed separate review. Every language retained its 7,010 existing message values and now has 7,043 stored values. All 6,655 required messages are present.
+- The pre-stamp render published all 251 source pairs in all six translated editions. Exact comparisons checked all 2,008 HTML bodies: only the four image names on each of eight homepages changed; all other visible text, scores, evidence and media references matched the previous PR revision. Thirty-three descriptions changed per language, as planned.
+- The date manifest covers 1,576 canonical editions: 38 cases and 159 results in eight languages. All signatures, canonical/indexable identities and 20 distinct supporting Git commit dates were checked. It records December 20 for 318 editions and December 21 for 1,258; rebuild time is not used.
+- The normal date hook stamped all 1,576 editions with no omissions. The sitemap retains the same 1,760 URLs and now has 1,672 accurate modification entries, including the 96 existing article entries. All 2,008 page bodies stayed unchanged by stamping. The normal Markdown exporter produced 2,008 canonical files.
+- SHA-256 checks retained all 188 original record, article, profile and scenario files. No trial was rerun and no media was replaced.
+- Fifty-six relevant date, ALT, localization, editorial, article-title, discovery and Markdown tests passed. An additional broader homepage suite has one pre-existing assertion that permits only JSON-LD scripts even though the baseline already installs analytics and shared scripts. Running that same test with the prior revision's renderer reproduced the same failure; this is not a new ALT/date regression.
+- Documentation links and `git diff --check` passed. The local snapshot validates text, dates and URL routing; it does not export the recording media bytes. The pull-request CI performs the full media build.
+
+Bing has accepted the 112-URL scan and Google has accepted the two new priority-queue requests. Those receipts do not establish a cleared warning or a newly indexed URL. The PR remains separate from production release.

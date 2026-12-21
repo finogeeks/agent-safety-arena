@@ -200,13 +200,21 @@ def localize_site(directory, routes, catalog_root=None, *, translation_sources=N
     catalog_root = Path(catalog_root) if catalog_root is not None else TRANSLATION_ROOT
     published_sources = page_sources(directory, routes)
     sources = dict(published_sources)
-    # Deferred locale editions use the current baseline, not the revised EN/ZH copy.
+    # Keep declared deferred pairs available for catalogs not yet reviewed against current copy.
     for route, pair in (translation_sources or {}).items():
         if route not in sources or len(pair) != 2 or not all(isinstance(html, str) for html in pair):
             raise ValueError('Invalid deferred translation source: ' + route)
         sources[route] = pair
-    required = {route:TranslationHTML(pair[0]).required for route, pair in sources.items()}
+    candidates = {}
+    for route, current in published_sources.items():
+        candidates[route] = []
+        for pair in (current, sources[route]):
+            revision = dict(englishSha256=source_signature(pair[0]),
+                            chineseSha256=source_signature(pair[1]))
+            if not any(item[1] == revision for item in candidates[route]):
+                candidates[route].append((pair, revision, TranslationHTML(pair[0]).required))
     catalogs = {}
+    selected_sources = {}
     result = dict(schemaVersion=1, sourceLanguage='en', masterLanguage='zh-CN',
                   published={code:[] for code in LOCALES}, unavailable={code:[] for code in LOCALES}, trialExecutions=0)
     for language in LOCALES:
@@ -220,23 +228,26 @@ def localize_site(directory, routes, catalog_root=None, *, translation_sources=N
         if any(not isinstance(key,str) or not isinstance(value,str) or not value.strip() for key,value in messages.items()):
             raise ValueError('Translation messages require nonempty strings: ' + str(file))
         catalogs[language] = catalog
-        for route, (english, chinese) in sources.items():
+        selected_sources[language] = {}
+        for route in sources:
             revision = catalog.get('pages',{}).get(route)
+            matched = next((item for item in candidates[route] if item[1] == revision), None)
             reason = None
             if not revision:
                 reason = 'untranslated-page'
-            elif revision != dict(englishSha256=source_signature(english), chineseSha256=source_signature(chinese)):
+            elif matched is None:
                 reason = 'stale-source'
-            elif required[route] - messages.keys():
+            elif matched[2] - messages.keys():
                 reason = 'missing-message'
             if reason:
                 result['unavailable'][language].append(dict(route=route, reason=reason))
             else:
                 result['published'][language].append(route)
+                selected_sources[language][route] = matched[0]
     # A category-expansion alias cannot claim a translated canonical that is absent.
     for language in catalogs:
         for route in list(result['published'][language]):
-            canonical = SearchIdentity(sources[route][0]).canonical
+            canonical = SearchIdentity(selected_sources[language][route][0]).canonical
             canonical_route = canonical.removeprefix(SITE_URL + '/') if canonical else route
             if canonical_route != route and canonical_route not in result['published'][language]:
                 result['published'][language].remove(route)
@@ -251,6 +262,7 @@ def localize_site(directory, routes, catalog_root=None, *, translation_sources=N
         if len(available) == 2:
             continue
         for language in available[2:]:
+            english, chinese = selected_sources[language][route]
             destination = PREFIXES[language] + route + 'index.html'
             mapping = dict(resources)
             for original in result['published'][language]:

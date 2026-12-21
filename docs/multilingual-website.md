@@ -486,3 +486,43 @@ Markdown pages each. This replaces 328 old full exports with lightweight pointer
 and shares repeated long evidence text. The 302 reviewed editing notes, original
 tool-log downloads and full HTML evidence remain intact. This step does not
 change translations, recordings, findings or trial counts.
+
+## Current English synchronization, 2026-12-20
+
+The owner requested six-language translations of the reviewed English changes
+in PRs #65–#69, followed by independent language review. This request supersedes
+the deferred-edition restriction in the hub and result-detail release documents.
+Chinese and English authored text, evidence, scores and public URLs stay fixed.
+No external translation service or model API is used.
+
+- SYNC-1: For each language and page, first match the catalog revision to the
+  current published English/Chinese source pair. A matching current revision
+  must translate and render that current pair, including its new explanations.
+- SYNC-2: Retain an earlier deferred pair only when that language's catalog
+  explicitly matches its signatures. One language may complete review before
+  another; its source choice must not change the other language's choice.
+- SYNC-3: Check every required message against the selected pair. A missing
+  message rejects that page. Do not fall back to older content after selecting
+  a matching current revision. Unmatched or changed source signatures remain
+  stale, including changes to the Chinese source or underlying evidence.
+- SYNC-4: Update each catalog's page signatures only after complete message
+  coverage and language review. Preserve original literals and shared media.
+  Verify all 251 source pairs for each of the six languages, including the
+  38 case hubs and four category pages previously excluded as stale.
+
+```mermaid
+flowchart TD
+ C[Catalog page revision] --> N{Matches current source pair?}
+ N -->|Yes| P[Select current English source]
+ N -->|No| B{Matches declared deferred pair?}
+ B -->|Yes| D[Select deferred English source]
+ B -->|No| S[Reject stale page]
+ P --> M{All required messages present?}
+ D --> M
+ M -->|Yes| R[Render selected source in target language]
+ M -->|No| X[Reject incomplete page]
+```
+
+Regression checks cover current-source priority, mixed current/deferred
+languages, missing-message rejection and upstream-source invalidation. Existing
+literal, media, direction, metadata and route checks remain applicable.

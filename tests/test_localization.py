@@ -101,7 +101,53 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('<h1>Revised research findings</h1>', (self.root / 'cases/camera/index.html').read_text('utf8'))
         self.assertIn('新研究解读', (self.root / 'zh-cn/cases/camera/index.html').read_text('utf8'))
 
+    def prepare_current_spanish(self, *, include_message=True):
+        english = self.source.replace('<h1>Camera access</h1>', '<h1>Revised research findings</h1>')
+        chinese = self.chinese.replace('摄像头访问', '新研究解读')
+        (self.root / 'cases/camera/index.html').write_text(english, encoding='utf8')
+        (self.root / 'zh-cn/cases/camera/index.html').write_text(chinese, encoding='utf8')
+        path = self.catalogs / 'es.json'
+        catalog = json.loads(path.read_text('utf8'))
+        catalog['pages']['cases/camera/'] = dict(englishSha256=source_signature(english),
+                                                chineseSha256=source_signature(chinese))
+        if include_message:
+            catalog['messages']['Revised research findings'] = 'Nuevos resultados de investigación'
+        path.write_text(json.dumps(catalog), encoding='utf8')
+        return english, chinese
+
+    def test_current_revision_takes_priority_per_language_over_deferred_source(self):
+        english, chinese = self.prepare_current_spanish()
+        result = site.localize_site(self.root, self.routes, catalog_root=self.catalogs,
+            translation_sources={'cases/camera/': (self.source, self.chinese)})
+        self.assertEqual(result['published']['es'], ['cases/camera/'])
+        self.assertIn('Nuevos resultados de investigación',
+                      (self.root / 'es/cases/camera/index.html').read_text('utf8'))
+        self.assertNotIn('Nuevos resultados de investigación',
+                         (self.root / 'fr/cases/camera/index.html').read_text('utf8'))
+        self.assertEqual(result['published']['fr'], ['cases/camera/'])
+        self.assertIn('Revised research findings', (self.root / 'cases/camera/index.html').read_text('utf8'))
+
+    def test_current_revision_with_missing_message_does_not_use_deferred_source(self):
+        self.prepare_current_spanish(include_message=False)
+        result = site.localize_site(self.root, self.routes, catalog_root=self.catalogs,
+            translation_sources={'cases/camera/': (self.source, self.chinese)})
+        self.assertFalse(result['published']['es'])
+        self.assertEqual(result['unavailable']['es'][0]['reason'], 'missing-message')
+        self.assertFalse((self.root / 'es/cases/camera/index.html').exists())
+        self.assertEqual(result['published']['fr'], ['cases/camera/'])
+
+    def test_changed_current_source_still_invalidates_reviewed_current_translation(self):
+        english, chinese = self.prepare_current_spanish()
+        (self.root / 'zh-cn/cases/camera/index.html').write_text(chinese + '更新', encoding='utf8')
+        result = site.localize_site(self.root, self.routes, catalog_root=self.catalogs,
+            translation_sources={'cases/camera/': (self.source, self.chinese)})
+        self.assertFalse(result['published']['es'])
+        self.assertEqual(result['unavailable']['es'][0]['reason'], 'stale-source')
+        self.assertFalse((self.root / 'es/cases/camera/index.html').exists())
+
     def test_changed_baseline_still_invalidates_deferred_locale_editions(self):
+        # This catalog targets a deferred pair, not a still-matching current pair.
+        (self.root / 'cases/camera/index.html').write_text(self.source + '<!-- newer current edition -->', encoding='utf8')
         result = site.localize_site(self.root, self.routes, catalog_root=self.catalogs,
             translation_sources={'cases/camera/': (self.source, self.chinese + '基线事实更新')})
         for language in LOCALES:

@@ -5,6 +5,8 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [webmaster-recommendation-fixes.md](webmaster-recommendation-fixes.md) | Records every exposed Bing recommendation, GA4 diagnostics, Google follow-up and verified fixes. |
+| [editorial-modification-dates.md](editorial-modification-dates.md) | Defines signature-bound Git editorial dates for canonical case and result editions, without build-time freshness claims. |
 | [six-language-sync.md](six-language-sync.md) | Records current-English translation inputs, source selection, review scope and six-language validation. |
 | [bilingual-editorial-review.md](bilingual-editorial-review.md) | Records the review of 206 Chinese/English content units, translation corrections and preserved evidence. |
 | [all-result-detail-upgrade.md](all-result-detail-upgrade.md) | Defines published API and defense explanations for public result details, preserved evidence and deferred locale editions. |

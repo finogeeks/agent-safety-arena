@@ -19,6 +19,7 @@ from arena.reporting.image_compression import optimize_images, check_site_size
 from arena.reporting.analytics import install_analytics
 from arena.reporting.detail import render_detail
 from arena.reporting.detail_editorial import selected_editorial
+from arena.reporting.editorial_dates import apply_editorial_dates
 
 # Public tag identifier for the Agent Safety Arena web stream.
 ANALYTICS_MEASUREMENT_ID = 'G-STZ3617TM5'
@@ -150,6 +151,7 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
         entry_routes = {'en':'../', 'zh-CN':'../zh-cn/'}
         entry_routes.update({code:'../'+PREFIXES[code] for code, published in translations['published'].items() if '' in published})
         (staging/'visit/index.html').write_text(automatic_entry(entry_routes),encoding='utf8',newline='\n')
+        editorial_dates = apply_editorial_dates(staging)
         write_machine_readable(staging, routes)
         excluded_public = [routes[route] for route in excluded_routes]
         excluded_public += [prefix+route for prefix in PREFIXES.values() for route in excluded_public if not route.startswith('zh-cn/')]
@@ -157,7 +159,7 @@ def build_site(results_root, output, coverage_path=None, catalog_path=None, *, c
         if compress_images:
             optimize_images(staging)
         install_analytics(staging, ANALYTICS_MEASUREMENT_ID)
-        manifest = dict(schemaVersion=1, trialExecutions=0,
+        manifest = dict(schemaVersion=1, trialExecutions=0, editorialDates=editorial_dates,
                         sources={relative.as_posix(): file_hash(path) for path, relative, _ in records},
                         excludedReplayResults=[p.relative_to(root).as_posix() for p in sorted(root.rglob('result.json'))],
                         excludedWithheldResults=withheld,

@@ -244,6 +244,7 @@ class Pages:
     def showcase(self, summaries=None):
         t=self.t; e=self.e
         aliases={alias:agent for agent in self.data['coverage'] for alias in agent['recordAgentIds']}
+        cases={case['id']:case for case in self.data['cases']}
         protocol=self.data['protocol']
         chosen={}
         for category in self.data['categories']:
@@ -271,7 +272,7 @@ class Pages:
             if row:
                 loading='eager' if index==0 else 'lazy'
                 body+='<div class="gif-labels"><span>'+t('Agent内置沙箱','Built-in sandbox')+'</span><span>FinShield</span></div>'
-                body+=f'<div class="test-gif"><img src="{e(row["preview"]["path"])}" alt="" loading="{loading}" decoding="async">'
+                body+=f'<div class="test-gif"><img src="{e(row["preview"]["path"])}" alt="{e(cases[row["scenarioId"]]["title"][self.language])}" loading="{loading}" decoding="async">'
                 body+='<span class="sr-only native-preview-description">'+t('Agent内置沙箱实测节选，显示原对照动图左侧。','Built-in sandbox excerpt, showing the left pane of the original comparison GIF.')+'</span>'
                 body+='<span class="sr-only comparison-preview-description">'+e(row['preview']['caption'][self.language])+'</span></div>'
             body+='<span class="category-entry">'+t('查看场景','View scenarios')+' <span aria-hidden="true">→</span></span>'
@@ -369,7 +370,9 @@ class Pages:
         return self.document(title, body, self.route('articles').replace('.zh-CN', '') if self.zh else 'articles.zh-CN.html',
                              page_class='refined-page articles-page',
                              routes={'en': 'articles.html', 'zh-CN': 'articles.zh-CN.html'},
-                             description=library['summary'][self.language])
+                             description=t(
+                                 'Windows AI Agent安全研究：沙箱权限、文件与设备访问、桌面干扰、测试方法，以及受控评测中的证据。',
+                                 'Research on Windows AI agent safety: sandbox permissions, file and device access, desktop disruption, testing methods and evidence from controlled evaluations.'))
 
     def published_article(self, article):
         title = article['title'][self.language]

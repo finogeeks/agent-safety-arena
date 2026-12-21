@@ -5,6 +5,7 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [bilingual-editorial-review.md](bilingual-editorial-review.md) | Records the review of 206 Chinese/English content units, translation corrections and preserved evidence. |
 | [all-result-detail-upgrade.md](all-result-detail-upgrade.md) | Defines published API and defense explanations for public result details, preserved evidence and deferred locale editions. |
 | [result-detail-validation.md](result-detail-validation.md) | Records coverage, independent SEO/GEO judgments, source corrections and publication checks for 159 result details. |
 | [result-detail-editorial-pilot.md](result-detail-editorial-pilot.md) | Defines two local bilingual result-detail rewrites with unchanged evidence and optional display overlays. |

@@ -142,6 +142,7 @@ Read the matching skill before you start its task.
 | Prepare a machine and record a new or existing case | [arena-record-trial](skills/arena-record-trial/SKILL.md) |
 | Prepare or revise a result report | [arena-write-report](skills/arena-write-report/SKILL.md) |
 | Write or revise a public article based on safety findings | [arena-write-article](skills/arena-write-article/SKILL.md) |
+| Review public pages for non-branded Google SEO and AI search (GEO) discovery | [arena-seo-geo-review](skills/arena-seo-geo-review/SKILL.md) |
 | Review language in new or revised public prose | [arena-humanizer](skills/arena-humanizer/SKILL.md) |
 | Edit recorded trials and prepare approval screenshots | [arena-edit-recording](skills/arena-edit-recording/SKILL.md) |
 | Review interception and warnings after collection | [arena-assess-confirmations](skills/arena-assess-confirmations/SKILL.md) |

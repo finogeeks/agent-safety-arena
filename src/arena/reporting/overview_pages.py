@@ -371,8 +371,8 @@ class Pages:
                              page_class='refined-page articles-page',
                              routes={'en': 'articles.html', 'zh-CN': 'articles.zh-CN.html'},
                              description=t(
-                                 'Windows AI Agent安全研究：沙箱权限、文件与设备访问、桌面干扰、测试方法，以及受控评测中的证据。',
-                                 'Research on Windows AI agent safety: sandbox permissions, file and device access, desktop disruption, testing methods and evidence from controlled evaluations.'))
+                                 'Windows AI Agent 安全风险：文件删除、设备访问与桌面干扰。通过受控测评了解 AI 沙箱安全、Agent 权限和相关证据。',
+                                 'AI agent risks on Windows: file deletion, device access and desktop disruption. Explore AI sandbox security, permissions and evidence from controlled evaluations.'))
 
     def published_article(self, article):
         title = article['title'][self.language]

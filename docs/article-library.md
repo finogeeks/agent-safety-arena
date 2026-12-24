@@ -190,3 +190,29 @@ unchanged visible body and fallback behavior.
 Generated article `index.md` keeps its visible H1 and content. The existing
 `llms.txt` exporter derives navigation labels from HTML titles, so its labels
 can use the shorter search wording; its destination URLs stay the same.
+
+## Findings entry copy review, 2026-12-24
+
+The directory introduction, search description and pinned overview summary now
+describe AI agent risks, AI sandbox security and AI agent permissions. The
+introduction names file deletion, device access and desktop disruption, states
+the controlled Windows evaluation scope, and separates Agent choices from
+enforcement results. Findings apply to the versions and settings in each record.
+
+Keep the existing title in all eight languages. Article bodies, archive summaries,
+headings, dates, planned topics, links, media and evaluation results are unchanged.
+Store English and Chinese introductions and overview summaries in the library;
+the directory renderer owns its search description. Bind the six translated
+editions to both updated source signatures, using the reviewed English pivot.
+
+SEO/GEO review checked the approved queries, five reader questions, passage-level
+changes, evidence scope and a post-publication measurement plan. Humanizer
+self-review covered all eight editions and preserved scope limits. There was no
+independent native-speaker copyedit. Search volume, Search Console metrics and
+Google's saved head were unavailable; no ranking improvement is claimed.
+
+Validation compares all eight before/after editions through the shared renderer
+and localizer, including unchanged titles, headings, links, media references,
+archive entries and planned topics. The article-library, localization and search
+discovery regression suites cover the existing publication behavior. Rendered
+local previews do not constitute a new trial or publication.

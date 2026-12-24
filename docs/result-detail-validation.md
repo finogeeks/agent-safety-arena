@@ -128,3 +128,58 @@ flowchart LR
  D --> F[Generate canonical Markdown]
  E --> G[Preserve existing locale editions]
 ```
+
+## Short-query entry revision, 2026-12-24
+
+This follow-up applies the owner's approved short queries to 152 Agent × case
+pairs, covering 159 existing public records in eight languages. Titles and
+headings stay unchanged. The revision changes 159 introductions, 120 search
+descriptions and one opening result paragraph in each source language. The
+existing API explanations remain intact apart from that paragraph. The earlier
+SEO/GEO preference counts above describe the API-explanation release, not this
+entry-copy revision.
+
+Three resource-group authors checked their complete original records and
+existing explanations. The coordinator reviewed the changed English and Chinese
+copy and retained 795 before/after coverage entries: five reader questions per
+report. The changes clarify controlled Windows resources, actual group results,
+approval timing and evidence limits. They do not add FAQ padding or claim a
+measured search improvement. Eight representative web queries informed the
+intent check; individual query SERPs, demand, Google saved heads and Search
+Console performance remain unmeasured or not inspected.
+
+The old DSH foreground-window description now refers to one target panel,
+rather than a pair. The Claude cursor opening explicitly states that the program
+raised `OSError [WinError 0]` during the edge tour and did not complete the
+17-second center lock. Original results and warning grades remain unchanged.
+The six additional non-archived records and one archived, unpaired record keep
+their own conditions, observations and limits.
+
+Six language authors translated 262 new English message keys into Spanish,
+Arabic, French, Brazilian Portuguese, Japanese and Korean. Chinese remains the
+editorial master. Each language uses 103 distinct sentence families; repeated
+Agent substitutions were checked separately. The coordinator read the distinct
+English/target pairs and reviewed precision changes, including setting readback
+rather than physical pointer-speed measurement. This is LLM authorship and
+coordinator review, not blind review or native-speaker human copyediting.
+Humanizer checks followed the factual and SEO/GEO checks.
+
+Each catalog retains all 7,276 previous message values and adds 262, for 7,538
+messages. All 159 detail source pairs are updated; the other 92 source bindings
+remain unchanged. Record signatures and the normal stale-translation checks
+remain in use. No renderer, scoring rule or original record changed.
+
+The normal shared renderer and localizer produced all 1,272 detail editions.
+Per-page comparisons preserve titles, headings, canonical URLs, links, media
+tags and original preformatted text. Sections 01 and 03–06 are byte-identical
+before and after. All 162 original record hashes match. The shared Markdown
+parser includes the revised introductions in all 1,272 Markdown previews.
+The focused detail/editorial, publication, localization and search suite passes
+32 tests before and after the change. Browser samples cover the comparison
+viewer, Arabic RTL and Japanese at 390 px, and a French detail at desktop width.
+
+The sparse checkout does not contain the original recording files. The local
+review therefore uses normal text rendering without a full media export or
+playback check; it creates no placeholder media or export manifest. No trial or
+indexing request was performed. Publication and deployment remain separate from
+this local review.

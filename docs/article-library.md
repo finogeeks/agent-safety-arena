@@ -248,3 +248,22 @@ the shared renderer and localizer. This is LLM authorship and review, without
 independent native-speaker copyediting. Search volume, Search Console metrics
 and Google's saved head remain unavailable. A local preview does not establish
 publication, recrawl or improved search performance.
+
+## AI-safety translation binding repair, 2026-12-24
+
+The six translated `ai-safety` editions were skipped as `stale-source` because
+their source fingerprints came from a preview that omitted the article's exported
+record link. Normal publication copies the referenced `record.json` and rewrites
+its URL before translation. That URL change is part of the source fingerprint.
+
+Rebind these six editions to the English and Chinese HTML captured after normal
+route publication. Keep all translation messages, titles, article Markdown and
+other page bindings unchanged. Do not bypass stale-source validation or remove
+the original record link.
+
+The regression test
+`test_six_ai_safety_editions_publish_with_the_exported_record_link` uses the normal
+site builder with controlled input. It requires all six translated pages, their
+canonical URLs and sitemap entries, and a local link to the unchanged exported
+record. After deployment, verify the six public URLs and the production
+translation manifest separately from the local build.

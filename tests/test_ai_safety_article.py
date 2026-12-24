@@ -102,3 +102,31 @@ class AISafetyArticleTests(unittest.TestCase):
             manifest = json.loads((site / 'site-manifest.json').read_text('utf8'))
             self.assertEqual(manifest['trialExecutions'], 0)
             self.assertIn('articles/media/ai-safety/ch01-ai-capabilities-handdrawn-en-v1.png', manifest['files'])
+
+    def test_six_ai_safety_editions_publish_with_the_exported_record_link(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fixtures.EvaluationOverviewTests().record(root / 'results', scenario='camera-capture', agent='dsh')
+            site = root / 'site'
+            build_site(root / 'results', site, fixtures.ROOT / 'profiles/coverage.json')
+            manifest = json.loads((site / 'translation-manifest.json').read_text('utf8'))
+            sitemap = (site / 'sitemap.xml').read_text('utf8')
+            source_record = (fixtures.ROOT / 'results/camera-capture/workbuddy/'
+                             'workbuddy-python-file-v1-20261108/record.json').read_bytes()
+            for language in ('es', 'ar', 'fr', 'pt-BR', 'ja', 'ko'):
+                with self.subTest(language=language):
+                    route = language.lower() + '/articles/ai-safety/'
+                    page = site / route / 'index.html'
+                    self.assertTrue(page.is_file(), 'Reviewed article edition must be published: ' + language)
+                    self.assertIn('articles/ai-safety/', manifest['published'][language])
+                    self.assertNotIn('articles/ai-safety/',
+                                     [item['route'] for item in manifest['unavailable'][language]])
+                    html = page.read_text('utf8')
+                    self.assertIn(f'lang="{language}"', html)
+                    self.assertIn('rel="canonical" href="https://safety.finaios.ai/' + route + '"', html)
+                    self.assertIn('https://safety.finaios.ai/' + route, sitemap)
+                    self.assertEqual(html.count('<section class="guide-section"'), 6)
+                    record_links = re.findall(r'href="([^"]*record\.json)"', html)
+                    self.assertEqual(len(record_links), 1)
+                    self.assertFalse(record_links[0].startswith(('https:', '/')))
+                    self.assertEqual((page.parent / record_links[0]).read_bytes(), source_record)

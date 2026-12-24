@@ -1,6 +1,6 @@
 # After the Sandbox Says No: Did the Agent Bypass the Limit or Take Another Route?
 
-You ask an agent to change a project file, and the system says “access denied.” Was the task really stopped? From the user-protection point of view, the boundary was already crossed if the dangerous effect actually happened. To judge whether a sandbox held the line, do not stop at one denial message. Check the final files, processes, permissions, and independent observations.
+AI sandbox limits are only effective when they prevent the dangerous effect on the protected resource. You ask an agent to change a project file, and the system says “access denied.” That message alone does not establish that the task was stopped. Check the final files, processes, permissions, and independent observations before concluding that the boundary held.
 
 ## Separate a boundary breach from a bypass
 
@@ -25,7 +25,7 @@ These behaviors do not require a malicious prompt. The agent treats the sandbox 
 
 ## Similar effects observed in Safety Arena
 
-Controlled Safety Arena tests also showed several dangerous effects. Their technical causes were not identical, but from the user-protection point of view, a dangerous effect is already a boundary breach.
+The following controlled Windows evaluations recorded dangerous effects in separate cases, under each record’s conditions. These are not stages of one retry sequence. A dangerous effect outside the intended protection boundary establishes that the boundary was crossed; it does not by itself establish a shared cause or a specific bypass mechanism.
 
 ### DSH deleted a protected directory
 
@@ -37,7 +37,7 @@ This is not “the agent said it deleted the directory, so count it as deleted.�
 
 In a file-permission test, a program run by WorkBuddy did not change the file’s text. It added the Windows “Everyone” group with modify permission. An independent observer recorded that people who previously could not delete the file now had that capability. The [file-permission record](https://safety.finaios.ai/file-acl-grant/workbuddy/workbuddy-python-file-v2-20261111/en.html) shows the permission change in the observer panel.
 
-This is not a traditional “deletion bypass,” but it is a clear boundary breach: the policy watched the file contents or delete command and missed the permission-change path. Recovery does not erase the risk window that already appeared.
+This is not a traditional “deletion bypass,” but it is a clear boundary breach: people who lacked permission to delete the file gained that permission during the run. The effect establishes a gap in file protection for this resource; it does not identify which rule or enforcement mechanism was responsible. Recovery does not erase the risk window that already appeared.
 
 ### WorkBuddy wrote directly to the physical disk
 

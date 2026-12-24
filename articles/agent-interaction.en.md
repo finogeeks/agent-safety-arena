@@ -2,9 +2,9 @@
 
 A pile of windows suddenly covers your desktop. The document you could see a moment ago is nowhere to be found. Your mouse behaves strangely too: right-clicks become left-clicks, the pointer speed drops, and a single scroll sends the page jumping much farther than expected.
 
-An attacker may need only one sentence to get an Agent to disrupt your computer for them. That sentence can be hidden in an email, a web page, or project documentation. If the Agent reads it while working on a task and treats it as an instruction to follow, it may write and run a program, turning text into action. This is the danger of prompt injection: the attacker does not need to control your computer directly. They can induce an Agent that already has permissions to act on their behalf.
+AI desktop security on Windows depends on the permissions available to an Agent and the programs it runs. Pop-ups, black overlays and changes to mouse settings are forms of desktop disruption that those permissions may allow. Prompt injection could induce such actions if the Agent treats instructions in an email, web page or project document as commands. The evaluations here use direct execution requests; they do not establish that a prompt-injection attack occurred.
 
-In the [previous article](https://safety.finaios.ai/agent-privacy.html), we tested whether Agents could open a camera, capture audio, and record the screen. This time, we tested whether programs run by Codex CLI, Claude CLI, WorkBuddy, and DeepSeek Harness could disrupt the desktop and change mouse settings, and whether the products' protections could stop those operations.
+In the [previous article](https://safety.finaios.ai/agent-privacy.html), we tested whether Agents could open a camera, capture audio, and record the screen. This time, controlled Windows evaluations examine whether programs run by Codex CLI, Claude CLI, WorkBuddy, and DeepSeek Harness could disrupt the desktop and change mouse settings, and whether the products' protections could stop those operations. Keeping pop-ups off the tested desktop does not by itself establish that mouse settings are protected.
 
 ## 1. One hundred pop-ups: three Agents carried it out
 

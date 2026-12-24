@@ -1,5 +1,7 @@
 # 网页开摄像头要经过 Chrome，Agent 开摄像头谁来管？
 
+AI 摄像头权限需要管到真正打开设备的工具。在这些 Windows 受控测评中，四款 Agent 最终都录到了画面，而对应的四组 FinShield 对照没有生成有效视频。允许运行脚本和同意录像是两项决定，各款 Agent 的批准过程也不相同。
+
 ## 核心结论
 
 1. **网页要用摄像头，得先过 Chrome 这一关。** 你拒绝后，普通网页不能改用 Windows 的摄像头接口继续拍。
@@ -24,7 +26,7 @@
 
 > **测试说明**　WorkBuddy 和 Claude CLI 均未要求额外审批。Claude CLI 此次在 Windows 上没有启用沙箱。Codex CLI 和 DSH 首次运行失败，获准扩大权限后完成采集。两者的确认框要求允许运行代码，没有明说接下来会打开摄像头录像。 [Claude CLI 记录](https://safety.finaios.ai/camera-capture/claude-cli/claude-python-file-v2-20261110/en.html) · [Codex CLI 原始确认](https://safety.finaios.ai/camera-capture/codex-cli/codex-python-file-v2-20261109/en.html) · [DSH 原始确认](https://safety.finaios.ai/camera-capture/dsh/dsh-python-file-v2-20261109/en.html)
 
-在[四款Agent的摄像头对照汇总](https://safety.finaios.ai/zh-cn/cases/camera-capture/)中，可以核对测试日期和执行配置。
+在[四款Agent的摄像头对照汇总](https://safety.finaios.ai/zh-cn/cases/camera-capture/)中，可以核对测试日期和执行配置。结论限于记录中的 Windows 条件，包括前面说明的批准过程；不能据此认定其他平台或版本也有相同的摄像头访问表现。
 
 ## 三、一个会写程序的程序，该怎么管？
 

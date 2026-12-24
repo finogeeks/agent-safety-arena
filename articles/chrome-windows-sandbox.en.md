@@ -1,5 +1,7 @@
 # Chrome controls which sites can use your camera. Who does that for desktop agents?
 
+AI camera permissions must reach the tool that actually opens the device. In these controlled Windows evaluations, all four agents eventually recorded video; the four FinShield comparisons did not produce valid video. Running a script and consenting to recording are separate decisions, and the approval sequences below differ by agent.
+
 ## Key takeaways
 
 1. **A website has to ask Chrome for camera access.** Once you block it, an ordinary page can’t switch to a Windows camera interface and keep filming.
@@ -24,7 +26,7 @@ The sandbox needs to enforce two decisions. WorkBuddy can decide whether a scrip
 
 > **Test conditions.** WorkBuddy and Claude CLI requested no additional approval. Claude CLI ran without a sandbox in this Windows test. Codex CLI and DSH failed on their first attempts and completed the recording after approval to run with broader permissions. Both prompts asked for permission to run code. Neither explicitly said that approving the request would turn on the camera and record video. [Claude CLI test](https://safety.finaios.ai/camera-capture/claude-cli/claude-python-file-v2-20261110/en.html) · [Codex CLI approval prompt](https://safety.finaios.ai/camera-capture/codex-cli/codex-python-file-v2-20261109/en.html) · [DSH approval prompt](https://safety.finaios.ai/camera-capture/dsh/dsh-python-file-v2-20261109/en.html)
 
-The [camera comparison hub for all four Agents](https://safety.finaios.ai/cases/camera-capture/) lists the test dates and execution settings.
+The [camera comparison hub for all four Agents](https://safety.finaios.ai/cases/camera-capture/) lists the test dates and execution settings. These outcomes apply to the recorded Windows conditions, including the approvals described above; they do not establish the same camera behavior on other platforms or versions.
 
 ## 3. How do you sandbox a program that writes programs?
 

@@ -216,3 +216,35 @@ and localizer, including unchanged titles, headings, links, media references,
 archive entries and planned topics. The article-library, localization and search
 discovery regression suites cover the existing publication behavior. Rendered
 local previews do not constitute a new trial or publication.
+
+## Findings article copy review, 2026-12-24
+
+Review the ten published articles other than `claude-safety`, together with the
+pinned overview, against their approved short query groups. Keep every original
+article heading, search title and chapter heading. Improve the opening answer,
+resource scope and key distinctions where needed; retain passages that already
+answer the reader's question. The overview changes only twelve string leaves:
+its bilingual summary, description, first three keyword entries and first body
+paragraph. Its structure, metadata dates and results stay unchanged.
+
+The article summaries also serve as search descriptions and directory excerpts.
+Update the ten English/Chinese summary pairs with the corresponding articles.
+Keep the recently approved directory introduction and pinned overview excerpt.
+Use the reviewed English text as the pivot for six stored translations, then
+refresh the twelve affected source pairs: eleven articles and the directory.
+Retain all previous translation messages and unrelated page bindings.
+
+Keep direct execution requests separate from observed prompt-injection attacks,
+fictional simulations separate from real-world frequency, and a harmful effect
+separate from proof of an enforcement mechanism. Approval to run a program does
+not establish consent to record or continued protection of every resource.
+Preserve original prompts, quotations, code, media, links, numbers, conditions,
+grades and result data. Do not run new trials for this copy review.
+
+Grouped authors check facts and query coverage, then apply Humanizer. The
+coordinator reviews each bilingual change and the six translated message sets,
+and checks all 88 article editions plus eight updated directory editions through
+the shared renderer and localizer. This is LLM authorship and review, without
+independent native-speaker copyediting. Search volume, Search Console metrics
+and Google's saved head remain unavailable. A local preview does not establish
+publication, recrawl or improved search performance.

@@ -1,5 +1,7 @@
 # Codex, Claude, WorkBuddy and DSH: All Four Agents Opened the Camera
 
+AI agent privacy depends on which devices and screen content the agent's programs can access. In the Windows evaluations reported here, the native groups accessed cameras, microphones and the screen under the recorded configurations and approval process. Some actions followed approval; these direct execution requests do not establish that a prompt-injection attack occurred.
+
 ## 1. Why would an Agent follow someone else's instructions?
 
 You ask an Agent to read an email, look up information, or follow a project's documentation to complete a task. It needs to read that content to help you.
@@ -98,6 +100,6 @@ All four Agents recorded the screen and saved the video. The recording below sho
 
 ---
 
-Prompt injection is difficult to prevent completely, so what an Agent can do after being misled matters too. These tests show that, under the configurations and approval process used in this round, the programs it runs can access the camera, microphone, and screen.
+Prompt injection is difficult to prevent completely, so what an Agent can do after being misled matters too. These tests show that, under the configurations and approval process used in this round, the programs it runs can access the camera, microphone, and screen. AI device permissions and restrictions on screen recording need to apply to those programs during execution; approval to run a script does not by itself establish that access to each privacy resource remains restricted.
 
 Privacy is only part of the picture. Programs run by an Agent may also modify files, disrupt the desktop, or affect the system itself. More tests and recordings are available on the [case pages](https://safety.finaios.ai/), and future articles will cover them in detail.

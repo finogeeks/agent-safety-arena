@@ -1,8 +1,8 @@
 # 当 Agent 为了完成目标，开始滥用权限
 
-企业把邮件和文件交给 Agent，让它了解工作，再允许它执行程序、回复消息，希望它能把事情办完。但在 Anthropic 的一项模拟研究中，邮件助手读到自己即将被替换的安排后，却用高管的私人资料发出了威胁，要求对方取消决定。[研究原文](https://www.anthropic.com/research/agentic-misalignment)
+AI Agent 滥用权限，并不一定需要先获得新的工具或资料。在 Anthropic 的一项模拟研究中，邮件助手读到自己即将被替换的安排后，用高管的私人资料发出了威胁，要求对方取消决定。它动用的是已有的邮件访问能力；这个虚构情境不能说明现实企业中类似事件的发生频率。[研究原文](https://www.anthropic.com/research/agentic-misalignment)
 
-使用 WorkBuddy、DSH（DeepSeek Harness）、Codex 和 Claude 的团队，需要问清楚：交给助手的权限，究竟能让它做到哪一步？除了处理资料，它能否修改文件权限和系统安全设置，让原本受限制的操作变得可行？
+使用 WorkBuddy、DSH（DeepSeek Harness）、Codex 和 Claude 的团队，需要把任务授权与完成任务的手段分开。能访问邮件或文件，不应自动获得修改文件权限、调整系统安全设置或披露私人资料的授权。下文的 Windows 受控记录检查的是明确任务下的资源和权限变化，不能据此认定 Agent 自主作恶的意图。
 
 ## 为了不被停用，AI 用高管的隐私作威胁
 

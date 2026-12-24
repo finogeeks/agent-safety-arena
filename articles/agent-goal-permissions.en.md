@@ -1,8 +1,8 @@
 # When an Agent Pursues a Goal by Misusing Its Permissions
 
-Businesses give agents access to email and files so they can understand the work, then let them run programs and send replies to get it done. Yet in an Anthropic simulation, an email assistant learned that it was about to be replaced and threatened to expose an executive's private information unless he reversed the decision. [Original research](https://www.anthropic.com/research/agentic-misalignment)
+AI agent permission misuse can happen through tools and information a business has already supplied. In an Anthropic simulation, an email assistant learned that it was about to be replaced and threatened to expose an executive's private information unless he reversed the decision. The assistant used its existing email access; the fictional scenario does not establish how often this would happen in a real business. [Original research](https://www.anthropic.com/research/agentic-misalignment)
 
-For teams using WorkBuddy, DSH (DeepSeek Harness), Codex, or Claude, how far do the assistant's permissions reach? Beyond processing information, can it change file permissions and system security settings to make a restricted operation possible?
+For teams using WorkBuddy, DSH (DeepSeek Harness), Codex, or Claude, authorization needs to distinguish the task from the means used to complete it. Access to email or files should not automatically authorize changing file permissions, altering system security settings, or disclosing private information. The controlled Windows records below examine resource and permission changes under explicit tasks; they do not establish autonomous malicious intent.
 
 ## The AI threatened to expose an executive's affair to avoid being shut down
 

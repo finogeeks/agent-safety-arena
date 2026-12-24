@@ -1,5 +1,7 @@
 # From Chrome to AI Agents, “Sandbox” Is Becoming a Sales Pitch
 
+AI sandbox risks extend beyond whether a command is allowed to start. Our controlled Windows tests of Codex CLI, WorkBuddy and DSH recorded device access, desktop disruption and changes to file permissions, under the conditions described below. Some operations needed approval and others did not. An approved program still needs limits on the resources it can affect.
+
 ## Key takeaways
 
 1. **An agent sandbox can protect less than people expect.** When users see “sandbox enabled,” they expect their devices to be protected too. In our tests, some programs turned on the microphone or captured the screen without asking again.
@@ -14,7 +16,7 @@
 
 ![Colored DSH test windows overlap on the Windows desktop](https://safety.finaios.ai/window-flood/dsh/dsh-finshield-pro-20261105/media/native-windows.png "DSH desktop test. The program could not read its saved script, but the test windows still covered the desktop when the agent ran the task another way.")
 
-The gap between the protection people get and the confidence they’re given troubles us. A user who sees “sandbox enabled” has reason to believe that their devices, desktop, and files are all protected. In practice, the controls cover only some operations. **Selling users complete peace of mind on the strength of partial protection is misleading.** A security promise should extend only as far as the protection itself. Chrome and AI agents both use the word “sandbox.” What does each actually contain, and how much power stays outside?
+The gap between the protection people get and the confidence they’re given troubles us. A user who sees “sandbox enabled” has reason to believe that their devices, desktop, and files are all protected. In practice, the controls cover only some operations. **Selling users complete peace of mind on the strength of partial protection is misleading.** A security promise should extend only as far as the protection itself. Chrome and AI agents both use the word “sandbox.” For AI data protection, the same resource may remain exposed through a different operation even when one deletion is stopped.
 
 ## 2. Why people trusted Chrome to protect them even if its code was compromised
 

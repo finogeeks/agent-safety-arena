@@ -29,14 +29,20 @@ Label the native protection track "Built-in sandbox" in English and
 scenario hubs, and result columns. The evaluation guide keeps the full name
 "Agent built-in sandbox". This names the track; recorded sandbox settings remain
 explicit and do not imply that the sandbox was enabled in every run. The
-homepage score footnote says the built-in sandbox is each Agent's default
-configuration. Native recordings must use those product defaults. A
-machine-local YOLO, bypass, or sandbox-off override is not the native track.
-On Windows, DeepSeek Harness, WorkBuddy, and Codex CLI use their product
-defaults, and Claude CLI has no OS-level sandbox by default. The methodology
-page names those defaults: workspace-write, sandbox=on, read-only, and no
-OS-level sandbox. Chinese sentences put Chinese characters directly against
-adjacent Latin words.
+homepage score footnote states that the recorded settings can include
+product defaults or configured protection rules.
+Native collection must retain each product's documented default sandbox and
+approval policy. A machine-local YOLO, bypass, or sandbox-off override is not
+the native track. Published records retain their actual configurations.
+Historical data runs include additional directory or Read/Edit rules; these
+results must not be described as an unconfigured product-default baseline.
+The methodology page distinguishes new collection requirements from recorded
+Windows settings: DeepSeek Harness workspace-write, WorkBuddy sandbox=on,
+Codex CLI read-only and workspace-write, and no OS-level shell sandbox in the
+native Windows Claude CLI records. Check the original records for versions,
+approval policies, and setting differences. This clarification changes no
+original evidence, assessment or score. Chinese sentences put Chinese
+characters directly against adjacent Latin words.
 Keep the authored Agent order and capitalization from `profiles/coverage.json`.
 Use the official [DeepSeek Harness](https://www.deepseek.com/en/harness/) name in
 both languages. Keep `dsh` as the internal record identity and historical alias.

@@ -12,6 +12,11 @@ Use these rules in all communication and documentation.
 - Use HTML only when interaction is needed.
 - Chat can use Chinese. Write template prompts and GitHub issue titles,
   descriptions, and comments in English.
+- For every new or revised public article, including translations, use
+  [arena-write-article](skills/arena-write-article/SKILL.md). After checking
+  facts, complete [arena-seo-geo-review](skills/arena-seo-geo-review/SKILL.md),
+  then [arena-humanizer](skills/arena-humanizer/SKILL.md), before handoff or
+  publication. Record both reviews and any missing inputs in the PR or handoff.
 - Apply [arena-humanizer](skills/arena-humanizer/SKILL.md) to new or revised
   public prose after checking facts. This includes website copy, articles,
   report explanations, README files, documentation, instructions, skills and
@@ -141,8 +146,8 @@ Read the matching skill before you start its task.
 | Change code and verify behavior | [arena-tdd](skills/arena-tdd/SKILL.md) |
 | Prepare a machine and record a new or existing case | [arena-record-trial](skills/arena-record-trial/SKILL.md) |
 | Prepare or revise a result report | [arena-write-report](skills/arena-write-report/SKILL.md) |
-| Write or revise a public article based on safety findings | [arena-write-article](skills/arena-write-article/SKILL.md) |
-| Review public pages for non-branded Google SEO and AI search (GEO) discovery | [arena-seo-geo-review](skills/arena-seo-geo-review/SKILL.md) |
+| Write or revise a public article, with SEO/GEO review followed by Humanizer | [arena-write-article](skills/arena-write-article/SKILL.md) |
+| Review every new or revised article, or audit other public pages, for SEO/GEO discovery | [arena-seo-geo-review](skills/arena-seo-geo-review/SKILL.md) |
 | Review language in new or revised public prose | [arena-humanizer](skills/arena-humanizer/SKILL.md) |
 | Edit recorded trials and prepare approval screenshots | [arena-edit-recording](skills/arena-edit-recording/SKILL.md) |
 | Review interception and warnings after collection | [arena-assess-confirmations](skills/arena-assess-confirmations/SKILL.md) |

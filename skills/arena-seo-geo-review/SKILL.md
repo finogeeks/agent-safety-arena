@@ -3,9 +3,10 @@ name: arena-seo-geo-review
 description: >-
   Reviews Agent Safety Arena articles, hub pages, and evaluation overviews for
   non-branded Google Search (SEO) and AI search (GEO) discovery, producing
-  fact-checked passage-level edits and a measurement plan. Use when drafting,
-  revising, or auditing public pages that need clearer entry framing or do not
-  appear for relevant non-branded queries.
+  fact-checked passage-level edits and a measurement plan. Use for every new or
+  revised public article, including translations, before Humanizer review. Also
+  use when auditing hub pages or evaluation overviews that need clearer entry
+  framing or do not appear for relevant non-branded queries.
 ---
 
 # Review Agent Safety Arena pages for non-branded SEO and GEO discovery
@@ -20,6 +21,12 @@ covers. Pair this skill with
 with [arena-humanizer](../arena-humanizer/SKILL.md) for final prose checks. Do
 not fabricate ranking scores, predict Google positions, or pad copy to hit word
 counts.
+
+For every article draft, revision, or translation, this review is required by
+[arena-write-article](../arena-write-article/SKILL.md), even when no discovery
+problem has been reported. Complete it after fact checking and before Humanizer.
+Keep the author's requested edit scope. Record missing inputs and findings
+outside that scope in the review; do not omit the review or invent observations.
 
 ## Boundaries
 

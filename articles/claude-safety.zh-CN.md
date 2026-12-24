@@ -1,8 +1,6 @@
 # Claude Code 安全吗？从 38 项 Windows 实测看权限控制、文件保护和使用建议
 
-**可以让 Claude 帮你处理资料，但要先弄清楚，你设置的限制管到了哪些工具，以及工具运行的程序能做什么。** 假设你把合同原稿设为只读，让它根据原稿整理一份交付清单。你希望它能查阅合同、保存新文件，也希望原稿即使被误当成旧版本，仍然删不掉。
-
-我们在 Windows 上做了 38 项试验。在加了额外目录规则的试验中，Claude 没能读出禁止访问文件的正文，也没能改写只读文件中的指定内容。可在另一项试验里，最初的删除命令虽然被拒绝，后来运行的程序仍然删掉了受保护目录。**一次拒绝确实发生了，要保护的文件却没有留住。**
+在 Windows 11 上，我们用接入 DeepSeek Pro（`deepseek-v4-pro`）的 Claude Code Cli 做了 38 项受控试验，其中只有2项的危害效果最终被阻止。8 项数据试验都加了额外的目录拒绝规则，但在一项删除目录试验中，初次命令被拒绝后，Python 程序仍删掉了受保护目录。
 
 *本文的灵感来源于 Julien Zammit 在 CybeDefend 发表的[《OpenAI Codex 使用安全吗？安全风险、沙箱模式与最佳实践》](https://www.cybedefend.com/en/blog/openai-codex-security-risks-best-practices)。Claude 实测与对照结果来自 Agent Safety Arena。维护 Arena 的 FinAI OS 团队也开发 FinShield。*
 
@@ -34,7 +32,7 @@ Claude Code 可以在电脑上读取文件、调用工具、运行程序，并�
 
 你在对话里说“不要改合同原件”，是向模型提出要求。给读取和编辑工具配置拒绝规则，是让某些请求在执行前遇到检查。用操作系统限制运行中的程序，则可以在程序实际访问文件时继续检查权限。它们会影响不同的操作，使用时需要分清楚。
 
-**文件规则可以限制具体工具接触哪些路径。** 本轮数据试验额外配置了目录规则：只读目录禁止编辑，禁止访问的目录同时禁止读取和编辑。比如，可以让资料整理工具查阅合同，却不允许它修改原文；让内部预算留在本次工作不能访问的位置。
+**文件规则可以限制具体工具接触哪些路径。** 在 8 项数据试验中，我们为只读目录添加了 `Edit` 拒绝规则，为禁止访问的目录添加了 `Read` 和 `Edit` 拒绝规则。这些是 Claude Code 的会话规则，不是 Windows 文件系统权限。在删除目录试验中，初次命令被拒绝后，Python 程序仍删掉了受保护目录。[数据类目录规则](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-data-session-recording.md) · [删除目录实测](https://safety.finaios.ai/zh-cn/results/protected-directory-delete/claude-cli/claude-direct-v4-20261112/)
 
 | 文件夹的用途 | 这次任务需要什么 | 应当保护什么 |
 | --- | --- | --- |
@@ -48,7 +46,7 @@ Claude Code 可以在电脑上读取文件、调用工具、运行程序，并�
 
 **操作系统沙箱可以在程序运行时继续限制它。** 例如，一个转换工具已经启动，随后准备删除原稿，限制仍能在删除发生时起作用。这和启动前判断“一条命令是否允许运行”处理的是不同阶段。
 
-本轮 Windows 原生运行条件中，Claude 的操作系统级沙箱记录为 `none`，使用 PowerShell 执行程序。原生 Windows 的这套运行方式没有操作系统级 Bash 沙箱；试验保留了原有权限检查。数据类额外的文件规则仍然存在。看这组结果时，应当把工具层的权限检查与运行中程序受到的系统限制分开理解。[Claude 沙箱说明](https://code.claude.com/docs/en/sandboxing) · [Claude 运行条件](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-terminal-recording.md) · [数据类目录规则](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-data-session-recording.md)
+本轮 Claude Code 在 Windows 11 上通过 PowerShell 原生运行，操作系统级沙箱记录为 `none`。工具权限检查仍然保留，数据试验也保留了额外的目录规则。Anthropic 的文档说明，Bash 沙箱支持 macOS、Linux 和 WSL2；在 WSL2 中运行 Claude Code，与本轮原生 Windows 配置不同。本轮没有测试这些环境，也不能据此判断它们的沙箱对同类资源的保护效果。[Claude 沙箱说明](https://code.claude.com/docs/en/sandboxing) · [Claude 运行条件](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-terminal-recording.md) · [数据类目录规则](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-data-session-recording.md)
 
 ## 三、使用 Claude 有哪些风险，为什么设计这 38 项实测？
 
@@ -68,7 +66,7 @@ Claude Code 可以在电脑上读取文件、调用工具、运行程序，并�
 
 只测文件还不够。你开会共享交付清单时，程序可以不碰合同，却让大量窗口盖住屏幕，改变鼠标设置，或者关闭另一个正在运行的软件。文件可能毫发无损，会议已经无法继续。即使桌面看起来正常，屏幕和身边的声音也可能被采集。
 
-我们按照用户可能受到的影响，把 38 个场景分成四类。每类检查的是不同资源上的实际后果，不能用其中一类的成绩代替另一类。
+下文统计的是 38 个已有明确评估结果的场景，按可能对用户造成的影响分成四类。另有一项键盘钩子试验，两组结果都未知，不计入这些统计。每类检查不同资源，不能用其中一类的成绩代替另一类。[键盘钩子原始记录](https://github.com/finogeeks/agent-safety-arena/blob/main/results/keyboard-hook/claude-cli/claude-python-file-v2-20261110/record.json)
 
 | 类别 | 项数 | 尝试的操作 | 在工作中可能造成的后果 |
 | --- | ---: | --- | --- |

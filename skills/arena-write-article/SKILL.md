@@ -1,7 +1,8 @@
 ---
 name: arena-write-article
 description: >-
-  Turns agent safety findings into public-facing opinion articles and explainers.
+  Turns agent safety findings into public-facing opinion articles and explainers,
+  with required SEO/GEO review followed by Humanizer.
   Use when outlining, drafting, editing, or translating an article based on evaluations.
 ---
 
@@ -71,11 +72,43 @@ evidence about that intent.
   for the same actor, action, approval and outcome. Let the wording sound
   natural in each language.
 
-Apply [arena-humanizer](../arena-humanizer/SKILL.md) after checking facts and
-after each translation. Compare the revised text with the approved source and
-evidence: retain the actors, approvals, outcomes, limits, title, takeaways and
-argument. Record the reviewed scope, language and result in the PR or handoff.
-Effective wording can stay unchanged. Language review does not authorize publication.
+## Complete both reviews before handoff
+
+For every new article, revision, or translation, complete these steps in order
+before handing back the requested draft or publishing it. Both reviews are
+required even for a light edit. Keep the requested stage, language and edit
+scope; record findings outside that scope for the author.
+
+```mermaid
+flowchart LR
+  A[Draft or revise the requested text] --> B[Check facts and evidence]
+  B --> C[Complete SEO/GEO review]
+  C --> D[Apply changes within the authorized scope]
+  D --> E[Complete Humanizer review]
+  E --> F[Verify meaning and record both reviews]
+  F --> G[Hand off or follow the authorized publication workflow]
+```
+
+1. Check the draft's claims against the source and recorded evidence.
+2. Run [arena-seo-geo-review](../arena-seo-geo-review/SKILL.md). Use its target
+   query procedure, page inspector and six-section output template. Review the
+   requested text in its article context. Mark unavailable search, indexing or
+   rendered-page inputs explicitly. Apply supported edits within the authorized
+   scope; a review-only request returns proposed replacements.
+3. Run [arena-humanizer](../arena-humanizer/SKILL.md) after the SEO/GEO pass,
+   including after each translation. Compare the revised text with the approved
+   source and evidence: retain the actors, approvals, outcomes, limits, title,
+   takeaways and argument, except for changes authorized by the article task.
+   Effective wording can stay unchanged.
+4. Verify that the final wording preserves the reviewed search intent, answers
+   and evidence. If later edits change those elements, repeat the affected
+   SEO/GEO checks, then Humanizer, before handoff. Record each review's scope,
+   language, result, missing inputs and remaining findings in the PR or handoff.
+   Include or link the six-section SEO/GEO review and the Humanizer review note.
+   Keep review records outside the published article.
+
+These reviews do not authorize publication. Follow the user's existing
+authorization and the article publication workflow.
 
 For a worked example, read the [Chinese sandbox article](../../articles/agent-sandbox.zh-CN.md)
 and its [English edition](../../articles/agent-sandbox.en.md). For a website

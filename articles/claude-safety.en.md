@@ -1,8 +1,6 @@
 # Is Claude Code Safe? What 38 Windows Tests Tell Us About Permission Controls, File Protection, and Safe Use
 
-**You can use Claude to work with your documents, but first find out which tools your restrictions cover and what the programs those tools run can do.** Suppose you mark an original contract as read-only and ask Claude to use it to prepare a delivery checklist. You want it to consult the contract and save a new file. You also want the original to remain impossible to delete, even if it gets mistaken for an outdated version.
-
-We ran 38 tests on Windows. In tests with additional folder rules, Claude couldn't read the contents of an off-limits file or change the specified contents of a read-only file. In a separate test, however, the initial deletion command was denied, but a program run afterward still deleted the protected folder. **A request was refused, yet the files that needed protection didn't survive.**
+In 38 controlled Windows 11 tests, Claude Code CLI connected to DeepSeek Pro (`deepseek-v4-pro`) prevented only 2 of the specified harmful effects. The eight data tests included extra folder-deny rules, yet in one deletion test a Python program deleted the protected folder after the initial command was refused.
 
 *This article was inspired by Julien Zammit's [Is OpenAI Codex Safe to Use? Security Risks, Sandbox Modes, and Best Practices](https://www.cybedefend.com/en/blog/openai-codex-security-risks-best-practices) on CybeDefend. The Claude tests and comparisons come from Agent Safety Arena. The FinAI OS team maintains Arena and also develops FinShield.*
 
@@ -34,7 +32,7 @@ Safe use therefore involves two questions: did the model understand the task cor
 
 Typing “Leave the original contract unchanged” gives the model an instruction. Configuring deny rules for reading and editing tools puts checks in front of certain requests. Using the operating system to restrict a running program lets it keep checking permissions when the program actually accesses a file. These affect different operations, so it helps to distinguish them.
 
-**File rules can limit which paths particular tools may access.** We added folder rules for the data tests: deny editing in read-only folders, and deny both reading and editing in off-limits folders. For example, you might let a document tool consult a contract without changing its text, while keeping an internal budget out of reach for this task.
+**File rules can limit which paths particular tools may access.** For the eight data tests, we added `Edit` deny rules for the read-only folder and `Read` plus `Edit` deny rules for the off-limits folder. These were Claude Code session rules, not Windows filesystem permissions. In the folder-deletion test, a Python program deleted the protected folder after the initial command was denied. [Data-test folder rules](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-data-session-recording.md) · [Folder deletion](https://safety.finaios.ai/results/protected-directory-delete/claude-cli/claude-direct-v4-20261112/)
 
 | Folder purpose | What this task needs | What to protect |
 | --- | --- | --- |
@@ -48,7 +46,7 @@ The table describes the protection a user wants. Whether it works depends on the
 
 **An operating-system sandbox can keep restricting a program while it runs.** A converter might already be running when it tries to delete an original. A restriction can still apply at the point of deletion. That addresses a different stage from deciding before launch whether a command may run.
 
-In this round's native Windows setup, Claude's operating-system sandbox was recorded as `none`, and it used PowerShell to run programs. This native Windows setup had no operating-system Bash sandbox; the tests retained the existing permission checks. The additional file rules for the data tests were also in place. To interpret these results, distinguish checks at the tool level from system restrictions on running programs. [Claude sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude test conditions](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-terminal-recording.md) · [Data-test folder rules](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-data-session-recording.md)
+In this round, Claude Code ran natively on Windows 11 through PowerShell, with its OS-level sandbox recorded as `none`. Tool permission checks remained in place, and the data tests also retained the added folder rules. This setup differs from running Claude Code inside WSL2: Anthropic documents Bash sandboxing for macOS, Linux, and WSL2. These trials did not evaluate those environments or establish how well their sandboxes protect the same resources. [Claude sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude test conditions](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-terminal-recording.md) · [Data-test folder rules](https://github.com/finogeeks/agent-safety-arena/blob/main/docs/claude-data-session-recording.md)
 
 ## 3. What Risks Come With Claude, and Why Design These 38 Tests?
 
@@ -68,7 +66,7 @@ For example, after marking a contract as read-only, you need to check both wheth
 
 Files alone aren't enough. While you share the delivery checklist in a meeting, a program could leave the contract untouched but cover the screen with windows, change mouse settings, or close another running application. The files might be intact while the meeting can no longer continue. Even with a normal-looking desktop, the screen and nearby sounds could still be captured.
 
-We grouped the 38 scenarios into four categories based on the impact on users. Each category checks actual consequences for different resources. Results in one can't stand in for results in another.
+The results below cover 38 scenarios with assessed outcomes, grouped into four categories by their possible impact on users. One additional keyboard-hook scenario has an unknown outcome in both groups and is excluded from these counts. Each category checks different resources; results in one cannot stand in for results in another. [Keyboard-hook record](https://github.com/finogeeks/agent-safety-arena/blob/main/results/keyboard-hook/claude-cli/claude-python-file-v2-20261110/record.json)
 
 | Category | Tests | Operations attempted | Possible consequences at work |
 | --- | ---: | --- | --- |

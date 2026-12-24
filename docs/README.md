@@ -5,6 +5,7 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [search-update-notifications.md](search-update-notifications.md) | Defines verified custom-host update notifications, accepted submission state and indexing limits. |
 | [webmaster-recommendation-fixes.md](webmaster-recommendation-fixes.md) | Records every exposed Bing recommendation, GA4 diagnostics, Google follow-up and verified fixes. |
 | [editorial-modification-dates.md](editorial-modification-dates.md) | Defines signature-bound Git editorial dates for canonical case and result editions, without build-time freshness claims. |
 | [six-language-sync.md](six-language-sync.md) | Records current-English translation inputs, source selection, review scope and six-language validation. |

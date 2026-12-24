@@ -42,6 +42,10 @@ flowchart LR
    state, declared and selected canonical, last crawl, live-test outcome and any
    exclusion reason. Submit `https://safety.finaios.ai/sitemap.xml` in both tools.
    A `site:` search is not proof of index absence.
+   The [search update workflow](search-update-notifications.md) also verifies
+   the custom host and notifies IndexNow after deployment. Its receipt confirms
+   accepted notifications, not indexing. Refresh the
+   [reviewed editorial dates](editorial-modification-dates.md) after content edits.
 5. Check verified Googlebot, bingbot, OAI-SearchBot, PerplexityBot and
    Claude-SearchBot requests in CDN logs. Check robots, HTML, CSS and media.
    Record timestamp, status and rule decisions. A local request with a bot

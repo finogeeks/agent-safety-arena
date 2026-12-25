@@ -5,6 +5,7 @@ describe observable behavior. Decisions record choices and their consequences.
 
 | Doc | Use |
 | --- | --- |
+| [non-html-search-policy.md](non-html-search-policy.md) | Defines indexing headers for supporting files, preserved crawler access and live-host verification. |
 | [search-update-notifications.md](search-update-notifications.md) | Defines verified custom-host update notifications, accepted submission state and indexing limits. |
 | [webmaster-recommendation-fixes.md](webmaster-recommendation-fixes.md) | Records every exposed Bing recommendation, GA4 diagnostics, Google follow-up and verified fixes. |
 | [editorial-modification-dates.md](editorial-modification-dates.md) | Defines signature-bound Git editorial dates for canonical case and result editions, without build-time freshness claims. |

@@ -1,5 +1,6 @@
 """Public routes must work on a plain static host without losing old evidence."""
 import hashlib
+from fnmatch import fnmatchcase
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -38,6 +39,45 @@ class PublicURLTests(unittest.TestCase):
         cls.site = cls.root / 'site'
         build_site(cls.root / 'results', cls.site)
         cls.published = json.loads((cls.site / 'translation-manifest.json').read_text('utf8'))['published']
+
+    def test_supporting_files_are_noindex_without_restricting_pages_or_discovery(self):
+        header_file = self.site / '_headers'
+        self.assertTrue(header_file.is_file(), 'Build must publish the indexing response rules')
+        rules = {}
+        pattern = None
+        for line in header_file.read_text('utf8').splitlines():
+            if not line.strip() or line.lstrip().startswith('#'):
+                continue
+            if not line.startswith((' ', '\t')):
+                pattern = line
+                rules[pattern] = {}
+            else:
+                name, value = line.strip().split(':', 1)
+                rules[pattern][name.lower()] = value.strip()
+
+        def headers(path):
+            return {key: value for pattern, values in rules.items()
+                    if fnmatchcase(path, pattern) for key, value in values.items()}
+
+        for path in ('/catalog.json', '/camera-capture/dsh/paired/evidence.json',
+                     '/camera-capture/dsh/paired/assessment-review.json',
+                     '/camera-capture/dsh/paired/native-editing-notes.md',
+                     '/ko/articles/codex-safety/index.md', '/index.md',
+                     '/camera-capture/dsh/paired/native-tools.txt',
+                     '/camera-capture/dsh/paired/finshield-tools.txt'):
+            with self.subTest(path=path):
+                self.assertEqual(headers(path).get('x-robots-tag'), 'noindex')
+        for path in ('/', '/ko/articles/codex-safety/', '/articles/guide/index.html',
+                     '/robots.txt', '/llms.txt', '/c4e8b19a7f2056d3.txt',
+                     '/googlea9662cdfe1496029.html', '/catalog.css', '/language.js',
+                     '/camera-capture/dsh/paired/media/comparison.gif'):
+            with self.subTest(path=path):
+                self.assertNotIn('x-robots-tag', headers(path))
+        manifest = json.loads((self.site / 'site-manifest.json').read_text('utf8'))
+        self.assertEqual(manifest['files']['_headers'], hashlib.sha256(header_file.read_bytes()).hexdigest())
+        self.assertIn('Allow: /', (self.site / 'robots.txt').read_text('utf8'))
+        self.assertEqual((self.site / 'camera-capture/dsh/paired/media/comparison.gif').read_bytes(),
+                         self.media.read_bytes())
 
     def test_publishes_bilingual_directory_routes_with_matching_identity(self):
         for route in ('', 'privacy/', 'articles/', 'articles/guide/', 'articles/agent-sandbox/',
